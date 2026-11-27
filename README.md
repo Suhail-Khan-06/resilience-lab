@@ -14,7 +14,7 @@ In a distributed system one slow or failing dependency can take everything down:
 
 - **Four real services** (gateway, catalog, order, payment) as separate OS processes (or containers) talking over HTTP, with explicit registration, health monitoring, bounded worker pools and real dependencies (a payment failure surfaces as an order failure, and a slow payment can starve catalog reads).
 - **Fault injection engine:** seeded latency (+jitter), HTTP errors, hung requests, process crash/restart, overload. Authenticated admin API; faults are always cleared on completion, cancellation, timeout or failure.
-- **Resilience algorithms implemented from scratch** (no resilience libraries): token bucket, circuit breaker (closed/open/half-open, sliding window), exponential backoff with full jitter, retry budget, retry eligibility (idempotent methods or idempotency keys only), bulkhead, request timeouts, stale-cache and deferred-payment fallbacks. See [`docs/ALGORITHMS.md`](docs/ALGORITHMS.md).
+- **Resilience algorithms implemented in this repository** (no resilience libraries): token bucket, circuit breaker (closed/open/half-open, sliding window), exponential backoff with full jitter, retry budget, retry eligibility (idempotent methods or idempotency keys only), bulkhead, request timeouts, stale-cache and deferred-payment fallbacks. See [`docs/ALGORITHMS.md`](docs/ALGORITHMS.md).
 - **Idempotent payments:** retried POSTs never create a second charge (tested, including concurrent duplicates).
 - **Honest metrics:** outcomes are `success`, `degraded`, `failed`, `timeout`, `rate_limited`, `rejected`. A fast rejection is never a success and never improves success latency. P50/P95/P99, goodput, error/timeout/rejection rates, recovery time, retries, amplification, peak concurrency, breaker transitions.
 - **Six built-in scenarios** with baseline / fault / recovery phases; **protected vs unprotected paired runs**, repeated trials with medians and ranges; auto-generated, evidence-based conclusions including trade-offs.
@@ -91,11 +91,11 @@ Recorded with `npm run bench` on 4 x Intel Xeon @ 2.10 GHz, 16 GB, Node 22, Linu
 | Scenario | What the data shows |
 |---|---|
 | Payment outage | Strict success is **the same** (63.7% vs 63.7%): protection did not make orders succeed. Availability rose from 63.7% to 100% only because orders were *deferred* (degraded), and payment saw 0.64 instead of 1.00 requests per order. |
-| Catalog latency (+400 ms) | A 250 ms timeout turned slow successes into failures: strict success fell from 19.7% to 0%, while stale-cache fallbacks lifted availability from 19.7% to 83.6%. Unprotected P50 success latency was 1376 ms. (By construction: the 250 ms timeout is below the 300 ms minimum injected latency, so every call times out; the scenario measures what fast failure plus fallback buy.) Protection traded data freshness for availability. |
-| Traffic surge (8x) | The token bucket cut P95 success latency from 1377 ms to 71 ms, but shed 36% of requests: strict success fell from 91.4% to 63.7% and goodput from 292 to 204 req/s. Latency improved; throughput of full successes did not. |
+| Catalog latency (+400 ms) | A 250 ms timeout turned slow successes into failures: strict success fell from 19.7% to 0%, while stale-cache fallbacks lifted availability from 19.7% to 83.6%. Unprotected P50 success latency was 1395 ms. (By construction: the 250 ms timeout is below the 300 ms minimum injected latency, so every call times out; the scenario measures what fast failure plus fallback buy.) Protection traded data freshness for availability. |
+| Traffic surge (8x) | The token bucket cut P95 success latency from 1377 ms to 70 ms, but shed 36% of requests: strict success fell from 91.4% to 63.7% and goodput from 292 to 204 req/s. Latency improved; throughput of full successes did not. |
 | Cascading timeouts | Slow payment starved catalog reads without isolation: catalog success **22% vs 100%** with timeouts, bulkheads and breaker; goodput 8.0 vs 35.8 req/s. |
 | Service crash (payment `SIGKILL`) | Strict success equal (~71%); availability 71% vs 100% with deferral. Both recovered before the fault window closed, so recovery time is 0 s in both: the breaker did not delay recovery here. |
-| Retry amplification | Naive stacked retries vs bounded retries with backoff, jitter and a 20% budget: strict success similar (80% vs 79%), but P50 success latency 738 ms vs 64 ms and 1.30 vs 1.13 payment requests per order. The naive configuration's success varied widely across trials (70% to 93%). |
+| Retry amplification | Naive stacked retries vs bounded retries with backoff, jitter and a 20% budget: strict success similar (80% vs 79%), but P50 success latency 735 ms vs 65 ms and 1.30 vs 1.13 payment requests per order. The naive configuration's success varied widely across trials (70% to 92%). |
 
 Read these as *behaviour under these tuned scenario parameters on one shared host*, not as general claims. Known measurement limits: [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md), methodology: [`docs/BENCHMARK_METHODOLOGY.md`](docs/BENCHMARK_METHODOLOGY.md).
 
@@ -121,7 +121,7 @@ No deployment URL is published yet: deploying requires your Render and GitHub ac
 
 ## Design decisions in brief
 
-Real processes and real HTTP for faults that are real; simulated service logic with finite worker pools so overload and cascades emerge naturally; algorithms written from scratch so behaviour is understood and testable; open-loop load to avoid coordinated omission; strict outcome taxonomy so shedding cannot masquerade as speed; idempotency keys so retries are safe; in-memory bounded state so hosting stays free. More: [`docs/DESIGN_DECISIONS.md`](docs/DESIGN_DECISIONS.md).
+Real processes and real HTTP for faults that are real; simulated service logic with finite worker pools so overload and cascades emerge naturally; algorithms implemented in-repo (no resilience libraries) so behaviour is understood and testable; open-loop load to avoid coordinated omission; strict outcome taxonomy so shedding cannot masquerade as speed; idempotency keys so retries are safe; in-memory bounded state so hosting stays free. More: [`docs/DESIGN_DECISIONS.md`](docs/DESIGN_DECISIONS.md).
 
 ## Limitations
 

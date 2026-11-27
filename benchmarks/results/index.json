@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-27T13:15:00.070Z",
+ "generatedAt": "2026-11-27T14:23:12.339Z",
  "environment": {
   "node": "v22.23.5",
   "platform": "Linux 6.18.44-fc-v880",
@@ -9,65 +9,65 @@
   "totalMemMb": 16087,
   "deployment": "process",
   "profile": "local",
-  "startedAt": "2026-11-27T13:00:26.751Z"
+  "startedAt": "2026-11-27T14:08:39.120Z"
  },
  "scenarios": [
   {
-   "id": "exp-mwyzok81-ea2c96",
+   "id": "exp-mwz249x3-7caf9f",
    "scenarioId": "payment-outage",
    "scenarioTitle": "Downstream payment outage",
    "file": "payment-outage.json",
-   "createdAt": "2026-11-27T13:00:27.361Z",
+   "createdAt": "2026-11-27T14:08:39.735Z",
    "repeats": 3,
    "seed": 1337,
    "headline": "Strict success rate during the fault phase: 64% (Unprotected) vs 64% (Protected) - verdict: similar."
   },
   {
-   "id": "exp-mwyzroml-00f814",
+   "id": "exp-mwz27e8w-78fec9",
    "scenarioId": "catalog-latency",
    "scenarioTitle": "Catalog latency degradation",
    "file": "catalog-latency.json",
-   "createdAt": "2026-11-27T13:02:53.037Z",
+   "createdAt": "2026-11-27T14:11:05.312Z",
    "repeats": 3,
    "seed": 1337,
    "headline": "Strict success rate during the fault phase: 20% (Unprotected) vs 0% (Protected) - verdict: worse."
   },
   {
-   "id": "exp-mwyzusr8-4c9d77",
+   "id": "exp-mwz2aie0-1054a2",
    "scenarioId": "traffic-surge",
    "scenarioTitle": "Sudden traffic surge",
    "file": "traffic-surge.json",
-   "createdAt": "2026-11-27T13:05:18.357Z",
+   "createdAt": "2026-11-27T14:13:30.649Z",
    "repeats": 3,
    "seed": 1337,
    "headline": "Strict success rate during the fault phase: 91% (Unprotected) vs 64% (Protected (rate limit 200/s)) - verdict: worse."
   },
   {
-   "id": "exp-mwyzxwuz-2bf357",
+   "id": "exp-mwz2dmhb-5cae0a",
    "scenarioId": "cascading-timeouts",
    "scenarioTitle": "Cascading service timeouts",
    "file": "cascading-timeouts.json",
-   "createdAt": "2026-11-27T13:07:43.643Z",
+   "createdAt": "2026-11-27T14:15:55.919Z",
    "repeats": 3,
    "seed": 1337,
    "headline": "Strict success rate during the fault phase: 13% (Unprotected) vs 60% (Protected) - verdict: better."
   },
   {
-   "id": "exp-mwz0112i-91c597",
+   "id": "exp-mwz2gqol-affaab",
    "scenarioId": "crash-recovery",
    "scenarioTitle": "Service crash and recovery",
    "file": "crash-recovery.json",
-   "createdAt": "2026-11-27T13:10:09.067Z",
+   "createdAt": "2026-11-27T14:18:21.333Z",
    "repeats": 3,
    "seed": 1337,
    "headline": "Strict success rate during the fault phase: 71% (Unprotected) vs 71% (Protected) - verdict: similar."
   },
   {
-   "id": "exp-mwz045c4-a46121",
+   "id": "exp-mwz2juye-cc0b9e",
    "scenarioId": "retry-amplification",
    "scenarioTitle": "Retry amplification vs bounded retries",
    "file": "retry-amplification.json",
-   "createdAt": "2026-11-27T13:12:34.564Z",
+   "createdAt": "2026-11-27T14:20:46.839Z",
    "repeats": 3,
    "seed": 1337,
    "headline": "Strict success rate during the fault phase: 80% (Naive retries (4x, stacked, no backoff)) vs 79% (Bounded retries (2x, backoff+jitter, 20% budget)) - verdict: similar."

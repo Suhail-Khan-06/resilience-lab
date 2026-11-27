@@ -24,7 +24,7 @@ Open the full comparison. Point to:
 5. Download CSV/JSON: "reproducible report with seed and environment."
 
 ## 3:00 Close (20 s)
-"The resilience algorithms are my own implementations with unit tests using an injected clock; integration tests kill real processes; the public build is bounded for free hosting. Known limits are documented: single host, shared CPU, simulated services."
+"The project was developed with an AI coding assistant and I have reviewed it. The resilience algorithms are implemented in the repository itself, without libraries, with unit tests using an injected clock; integration tests kill real processes; the public build is bounded for free hosting. Known limits are documented: single host, shared CPU, simulated services."
 
 ## Likely follow-ups
 Why is protected sometimes worse? (breaker open window, rate limiter sheds legitimate load.) How do you prevent duplicate charges when retrying? (idempotency keys.) How do you know it is not fabricated? (raw JSON reports, CLI benchmark, tests assert counters against the gateway's own counts.)
