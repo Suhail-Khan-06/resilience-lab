@@ -13,6 +13,8 @@ export interface AppSettings {
   childHeapMb: number;
   /** Honour X-Forwarded-For (only behind a reverse proxy such as Render's). */
   trustProxy: boolean;
+  /** Optional operator secret enabling global reset/restart (and cancelling any experiment) on a public instance. */
+  adminToken: string | null;
 }
 
 /**
@@ -22,6 +24,7 @@ export interface AppSettings {
  *   LAB_PROFILE          "public" (tight limits) or "local" (default)
  *   SERVICE_MODE         "process" (child processes, default) or "remote" (Docker Compose)
  *   TRUST_PROXY          "1" to trust X-Forwarded-For (set on Render; leave unset when clients connect directly)
+ *   LAB_ADMIN_TOKEN      optional operator secret (>= 16 chars): allows global reset/restart on a public instance via the x-admin-token header
  *   LAB_INTERNAL_TOKEN   shared secret for the services' admin API (generated randomly if unset in process mode)
  */
 export function loadSettings(env: NodeJS.ProcessEnv = process.env): AppSettings {
@@ -34,6 +37,8 @@ export function loadSettings(env: NodeJS.ProcessEnv = process.env): AppSettings 
   } else if (mode === 'remote' && (token.length < 16 || token.startsWith('change-me'))) {
     throw new Error('LAB_INTERNAL_TOKEN must be a random value of at least 16 characters (do not use the .env.example placeholder)');
   }
+  const adminToken = env.LAB_ADMIN_TOKEN ? env.LAB_ADMIN_TOKEN : null;
+  if (adminToken !== null && adminToken.length < 16) throw new Error('LAB_ADMIN_TOKEN must be at least 16 characters');
   const port = Number(env.PORT ?? 8080);
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error(`invalid PORT ${env.PORT}`);
   return {
@@ -45,6 +50,7 @@ export function loadSettings(env: NodeJS.ProcessEnv = process.env): AppSettings 
     staticDir: env.STATIC_DIR ?? null,
     childHeapMb: profile.name === 'public' ? 32 : 128,
     trustProxy: env.TRUST_PROXY === '1',
+    adminToken,
     remoteUrls:
       mode === 'remote'
         ? {

@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
@@ -26,12 +27,29 @@ class ClientLimiter {
   }
 }
 
-export function createApp(settings: AppSettings, orch: Orchestrator): { app: Express; closeStreams: () => void } {
+function safeEqual(a: string | undefined, b: string | null): boolean {
+  if (!a || !b) return false;
+  const x = createHash('sha256').update(a).digest();
+  const y = createHash('sha256').update(b).digest();
+  return timingSafeEqual(x, y);
+}
+
+export interface StreamStats {
+  clients: number;
+  ipEntries: number;
+  timers: number;
+  listeners: number;
+}
+
+export function createApp(settings: AppSettings, orch: Orchestrator): { app: Express; closeStreams: () => void; streamStats: () => StreamStats } {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', settings.trustProxy ? 1 : false);
   const mgr = orch.manager;
   const limiter = new ClientLimiter(settings.profile.startsPerMinute);
+  /** The operator (holder of LAB_ADMIN_TOKEN) may do everything; visitors only what the limit profile allows. */
+  const isOperator = (req: Request) => safeEqual(req.header('x-admin-token'), settings.adminToken);
+  const globalControlsAllowed = (req: Request) => settings.profile.globalControls || isOperator(req);
 
   app.use((_req, res, next) => {
     res.setHeader('x-content-type-options', 'nosniff');
@@ -121,18 +139,26 @@ export function createApp(settings: AppSettings, orch: Orchestrator): { app: Exp
     if (!limiter.allow(req.ip ?? 'unknown')) return void res.status(429).json({ error: `rate limit: at most ${settings.profile.startsPerMinute} experiment starts per minute per client` });
     const r = orch.start(req.body);
     if (!r.ok) return void res.status(r.status).json({ error: r.errors[0] ?? 'invalid request', details: r.errors });
-    res.status(202).json({ id: r.id });
+    // the capability is shown exactly once, in this response; it is never stored in clear nor included in experiment reports
+    res.setHeader('cache-control', 'no-store');
+    res.status(202).json({ id: r.id, ownerToken: r.ownerToken });
   });
 
   api.post('/experiments/:id/cancel', (req, res) => {
+    const id = String(req.params.id);
+    // authorisation first: unauthorised attempts are rejected cheaply and never spend the owner's throttle budget
+    if (settings.profile.requireOwnerToken && !isOperator(req) && !orch.verifyOwner(id, req.header('x-experiment-token'))) {
+      return void res.status(403).json({ error: 'only the visitor who started this experiment can cancel it' });
+    }
     if (!limiter.allow(req.ip ?? 'unknown')) return void res.status(429).json({ error: 'rate limited' });
-    const ok = orch.cancel(String(req.params.id));
+    const ok = orch.cancel(id);
     if (!ok) return void res.status(409).json({ error: 'that experiment is not running' });
     res.status(202).json({ ok: true });
   });
 
-  api.post('/reset', async (_req, res) => {
-    if (!limiter.allow(_req.ip ?? 'unknown')) return void res.status(429).json({ error: 'rate limited' });
+  api.post('/reset', async (req, res) => {
+    if (!globalControlsAllowed(req)) return void res.status(403).json({ error: 'global reset is disabled on the public deployment (it would disrupt other visitors)' });
+    if (!limiter.allow(req.ip ?? 'unknown')) return void res.status(429).json({ error: 'rate limited' });
     try {
       await orch.resetAll();
       res.json({ ok: true, services: mgr.health() });
@@ -144,6 +170,7 @@ export function createApp(settings: AppSettings, orch: Orchestrator): { app: Exp
   api.post('/services/:name/restart', async (req, res) => {
     const name = String(req.params.name);
     if (!['gateway', 'catalog', 'order', 'payment'].includes(name)) return void res.status(404).json({ error: 'unknown service' });
+    if (!globalControlsAllowed(req)) return void res.status(403).json({ error: 'manual service restart is disabled on the public deployment' });
     if (orch.activeId) return void res.status(409).json({ error: 'cannot restart services while an experiment is running' });
     if (!limiter.allow(req.ip ?? 'unknown')) return void res.status(429).json({ error: 'rate limited' });
     try {
@@ -157,6 +184,7 @@ export function createApp(settings: AppSettings, orch: Orchestrator): { app: Exp
   // ---- Server-Sent Events: progress, ticks, timeline events, health changes
   const clients = new Set<Response>();
   const perIp = new Map<string, number>();
+  let liveTimers = 0; // keep-alive + health timers currently running (diagnostics and tests)
   const MAX_SSE_PER_IP = 6;
   const MAX_SSE_BUFFER = 256 * 1024; // drop clients that stop reading instead of buffering for them
   api.get('/stream', (req, res) => {
@@ -167,7 +195,7 @@ export function createApp(settings: AppSettings, orch: Orchestrator): { app: Exp
     res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache, no-transform', connection: 'keep-alive', 'x-accel-buffering': 'no' });
     const send = (e: StreamEvent) => {
       if (res.writableLength > MAX_SSE_BUFFER) {
-        res.destroy();
+        res.destroy(); // triggers the close handler below
         return;
       }
       res.write(`event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`);
@@ -178,13 +206,24 @@ export function createApp(settings: AppSettings, orch: Orchestrator): { app: Exp
     const unsub = orch.subscribe(send);
     const hb = setInterval(() => res.write(': keep-alive\n\n'), 15000);
     const healthTimer = setInterval(() => send({ type: 'health', data: mgr.health() }), 1000);
-    req.on('close', () => {
-      perIp.set(ip, Math.max(0, (perIp.get(ip) ?? 1) - 1));
+    liveTimers += 2;
+    // Idempotent cleanup: runs once, whichever of res/req 'close' fires first. Removes the listener, both timers,
+    // the client entry, and the per-IP counter entry when it reaches zero (no unbounded map growth).
+    let cleaned = false;
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
       clearInterval(hb);
       clearInterval(healthTimer);
+      liveTimers -= 2;
       unsub();
       clients.delete(res);
-    });
+      const left = (perIp.get(ip) ?? 1) - 1;
+      if (left <= 0) perIp.delete(ip);
+      else perIp.set(ip, left);
+    };
+    res.on('close', cleanup);
+    req.on('close', cleanup);
   });
 
   app.use('/api', api);
@@ -207,7 +246,7 @@ export function createApp(settings: AppSettings, orch: Orchestrator): { app: Exp
     app,
     closeStreams: () => {
       for (const c of clients) c.end();
-      clients.clear();
     },
+    streamStats: () => ({ clients: clients.size, ipEntries: perIp.size, timers: liveTimers, listeners: orch.listenerCount }),
   };
 }

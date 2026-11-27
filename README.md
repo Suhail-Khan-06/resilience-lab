@@ -19,7 +19,7 @@ In a distributed system one slow or failing dependency can take everything down:
 - **Honest metrics:** outcomes are `success`, `degraded`, `failed`, `timeout`, `rate_limited`, `rejected`. A fast rejection is never a success and never improves success latency. P50/P95/P99, goodput, error/timeout/rejection rates, recovery time, retries, amplification, peak concurrency, breaker transitions.
 - **Six built-in scenarios** with baseline / fault / recovery phases; **protected vs unprotected paired runs**, repeated trials with medians and ranges; auto-generated, evidence-based conclusions including trade-offs.
 - **Interactive workspace:** Overview, Experiment Lab (live charts and timeline), Service Topology (React Flow graph with health, faults, breaker states), Benchmark Comparison (downloadable JSON/CSV), in-app Documentation, one-click guided demo.
-- **Bounded by design:** strict validation, no user-supplied URLs or commands, server-side limits (rate, concurrency, duration, requests, retries, timeouts, memory, one experiment at a time, per-client throttling) with a tight `public` profile for free hosting.
+- **Bounded by design:** strict validation, no user-supplied URLs or commands, server-side limits (rate, concurrency, duration, requests, retries, timeouts, memory, one experiment at a time, per-client throttling) with a tight `public` profile for free hosting. On the public profile visitors are isolated: only the visitor who started an experiment (holder of its capability token) can cancel it, and global reset / manual restart are operator-only.
 
 ## Screenshots
 

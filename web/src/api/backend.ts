@@ -40,6 +40,28 @@ export class ApiError extends Error {
   }
 }
 
+// Capability tokens returned by POST /api/experiments. Kept in localStorage (bounded) so the visitor who started an
+// experiment can still cancel it after a reload or from a second tab. Never sent anywhere except the cancel request.
+const TOKEN_KEY = 'resiliencelab.ownerTokens';
+function loadTokens(): Record<string, string> {
+  try {
+    return JSON.parse(localStorage.getItem(TOKEN_KEY) ?? '{}') as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
+function saveToken(id: string, token: string): void {
+  try {
+    const all = loadTokens();
+    all[id] = token;
+    const keep = Object.entries(all).slice(-5); // at most the 5 most recent experiments
+    localStorage.setItem(TOKEN_KEY, JSON.stringify(Object.fromEntries(keep)));
+  } catch {
+    /* storage unavailable: cancelling still works for the in-memory session via the map below */
+  }
+}
+const memoryTokens = new Map<string, string>();
+
 async function json<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
@@ -68,8 +90,18 @@ export class LiveBackend implements Backend {
   loadConfig = () => json<AppConfig>('/api/config');
   listExperiments = () => json<ExperimentSummary[]>('/api/experiments');
   getExperiment = (id: string) => json<ExperimentResult>(`/api/experiments/${encodeURIComponent(id)}`);
-  startExperiment = (req: ExperimentRequest) => json<{ id: string }>('/api/experiments', { method: 'POST', body: JSON.stringify(req) });
-  cancel = async (id: string) => void (await json(`/api/experiments/${encodeURIComponent(id)}/cancel`, { method: 'POST', body: '{}' }));
+  startExperiment = async (req: ExperimentRequest) => {
+    const r = await json<{ id: string; ownerToken?: string }>('/api/experiments', { method: 'POST', body: JSON.stringify(req) });
+    if (r.ownerToken) {
+      memoryTokens.set(r.id, r.ownerToken);
+      saveToken(r.id, r.ownerToken);
+    }
+    return { id: r.id };
+  };
+  cancel = async (id: string) => {
+    const token = memoryTokens.get(id) ?? loadTokens()[id];
+    await json(`/api/experiments/${encodeURIComponent(id)}/cancel`, { method: 'POST', body: '{}', headers: token ? { 'x-experiment-token': token } : {} });
+  };
   reset = async () => void (await json('/api/reset', { method: 'POST', body: '{}' }));
   restartService = async (name: ServiceName) => void (await json(`/api/services/${name}/restart`, { method: 'POST', body: '{}' }));
   topology = () => json<TopologyResponse>('/api/topology');

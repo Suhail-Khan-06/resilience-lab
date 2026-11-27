@@ -12,7 +12,8 @@ interface Waiter {
 
 /**
  * Bulkhead: caps concurrent executions of a protected resource so one slow dependency cannot
- * consume every worker. Optional bounded FIFO wait queue. acquire() is O(1).
+ * consume every worker. Optional bounded FIFO wait queue. Immediate admit/reject is O(1); with a queue, handing
+ * a slot over uses Array.shift() and timeout removal uses indexOf+splice, both O(q) worst case (q is bounded).
  * With maxQueue = 0 an over-limit call is rejected immediately (fail fast).
  */
 export class Bulkhead {

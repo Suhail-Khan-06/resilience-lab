@@ -225,6 +225,10 @@ export interface LimitProfile {
   maxRssMb: number;
   /** Multiplier applied to scenario default rates and simulated service capacity. */
   loadScale: number;
+  /** Cancelling an experiment requires the capability token returned when it was started. */
+  requireOwnerToken: boolean;
+  /** Global reset and manual service restart are available to every visitor (local) or only to the operator (public). */
+  globalControls: boolean;
 }
 
 // ---------------------------------------------------------------- metrics + results

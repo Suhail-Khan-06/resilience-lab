@@ -1,5 +1,5 @@
 import os from 'node:os';
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { buildResilienceConfig } from '../resilience/config.js';
 import { deriveSeed } from '../resilience/rng.js';
 import { resolvePools } from '../shared/scenarios.js';
@@ -29,7 +29,8 @@ import { resolveExperiment, type ResolvedExperiment } from './validation.js';
 const WARMUP_REQUESTS = 20;
 const TICK_MS = 500;
 
-export type StartResult = { ok: true; id: string } | { ok: false; status: number; errors: string[] };
+/** `ownerToken` is a capability: whoever holds it may cancel this experiment. It is returned once and never stored in clear. */
+export type StartResult = { ok: true; id: string; ownerToken: string } | { ok: false; status: number; errors: string[] };
 
 interface Active {
   id: string;
@@ -70,6 +71,7 @@ function staticLimitations(profile: LimitProfile, mode: 'process' | 'remote'): s
 export class Orchestrator {
   readonly store: ExperimentStore;
   private active: Active | null = null;
+  private readonly ownerHashes = new Map<string, Buffer>(); // experiment id -> sha256(ownerToken); removed when the experiment ends
   private readonly listeners = new Set<(e: StreamEvent) => void>();
 
   constructor(
@@ -129,8 +131,24 @@ export class Orchestrator {
     this.store.add(result);
     const abort = new AbortController();
     const done = this.execute(exp, result, abort);
+    const ownerToken = randomBytes(24).toString('base64url');
+    this.ownerHashes.set(id, createHash('sha256').update(ownerToken).digest());
+    void done.finally(() => this.ownerHashes.delete(id));
     this.active = { id, abort, result, done };
-    return { ok: true, id };
+    return { ok: true, id, ownerToken };
+  }
+
+  /** Constant-time check of an ownership capability. False for unknown/finished experiments and missing tokens. */
+  verifyOwner(id: string, token: string | undefined): boolean {
+    const expected = this.ownerHashes.get(id);
+    if (!expected || !token) return false;
+    const given = createHash('sha256').update(token).digest();
+    return given.length === expected.length && timingSafeEqual(given, expected);
+  }
+
+  /** Number of stream listeners currently subscribed (diagnostics and tests). */
+  get listenerCount(): number {
+    return this.listeners.size;
   }
 
   cancel(id: string): boolean {

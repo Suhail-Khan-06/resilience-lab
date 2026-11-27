@@ -6,7 +6,7 @@ Be explicit about these when presenting the project.
 - **Single host, loopback networking.** No real latency, loss or bandwidth limits. Compare configurations with each other, not with production.
 - **Shared CPU.** The load generator, control plane and all services share the same machine (and in process mode the same kernel scheduler). Under heavy load the generator can distort measurements; `client_dropped` and peak concurrency are reported to expose saturation.
 - **Simulated services.** State is in memory and service times are modelled. Faults are real at the HTTP and process level, but service behaviour is a model, not a production system.
-- **Small samples.** A 24 s run at 40 req/s yields about 500 requests in the fault phase or fewer; tail percentiles from small samples are unstable. Use repeated trials; the comparison marks overlapping ranges as "similar".
+- **Small samples.** A 24 s run at 40 req/s yields about 500 requests in the fault phase or fewer; tail percentiles from small samples are unstable. Use repeated trials. The comparison distinguishes *similar* (medians within tolerance) from *inconclusive* (medians differ beyond tolerance but the trial min-max ranges overlap); with only 3 trials, ranges are coarse and a disjoint-range "better/worse" is evidence, not proof.
 - **Resolution.** Timelines and recovery time use 0.5 s buckets (recovery resolution 0.5-1 s). Latency timer resolution is about 1 ms.
 - **Recovery definition** is success-rate based. It does not capture latency recovery, queue drain time or data reconciliation.
 - **Scenario parameters are tuned** (capacities, rates, timeouts) so each mechanism's effect is observable. Results show the mechanisms' behaviour under these settings, not general superiority.
@@ -23,7 +23,7 @@ Be explicit about these when presenting the project.
 - Deferred payments are only counted and acknowledged; there is no reconciliation worker.
 - Idempotency stores are bounded LRUs: a key evicted after 5000 newer keys would no longer be deduplicated.
 - Health checks are shallow on purpose (a gray-failing service still answers `/health`); breakers, not health checks, detect gray failure.
-- One experiment at a time; history is in memory and lost on restart. Anyone who can reach a public instance can cancel a running experiment (state-changing endpoints are rate-limited and reject cross-origin browser requests, but there are no user accounts).
+- One experiment at a time; history is in memory and lost on restart. Public-instance isolation is lightweight: cancelling needs the per-experiment capability token returned to the visitor who started it (bearer secret, kept in that browser's `localStorage`, so XSS or a shared browser profile would expose it), and global reset and manual service restart are unavailable to visitors (operator-only via `LAB_ADMIN_TOKEN`). There are still no user accounts: any visitor can start an experiment (throttled per client address, 6 per minute) and thereby occupy the single experiment slot, and everyone can watch every experiment's live stream. The local profile has no isolation because it is meant for a single trusted user bound to localhost.
 - In Docker Compose mode the control plane cannot read child memory, so the memory guard counts only its own process there.
 - `/internal/register` stores what services report (used for the topology and health view) but never uses it for routing.
 

@@ -109,6 +109,7 @@ export function Docs() {
           <ul>
             <li><b>Local, distributed (Docker Compose):</b> every service is its own container on a private network; the control plane only publishes its own port. Crashes are real container process exits restarted by Docker.</li>
             <li><b>Public, bounded (Render free web service):</b> one Node process serves the UI and API and spawns the four services as child processes on loopback. Scaled-down rates, one experiment at a time, per-client rate limits, capped duration and memory. Free instances have about 512 MB RAM and a fraction of a CPU, spin down after idle time and have ephemeral storage, so cold starts take up to a minute and history is lost on restart.</li>
+            <li><b>Visitor isolation (public instance):</b> starting an experiment returns a one-time capability token that your browser keeps; only the holder can cancel it. Global reset and manual restart are disabled for visitors, while experiments still kill and restart services automatically.</li>
             <li><b>Static GitHub Pages fallback:</b> no backend at all; replays experiments that were really recorded locally, clearly labelled as not live.</li>
           </ul>
         </div>

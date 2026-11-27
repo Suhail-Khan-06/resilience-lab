@@ -24,9 +24,10 @@ stateDiagram-v2
   half_open --> open: any probe failure (timer restarts)
 ```
 
-- Window: ring buffer of the last `windowSize` outcomes plus a running failure count, so every operation is O(1) and memory is O(windowSize).
+- Window: ring buffer of the last `windowSize` outcomes plus a running failure count. `tryAcquire`, `recordSuccess`, `recordFailure`, `getState` and every transition are O(1); memory is O(windowSize), allocated once. Closing the breaker resets the window in O(1) by zeroing `ringPos`, `ringCount` and `failures` rather than refilling the array: slot contents are only read when the window is full, and a full window means every slot has been rewritten since the reset.
 - Failures: timeout, connection error, 5xx, or a downstream rejection marker. 4xx responses are not failures.
-- Half-open admits at most `halfOpenMaxCalls` concurrent probes; stale outcomes from calls admitted before a transition are ignored.
+- Half-open admits at most `halfOpenMaxCalls` concurrent probes.
+- **Generations.** The breaker keeps a generation counter that advances on *every* state transition and on `reset()`. `tryAcquire()` stamps each permit with the generation it was issued in, and `recordSuccess`/`recordFailure` ignore any permit whose generation is not the current one. This closes two races: (1) a slow half-open probe from an earlier cycle completing after the breaker re-opened and entered a new half-open cycle can no longer close it, re-open it, or free/consume one of the new cycle's probe slots; (2) a closed-state call that outlives a whole open/half-open/closed cycle can no longer add its outcome to the new sliding window. Tests: `server/test/unit/circuitBreaker.test.ts`, section "generations (stale outcomes)", deterministic via the injected clock.
 - The open to half-open transition is evaluated lazily on `tryAcquire`/`getState`, so no timers are needed and tests can drive time.
 
 ## Exponential backoff with jitter (`backoff.ts`)
@@ -49,11 +50,11 @@ A retry happens only if all hold:
 
 ## Idempotency (`services/payment.ts`, `services/order.ts`)
 
-`POST /charge` and `POST /orders` require an `Idempotency-Key`. The first result for a key is stored in a bounded LRU (`lru.ts`, `Map` insertion order, O(1)) and replayed for duplicates, with `x-idempotent-replay: true`. The check-and-commit in payment has no `await` between lookup and store, so concurrent duplicates cannot both commit. Integration tests assert exactly one committed charge under retries and under four concurrent duplicates.
+`POST /charge` and `POST /orders` require an `Idempotency-Key`. The first result for a key is stored in a bounded LRU (`lru.ts`, `Map` insertion order, O(1) average) and replayed for duplicates, with `x-idempotent-replay: true`. The check-and-commit in payment has no `await` between lookup and store, so concurrent duplicates cannot both commit. Integration tests assert exactly one committed charge under retries and under four concurrent duplicates.
 
 ## Bulkhead (`bulkhead.ts`)
 
-A semaphore with an optional bounded FIFO wait queue. `acquire()` is O(1); with `maxQueue = 0` an over-limit call is rejected immediately. A slot is handed directly to the next waiter on release, so the active count never overshoots. It wraps the whole call including retries and backoff sleeps, so retries cannot raise concurrency above the limit. `WorkPool` uses the same mechanics to model service capacity.
+A semaphore with an optional bounded FIFO wait queue. Admitting or rejecting immediately is O(1); with `maxQueue = 0` (every built-in scenario) an over-limit call is rejected at once and no queue exists. With a queue, enqueueing is an amortised O(1) `push`, but handing a slot to the next waiter uses `Array.shift()` (O(q) worst case in V8, fast for the small bounded queues used here) and removing a timed-out waiter uses `indexOf` + `splice` (O(q)). A slot is handed directly to the next waiter on release, so the active count never overshoots. It wraps the whole call including retries and backoff sleeps, so retries cannot raise concurrency above the limit. `WorkPool` uses the same mechanics to model service capacity.
 
 ## Timeouts (`resilientClient.ts`)
 
@@ -78,3 +79,28 @@ Per request, in order: added latency (`latencyMs` +/- `latencyJitterMs`, held in
 ## Load generation (`control/loadGenerator.ts`)
 
 Open-loop: requests are issued by schedule (`floor(elapsed * rps) - issued` per 5 ms tick), independent of response time, which avoids coordinated omission. A bounded `maxInFlight` protects the generator; requests that cannot be sent are counted as `client_dropped` and reported, never hidden. Item choice and request mix use a seeded RNG, with 80% of reads on 20 hot items so the stale-cache fallback has realistic hit rates.
+
+## Complexity (audited against the code)
+
+`q` = queue length, `W` = window size, `n` = number of samples, `L` = breaker log length (at most 500), `h` = hung requests, `R` = trials, `M` = metrics.
+
+| Operation | Time | Space | Notes |
+|---|---|---|---|
+| `TokenBucket.tryRemove` / `available` | O(1) | O(1) | lazy refill, no timers |
+| `CircuitBreaker` acquire / record / state / transition / reset | O(1) | O(W) once | window reset zeroes counters; the ring is never refilled |
+| `RetryBudget`, `backoffDelayMs`, eligibility checks | O(1) | O(1) | |
+| `Bulkhead.acquire` admit or reject | O(1) | O(1) | |
+| `Bulkhead` enqueue | O(1) amortised | O(q) | `Array.push` |
+| `Bulkhead` / `WorkPool` release with waiters | O(q) worst case | | `Array.shift`; O(1) in practice for small q, a deque would make it strict O(1) |
+| `Bulkhead` queue-timeout removal | O(q) | | `indexOf` + `splice` |
+| `LruCache.get` / `set` | O(1) average | O(max entries) | `Map` hash operations; `get` is delete + set; eviction takes `keys().next()` |
+| `FaultEngine.decide` | O(1) | O(1) | |
+| `FaultEngine.releaseHung` / `clear` | O(h) | | one callback per hung request |
+| `ServiceBase` breaker-event log append / read since `seq` | O(1) / O(L) | O(L) | `filter` over at most 500 entries; trimming uses `splice` (O(L)) |
+| `percentile` on sorted input | O(1) | O(1) | |
+| `latencyStats`, `windowStats` | O(n log n) | O(n) | copy + sort per latency population |
+| `computeRecoveryTime` | O(buckets) | O(1) | linear scan |
+| `buildComparison` | O(M R log R) | O(M R) | medians sort R values per metric |
+| `ExperimentStore.add` eviction / `list` | O(N) | | N <= 30 stored experiments (`find` / reverse of the map) |
+
+The queue sizes, window sizes and store sizes are all bounded by validated limits, which is why the O(q) and O(L) terms are small constants in practice, but they are not O(1) and are not described as such.

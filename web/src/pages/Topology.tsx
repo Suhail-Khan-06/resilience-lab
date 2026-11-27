@@ -55,7 +55,8 @@ const SUB: Record<string, string> = {
 const breakerColor = (s: BreakerState | undefined) => (s === 'open' ? 'var(--bad)' : s === 'half_open' ? 'var(--warn)' : 'var(--text-3)');
 
 export function Topology() {
-  const { health, running, progress, connection } = useLab();
+  const { config, health, running, progress, connection } = useLab();
+  const canRestart = (config?.profile.globalControls ?? true) && !IS_STATIC;
   const [selected, setSelected] = useState<ServiceName | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -147,7 +148,10 @@ export function Topology() {
               <div>in flight <b>{sel.inFlight ?? 'n/a'}</b> · queued <b>{sel.queueDepth ?? 'n/a'}</b></div>
               <div>fault: {sel.fault ? <code>{JSON.stringify({ latencyMs: sel.fault.latencyMs, errorRate: sel.fault.errorRate, timeoutRate: sel.fault.timeoutRate })}</code> : 'n/a'}</div>
               <div>breakers: {Object.keys(sel.breakers).length ? Object.entries(sel.breakers).map(([t, s]) => `${t}: ${s}`).join(', ') : 'none configured'}</div>
-              <div><button className="sm" onClick={restart} disabled={busy || running}>Restart process</button></div>
+              <div>
+                <button className="sm" onClick={restart} disabled={busy || running || !canRestart}>Restart process</button>
+                {!canRestart && <p className="small muted" style={{ marginTop: 6 }}>{IS_STATIC ? 'Not available in the static build.' : 'Manual restart is disabled on the public deployment so one visitor cannot disrupt another. Experiments still kill and restart services automatically.'}</p>}
+              </div>
               {msg && <div role="status">{msg}</div>}
             </div>
           )}

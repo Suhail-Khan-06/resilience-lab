@@ -45,6 +45,8 @@ Render's own docs host was not reachable from the authoring sandbox, so these co
 
 **Measured memory footprint (public profile, this sandbox: Node 22, Linux x64):** about 315 MB total resident memory idle (5 Node processes of roughly 60-65 MB each: the control plane plus gateway, catalog, order and payment) and about 385 MB at the peak of a compare run, against the 512 MB limit. That is workable but leaves limited headroom, so the server counts the **whole process tree** (read from `/proc` on Linux) and refuses new experiments, or aborts a running one, above 450 MB. Each Node process has a floor of about 60 MB, which is why the four services are not split further. Render's own accounting may differ; if the instance is OOM-killed, lower `LAB_PROFILE=public` limits or move to a paid plan.
 
+**Visitor isolation on the public instance:** starting an experiment returns a one-time capability token (the browser keeps it; the server stores only its SHA-256 hash). Only the holder can cancel that experiment, so an unrelated visitor cannot stop it. Global reset and manual service restart return 403 for visitors; experiments still kill, restart and recover services automatically. Same-origin checks, per-client throttles and all resource limits are unchanged. The local profile keeps the open behaviour for a single trusted user.
+
 Consequences: expect cold starts; results from the public instance are dominated by the tiny CPU share and must not be compared with local numbers; experiments are deliberately scaled down and bounded so the public deployment cannot be used as a load-testing service.
 
 ## 4. Static fallback (GitHub Pages)
@@ -60,6 +62,7 @@ Consequences: expect cold starts; results from the public instance are dominated
 | `LAB_PROFILE` | control plane | `local` (default) or `public` limit profile |
 | `SERVICE_MODE` | control plane | `process` (default) or `remote` (Compose) |
 | `LAB_INTERNAL_TOKEN` | all | Admin API secret; random per boot in process mode; required in remote mode (at least 16 random characters, the `.env.example` placeholder is rejected) |
+| `LAB_ADMIN_TOKEN` | control plane | Optional operator secret (at least 16 characters). On the public profile, visitors cannot reset the lab or restart services; sending this value in the `x-admin-token` header enables those operations (and cancelling any experiment). Not set in `render.yaml`; add it in the Render dashboard if you want operator access |
 | `TRUST_PROXY` | control plane | `1` to trust `X-Forwarded-For` (set in `render.yaml`); leave unset when clients connect directly, otherwise the per-client throttle can be spoofed |
 | `STATIC_DIR` | control plane | Override the built UI directory |
 | `SERVICE`, `CONTROL_URL`, `CATALOG_URL`, `ORDER_URL`, `PAYMENT_URL`, `GATEWAY_URL`, `SERVICE_PUBLIC_URL`, `CRASH_MARKER_FILE`, `POOL_SCALE` | services | Set by the process manager or `docker-compose.yml` |

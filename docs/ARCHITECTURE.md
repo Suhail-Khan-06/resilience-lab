@@ -98,6 +98,7 @@ stateDiagram-v2
 
 - The only things users can choose are a scenario id, a mode, bounded numbers and booleans. Request schemas are strict (`zod`, unknown keys rejected). There is no field that accepts a URL, host, command or file path, so load and faults can only reach the four bundled services.
 - Services bind to `127.0.0.1` in process mode and sit on an `internal: true` Docker network in Compose mode. Their admin API requires a per-boot random token (`x-lab-token`, constant-time compare).
+- Visitor isolation (public profile): `POST /api/experiments` returns a random capability token once; cancel requires it (server keeps only a SHA-256 hash, constant-time compare). Global reset and manual restart require the operator token (`LAB_ADMIN_TOKEN`). Local profile: open, for one trusted user.
 - Server-side limits (`LimitProfile`): rate, in-flight, phase and run length, total requests per run, repeats, retries, timeouts, crash downtime, stored experiments, SSE clients, per-client experiment starts per minute, total RSS of the control plane and its child services, and one experiment at a time.
 
 ## Deployment shapes

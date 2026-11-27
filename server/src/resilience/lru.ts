@@ -1,4 +1,4 @@
-/** Bounded LRU map (Map preserves insertion order; re-insert on access). O(1) get/set. */
+/** Bounded LRU map (Map preserves insertion order; re-insert on access). O(1) average get/set. */
 export class LruCache<K, V> {
   private readonly map = new Map<K, V>();
   constructor(private readonly maxEntries: number) {}

@@ -215,6 +215,8 @@ export const LOCAL_LIMITS: LimitProfile = {
   startsPerMinute: 30,
   maxRssMb: 2048,
   loadScale: 1,
+  requireOwnerToken: false,
+  globalControls: true,
 };
 
 export const PUBLIC_LIMITS: LimitProfile = {
@@ -236,6 +238,8 @@ export const PUBLIC_LIMITS: LimitProfile = {
   startsPerMinute: 6,
   maxRssMb: 450,
   loadScale: 0.25,
+  requireOwnerToken: true,
+  globalControls: false,
 };
 
 /** Return a copy of a scenario with rates, pools and capacities scaled for a limit profile. */

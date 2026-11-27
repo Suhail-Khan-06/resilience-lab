@@ -86,10 +86,16 @@ export function Lab() {
     if (!progress) return;
     try { await backend.cancel(progress.experimentId); } catch (e) { setErrors([(e as Error).message]); }
   };
+  const globalControls = lim.globalControls;
   const reset = async () => {
     setBusy(true);
     setErrors([]);
-    try { await backend.reset(); clearLive(); setStartedId(null); } catch (e) { setErrors([(e as Error).message]); } finally { setBusy(false); }
+    try {
+      // On a public deployment a global reset would disrupt other visitors, so the button only clears this view.
+      if (globalControls) await backend.reset();
+      clearLive();
+      setStartedId(null);
+    } catch (e) { setErrors([(e as Error).message]); } finally { setBusy(false); }
   };
 
   const finished = startedId ? experiments.find((e) => e.id === startedId && e.status !== 'running') : undefined;
@@ -239,7 +245,7 @@ export function Lab() {
               <div className="row">
                 <button className="primary" onClick={start} disabled={busy || running || numberInvalid}>{IS_STATIC ? 'Replay recorded run' : 'Start experiment'}</button>
                 <button className="danger" onClick={stop} disabled={!running}>Stop</button>
-                <button onClick={reset} disabled={busy}>Reset services</button>
+                <button onClick={reset} disabled={busy || (!globalControls && running)} title={globalControls ? 'Cancel anything running, clear all faults and restart crashed services' : 'Clears the charts on this page. Global reset is disabled on the public deployment.'}>{globalControls ? 'Reset services' : 'Clear view'}</button>
                 {numberInvalid && <span className="small" style={{ color: 'var(--bad)' }}>Fill in every numeric field.</span>}
               </div>
             </div>

@@ -2,7 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import type { Server } from 'node:http';
-import { createApp } from './control/api.js';
+import { createApp, type StreamStats } from './control/api.js';
 import { loadSettings } from './control/config.js';
 import { collectEnvironment, Orchestrator } from './control/orchestrator.js';
 import { ProcessServiceManager, RemoteServiceManager, type ServiceManager } from './control/serviceManager.js';
@@ -13,6 +13,7 @@ export interface RunningServer {
   orchestrator: Orchestrator;
   manager: ServiceManager;
   shutdown: () => Promise<void>;
+  streamStats: () => StreamStats;
 }
 
 /** Start the control plane (HTTP API + static UI + service manager). Used by main(), tests and the benchmark CLI. */
@@ -64,7 +65,7 @@ export async function startControlPlane(overrides: NodeJS.ProcessEnv = {}): Prom
       server.closeAllConnections();
       await new Promise<void>((r) => server.close(() => r()));
     })());
-  return { server, port, orchestrator, manager, shutdown };
+  return { server, port, orchestrator, manager, shutdown, streamStats: built.streamStats };
 }
 
 async function main(): Promise<void> {

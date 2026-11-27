@@ -20,6 +20,7 @@ export default defineConfig({
   use: { trace: 'off', screenshot: 'only-on-failure', launchOptions: executablePath ? { executablePath } : {} },
   projects: [
     { name: 'live', testMatch: /live\..*\.spec\.ts/, use: { ...devices['Desktop Chrome'], baseURL: 'http://127.0.0.1:4173' } },
+    { name: 'public', testMatch: /public\..*\.spec\.ts/, use: { ...devices['Desktop Chrome'], baseURL: 'http://127.0.0.1:4175' } },
     { name: 'static', testMatch: /static\..*\.spec\.ts/, use: { ...devices['Desktop Chrome'], baseURL: 'http://127.0.0.1:4174' } },
   ],
   webServer: [
@@ -27,6 +28,14 @@ export default defineConfig({
       command: 'node server/dist/server.js',
       url: 'http://127.0.0.1:4173/healthz',
       env: { PORT: '4173', HOST: '127.0.0.1', LAB_PROFILE: 'local' },
+      reuseExistingServer: false,
+      timeout: 60_000,
+    },
+    {
+      // the PUBLIC profile: tight limits, capability-token cancel, no global reset/restart for visitors
+      command: 'node server/dist/server.js',
+      url: 'http://127.0.0.1:4175/healthz',
+      env: { PORT: '4175', HOST: '127.0.0.1', LAB_PROFILE: 'public' },
       reuseExistingServer: false,
       timeout: 60_000,
     },

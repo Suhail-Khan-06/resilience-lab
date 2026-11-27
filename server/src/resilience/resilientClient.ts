@@ -129,7 +129,7 @@ export class ResilientClient {
     let attempts = 0;
     let retries = 0;
     for (;;) {
-      let permit: Permit = { allowed: true, probe: false };
+      let permit: Permit = { allowed: true, probe: false, generation: 0 }; // placeholder when no breaker is configured
       if (this.breaker) {
         permit = this.breaker.tryAcquire();
         if (!permit.allowed) {
