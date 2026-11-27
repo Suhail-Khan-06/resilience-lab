@@ -10,6 +10,8 @@ interface MetricSpec {
   abs: number;
   rel: number;
   get: (r: RunResult) => number | null;
+  /** A null value means "never happened" (recovery): treat as the worst possible value instead of dropping it. */
+  nullIsWorst?: boolean;
 }
 
 const fault = (r: RunResult) => r.phases.fault;
@@ -28,7 +30,7 @@ const SPECS: MetricSpec[] = [
   { key: 'fault.catalogSuccess', label: 'Catalog reads: success rate (fault phase)', unit: '%', phase: 'fault', higherIsBetter: true, abs: 0.02, rel: 0, get: (r) => r.faultByKind.catalog.successRate },
   { key: 'fault.orderSuccess', label: 'Orders: success rate (fault phase)', unit: '%', phase: 'fault', higherIsBetter: true, abs: 0.02, rel: 0, get: (r) => r.faultByKind.order.successRate },
   { key: 'fault.orderAvailability', label: 'Orders: availability incl. degraded (fault phase)', unit: '%', phase: 'fault', higherIsBetter: true, abs: 0.02, rel: 0, get: (r) => r.faultByKind.order.availability },
-  { key: 'recovery', label: 'Recovery time', unit: 's', phase: 'run', higherIsBetter: false, abs: 0.5, rel: 0, get: (r) => r.recoveryTimeSec },
+  { key: 'recovery', label: 'Recovery time', unit: 's', phase: 'run', higherIsBetter: false, abs: 0.5, rel: 0, get: (r) => r.recoveryTimeSec, nullIsWorst: true },
   { key: 'overall.successRate', label: 'Success rate, strict (whole run)', unit: '%', phase: 'overall', higherIsBetter: true, abs: 0.02, rel: 0, get: (r) => r.overall.successRate },
   { key: 'run.retries', label: 'Retry attempts', unit: 'count', phase: 'run', higherIsBetter: null, abs: 5, rel: 0.1, get: (r) => r.retryAttempts },
   { key: 'run.amplification', label: 'Payment amplification (payment requests / order requests)', unit: 'x', phase: 'run', higherIsBetter: false, abs: 0.1, rel: 0.05, get: (r) => r.paymentAmplification },
@@ -36,24 +38,30 @@ const SPECS: MetricSpec[] = [
   { key: 'run.peakConcurrency', label: 'Peak client concurrency', unit: 'count', phase: 'run', higherIsBetter: false, abs: 2, rel: 0.1, get: (r) => r.peakConcurrency },
 ];
 
-function summarize(values: Array<number | null>): MetricSummary {
-  const nums = values.filter((v): v is number => v !== null).sort((a, b) => a - b);
+function summarize(values: Array<number | null>, nullIsWorst = false): MetricSummary {
+  const mapped = nullIsWorst ? values.map((v) => (v === null ? Infinity : v)) : values;
+  const nums = mapped.filter((v): v is number => v !== null).sort((a, b) => a - b);
   if (nums.length === 0) return { median: null, min: null, max: null, values };
   const mid = Math.floor(nums.length / 2);
   const median = nums.length % 2 ? nums[mid]! : (nums[mid - 1]! + nums[mid]!) / 2;
-  return { median, min: nums[0]!, max: nums[nums.length - 1]!, values };
+  const finite = (v: number) => (Number.isFinite(v) ? v : null);
+  return { median: finite(median), neverRecovered: nullIsWorst && !Number.isFinite(median), min: finite(nums[0]!), max: finite(nums[nums.length - 1]!), values };
 }
 
 function verdictFor(spec: MetricSpec, a: MetricSummary, b: MetricSummary): MetricComparison['verdict'] {
-  if (a.median === null || b.median === null) return 'n/a';
   if (spec.higherIsBetter === null) return 'n/a';
+  if (spec.nullIsWorst && (a.neverRecovered || b.neverRecovered)) {
+    if (a.neverRecovered && b.neverRecovered) return 'similar';
+    return (b.neverRecovered ? false : true) === !spec.higherIsBetter ? 'better' : 'worse';
+  }
+  if (a.median === null || b.median === null) return 'n/a';
   const diff = b.median - a.median;
   const absDiff = Math.abs(diff);
   const scale = Math.max(Math.abs(a.median), Math.abs(b.median));
   if (absDiff <= spec.abs || (spec.rel > 0 && absDiff <= spec.rel * scale)) return 'similar';
-  // with repeated trials, overlapping min-max ranges are not evidence of a difference
+  // with repeated trials, overlapping min-max ranges mean the difference is not established
   if (a.min !== null && a.max !== null && b.min !== null && b.max !== null && a.values.length > 1 && b.values.length > 1) {
-    if (a.min <= b.max && b.min <= a.max) return 'similar';
+    if (a.min <= b.max && b.min <= a.max) return 'inconclusive';
   }
   return (diff > 0) === spec.higherIsBetter ? 'better' : 'worse';
 }
@@ -69,8 +77,8 @@ export function buildComparison(exp: Pick<ExperimentResult, 'runs'> & { labels: 
   const trials = Math.min(a.length, b.length);
 
   const metrics: MetricComparison[] = SPECS.map((spec) => {
-    const ua = summarize(a.map(spec.get));
-    const pb = summarize(b.map(spec.get));
+    const ua = summarize(a.map(spec.get), spec.nullIsWorst);
+    const pb = summarize(b.map(spec.get), spec.nullIsWorst);
     const deltaAbs = ua.median !== null && pb.median !== null ? pb.median - ua.median : null;
     const deltaPct = deltaAbs !== null && ua.median !== null && ua.median !== 0 ? deltaAbs / Math.abs(ua.median) : null;
     return { key: spec.key, label: spec.label, unit: spec.unit, phase: spec.phase, higherIsBetter: spec.higherIsBetter, unprotected: ua, protected: pb, deltaAbs, deltaPct, verdict: verdictFor(spec, ua, pb) };
@@ -122,8 +130,9 @@ export function buildComparison(exp: Pick<ExperimentResult, 'runs'> & { labels: 
     conclusions.push(`Goodput in the fault phase was similar (${good.unprotected.median?.toFixed(1)} vs ${good.protected.median?.toFixed(1)} successful req/s): protection did not increase useful throughput in this scenario.`);
   }
   const rec = m('recovery');
-  if (rec.unprotected.median !== null || rec.protected.median !== null) {
-    conclusions.push(`Recovery time after the fault ended: ${rec.unprotected.median === null ? 'never recovered' : rec.unprotected.median.toFixed(1) + ' s'} (${L.unprotected}) vs ${rec.protected.median === null ? 'never recovered' : rec.protected.median.toFixed(1) + ' s'} (${L.protected}).`);
+  if (rec.unprotected.median !== null || rec.protected.median !== null || rec.unprotected.neverRecovered || rec.protected.neverRecovered) {
+    const recText = (m: typeof rec.unprotected) => (m.neverRecovered ? 'never recovered in most trials' : m.median === null ? 'n/a' : `${m.median.toFixed(1)} s`);
+    conclusions.push(`Recovery time after the fault ended (0 = already recovered when the fault ended): ${recText(rec.unprotected)} (${L.unprotected}) vs ${recText(rec.protected)} (${L.protected}).`);
     if (rec.verdict === 'worse') tradeoffs.push('Protected recovery was slower: an open circuit breaker keeps rejecting until its open window elapses and half-open probes succeed, even after the dependency is healthy again.');
   }
   const amp = m('run.amplification');
@@ -139,7 +148,7 @@ export function buildComparison(exp: Pick<ExperimentResult, 'runs'> & { labels: 
     if (x.higherIsBetter !== null && x.verdict === 'worse') tradeoffs.push(`${L.protected} was worse on "${x.label}" (${x.unprotected.median?.toFixed(2)} -> ${x.protected.median?.toFixed(2)} ${x.unit === '%' ? '(fraction)' : x.unit}).`);
   }
 
-  caveats.push(trials === 1 ? 'Single trial per configuration: there is no variance estimate, so small differences may be noise. Use repeats >= 3 for medians and ranges.' : `${trials} trials per configuration; table shows medians, with min-max ranges. Overlapping ranges are reported as "similar".`);
+  caveats.push(trials === 1 ? 'Single trial per configuration: there is no variance estimate, so small differences may be noise. Use repeats >= 3 for medians and ranges.' : `${trials} trials per configuration; table shows medians, with min-max ranges. Where the medians differ but the min-max ranges overlap, the verdict is "inconclusive".`);
   const dropped = done.reduce((n, r) => n + r.clientDropped, 0);
   if (dropped > 0) caveats.push(`The load generator dropped ${dropped} request(s) because its own in-flight cap was reached; these are excluded from totals.`);
   const smallSample = done.some((r) => r.phases.fault.total < 100);

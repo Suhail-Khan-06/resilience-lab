@@ -168,6 +168,21 @@ describe('service crash, restart and health monitoring', () => {
     expect((await order(gw, 'crash-2')).status).toBe(201);
   });
 
+  it('a crash with no downtime still restarts the service (no race between kill and restart)', async () => {
+    await reset(m);
+    const before = (await state(m, 'catalog')).pid;
+    await m.crash('catalog', 0);
+    const deadline = Date.now() + 15_000;
+    let up = false;
+    while (Date.now() < deadline && !up) {
+      await m.pollAll();
+      up = m.health().find((s) => s.name === 'catalog')!.status === 'up';
+      if (!up) await new Promise((r) => setTimeout(r, 200));
+    }
+    expect(up).toBe(true);
+    expect((await state(m, 'catalog')).pid).not.toBe(before);
+  });
+
   it('explicit service registration endpoint data is exposed by the registry', () => {
     m.register({ name: 'catalog', url: m.url('catalog'), pid: 1, startedAt: 2 });
     expect(m.registered().find((r) => r.name === 'catalog')).toMatchObject({ url: m.url('catalog') });

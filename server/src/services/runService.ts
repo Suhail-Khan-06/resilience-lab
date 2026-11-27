@@ -80,6 +80,18 @@ async function main(): Promise<void> {
   });
   server.keepAliveTimeout = 30_000;
 
+  // Process mode: exit if the control plane disappears (e.g. it was OOM-killed), so no orphan keeps the port.
+  const parent = Number(process.env.PARENT_PID ?? 0);
+  if (parent > 0) {
+    setInterval(() => {
+      try {
+        process.kill(parent, 0);
+      } catch {
+        process.exit(0);
+      }
+    }, 2000).unref();
+  }
+
   const shutdown = () => {
     svc.fault.releaseHung();
     server.close(() => process.exit(0));

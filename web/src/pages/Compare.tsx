@@ -185,9 +185,9 @@ function Report({ exp, onDownload, err }: { exp: ExperimentResult; onDownload: (
                   {c.metrics.map((x) => (
                     <tr key={x.key}>
                       <td>{x.label}</td>
-                      <td className="num">{fmtMetric(x.unit, x.unprotected.median)}{c.trials > 1 && x.unprotected.min !== null && <div className="small muted">{fmtMetric(x.unit, x.unprotected.min)} to {fmtMetric(x.unit, x.unprotected.max)}</div>}</td>
-                      <td className="num">{fmtMetric(x.unit, x.protected.median)}{c.trials > 1 && x.protected.min !== null && <div className="small muted">{fmtMetric(x.unit, x.protected.min)} to {fmtMetric(x.unit, x.protected.max)}</div>}</td>
-                      <td className={`verdict-${x.verdict}`}>{x.higherIsBetter === null ? 'descriptive' : `${x.verdict}${x.verdict === 'better' || x.verdict === 'worse' ? ' (protected)' : ''}`}</td>
+                      <td className="num">{x.unprotected.neverRecovered ? 'never recovered' : fmtMetric(x.unit, x.unprotected.median)}{c.trials > 1 && x.unprotected.min !== null && <div className="small muted">{fmtMetric(x.unit, x.unprotected.min)} to {fmtMetric(x.unit, x.unprotected.max)}</div>}</td>
+                      <td className="num">{x.protected.neverRecovered ? 'never recovered' : fmtMetric(x.unit, x.protected.median)}{c.trials > 1 && x.protected.min !== null && <div className="small muted">{fmtMetric(x.unit, x.protected.min)} to {fmtMetric(x.unit, x.protected.max)}</div>}</td>
+                      <td className={`verdict-${x.verdict}`}>{x.higherIsBetter === null ? 'descriptive' : x.verdict === 'inconclusive' ? 'inconclusive (trial ranges overlap)' : `${x.verdict}${x.verdict === 'better' || x.verdict === 'worse' ? ' (protected)' : ''}`}</td>
                     </tr>
                   ))}
                 </tbody>

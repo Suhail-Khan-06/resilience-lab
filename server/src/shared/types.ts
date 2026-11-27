@@ -221,7 +221,7 @@ export interface LimitProfile {
   maxSseClients: number;
   /** Experiment starts allowed per client per minute. */
   startsPerMinute: number;
-  /** Abort / refuse when control-plane RSS exceeds this (MB). */
+  /** Refuse new experiments / abort a running one when total RSS (control plane + child services, Linux) exceeds this (MB). */
   maxRssMb: number;
   /** Multiplier applied to scenario default rates and simulated service capacity. */
   loadScale: number;
@@ -410,7 +410,10 @@ export interface KindStats {
 }
 
 export interface MetricSummary {
+  /** Median over trials. For recovery time, trials that never recovered count as +infinity (worst). */
   median: number | null;
+  /** True when the median itself is "never recovered" (more than half of the trials never recovered). */
+  neverRecovered?: boolean;
   min: number | null;
   max: number | null;
   values: Array<number | null>;
@@ -426,7 +429,8 @@ export interface MetricComparison {
   protected: MetricSummary;
   deltaAbs: number | null;
   deltaPct: number | null;
-  verdict: 'better' | 'worse' | 'similar' | 'n/a';
+  /** inconclusive: medians differ beyond tolerance but the min-max ranges of the trials overlap. */
+  verdict: 'better' | 'worse' | 'similar' | 'inconclusive' | 'n/a';
 }
 
 export interface Comparison {

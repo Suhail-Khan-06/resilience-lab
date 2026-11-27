@@ -26,7 +26,7 @@ export function Overview() {
 
       <Card title="Service health" actions={IS_STATIC ? <span className="badge warn">not live</span> : <a href="#/topology">Open topology</a>}>
         {IS_STATIC ? (
-          <Empty>The static build has no running services. Run the project locally (<code>npm run dev</code>) or visit the live deployment to see health data.</Empty>
+          <Empty>The static build has no running services. Run the project locally (<code>npm start</code>) or deploy it (see the repository docs) to see health data.</Empty>
         ) : health.length === 0 ? (
           <Skeleton lines={3} />
         ) : (

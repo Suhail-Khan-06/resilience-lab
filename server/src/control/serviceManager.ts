@@ -1,6 +1,9 @@
 import { spawn, type ChildProcess } from 'node:child_process';
+import { timingSafeEqual } from 'node:crypto';
 import { EventEmitter } from 'node:events';
+import fs from 'node:fs';
 import net from 'node:net';
+import { fileURLToPath } from 'node:url';
 import { SERVICE_NAMES, type BreakerState, type FaultConfig, type ServiceHealth, type ServiceName } from '../shared/types.js';
 import { NO_FAULT } from '../shared/types.js';
 
@@ -53,6 +56,10 @@ export abstract class ServiceManager extends EventEmitter<ServiceManagerEvents> 
 
   abstract start(): Promise<void>;
   abstract stop(): Promise<void>;
+  /** Resident memory of child processes owned by this manager (MB). 0 when not measurable (containers, non-Linux). */
+  childrenRssMb(): number {
+    return 0;
+  }
   abstract url(name: ServiceName): string;
   /** Kill the service; it comes back after downMs. Resolves once the kill was issued. */
   abstract crash(name: ServiceName, downMs: number): Promise<void>;
@@ -67,7 +74,9 @@ export abstract class ServiceManager extends EventEmitter<ServiceManagerEvents> 
     return [...this.registry.values()];
   }
   acceptsToken(t: string | undefined): boolean {
-    return t === this.token;
+    const given = Buffer.from(t ?? '');
+    const expected = Buffer.from(this.token);
+    return given.length === expected.length && timingSafeEqual(given, expected);
   }
 
   async ensureAllUp(): Promise<void> {
@@ -260,7 +269,8 @@ export class ProcessServiceManager extends ServiceManager {
     for (const name of ['catalog', 'payment', 'order', 'gateway'] as ServiceName[]) {
       this.spawnService(name);
     }
-    await Promise.all(SERVICE_NAMES.map((n) => this.waitHealthy(n)));
+    // generous: on a 0.1 CPU free instance four Node processes can take well over 15 s to boot
+    await Promise.all(SERVICE_NAMES.map((n) => this.waitHealthy(n, 90_000)));
     this.startMonitor(1000);
     await this.pollAll();
   }
@@ -268,12 +278,14 @@ export class ProcessServiceManager extends ServiceManager {
   private spawnService(name: ServiceName): void {
     const child = this.children.get(name)!;
     const isTs = import.meta.url.endsWith('.ts');
-    const entry = new URL(`../services/runService.${isTs ? 'ts' : 'js'}`, import.meta.url).pathname;
-    const execArgv = [`--max-old-space-size=${this.opts.childHeapMb}`, ...(isTs ? ['--import', 'tsx'] : [])];
+    const entry = fileURLToPath(new URL(`../services/runService.${isTs ? 'ts' : 'js'}`, import.meta.url));
+    // small heap and semi-space: these services hold little state, and 5 processes must fit a 512 MB host
+    const execArgv = [`--max-old-space-size=${this.opts.childHeapMb}`, '--max-semi-space-size=1', ...(isTs ? ['--import', 'tsx'] : [])];
     const env: NodeJS.ProcessEnv = {
       PATH: process.env.PATH,
       NODE_ENV: process.env.NODE_ENV ?? 'production',
       SERVICE: name,
+      PARENT_PID: String(process.pid),
       HOST: this.host,
       PORT: String(child.port),
       LAB_INTERNAL_TOKEN: this.opts.token,
@@ -285,7 +297,10 @@ export class ProcessServiceManager extends ServiceManager {
     };
     const proc = spawn(process.execPath, [...execArgv, entry], { env, stdio: ['ignore', 'pipe', 'pipe'] });
     child.proc = proc;
-    child.stopping = false;
+    proc.on('error', (e) => {
+      child.logs.push(`spawn error: ${e.message}`);
+      if (child.proc === proc) child.proc = null;
+    });
     const sink = (buf: Buffer) => {
       for (const line of buf.toString().split('\n')) {
         if (!line.trim()) continue;
@@ -309,10 +324,10 @@ export class ProcessServiceManager extends ServiceManager {
 
   private async bringUp(name: ServiceName): Promise<void> {
     const child = this.children.get(name)!;
-    if (child.proc) return;
+    if (child.proc || child.stopping) return;
     child.plannedDown = false;
     this.spawnService(name);
-    await this.waitHealthy(name);
+    await this.waitHealthy(name, 60_000);
     child.consecutiveFailures = 0;
     this.restarts.set(name, (this.restarts.get(name) ?? 0) + 1);
     this.emit('restarted', name);
@@ -322,8 +337,7 @@ export class ProcessServiceManager extends ServiceManager {
     const child = this.children.get(name)!;
     if (child.restartTimer) clearTimeout(child.restartTimer);
     child.plannedDown = true;
-    const proc = child.proc;
-    if (proc) proc.kill('SIGKILL'); // a real, uncatchable crash
+    await this.killAndWait(name); // a real, uncatchable crash; wait for the exit so a short downMs cannot race it
     child.restartTimer = setTimeout(() => void this.bringUp(name).catch(() => undefined), Math.max(0, downMs));
   }
 
@@ -353,6 +367,21 @@ export class ProcessServiceManager extends ServiceManager {
       proc.once('exit', () => resolve());
       proc.kill(signal);
     });
+  }
+
+  /** Sum of VmRSS of the child processes, read from /proc (Linux). Returns 0 elsewhere. */
+  override childrenRssMb(): number {
+    let pages = 0;
+    for (const c of this.children.values()) {
+      const pid = c.proc?.pid;
+      if (!pid) continue;
+      try {
+        pages += Number(fs.readFileSync(`/proc/${pid}/statm`, 'utf8').split(' ')[1] ?? 0);
+      } catch {
+        return 0; // no /proc on this platform
+      }
+    }
+    return (pages * 4096) / 1048576;
   }
 
   logs(name: ServiceName): string[] {

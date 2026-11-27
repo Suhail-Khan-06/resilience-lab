@@ -111,6 +111,11 @@ describe('paired protected vs unprotected experiment', () => {
     expect(run.faultByKind.catalog.successRate).toBeGreaterThan(0.95); // catalog is independent of payment
     expect(run.faultByKind.order.successRate).toBeLessThan(0.9);
     expect(run.recoveryTimeSec).not.toBeNull();
+    // payment's counters died with the process: the pre-crash snapshot must be included
+    expect(run.serviceCounters.payment!.received).toBeGreaterThan(0);
+    expect(run.paymentAmplification!).toBeGreaterThan(0);
+    const baselineOrders = run.timeline.filter((t) => t.phase === 'baseline').reduce((n, t) => n + t.total, 0) * 0.4; // ~40% orders
+    expect(run.serviceCounters.payment!.received).toBeGreaterThan(baselineOrders * 0.6); // baseline traffic is counted, not only post-restart traffic
     await assertIdleAndClean();
   });
 });
@@ -172,6 +177,16 @@ describe('API input validation and streaming', () => {
     expect((await fetch(`${base}/api/nope`)).status).toBe(404);
     expect((await post('/api/services/evil/restart', {})).status).toBe(404);
     await assertIdleAndClean();
+  });
+
+  it('rejects cross-origin state-changing requests (CSRF) but allows same-origin and header-less clients', async () => {
+    const evil = await fetch(`${base}/api/reset`, { method: 'POST', headers: { origin: 'https://evil.example', 'content-type': 'application/json' }, body: '{}' });
+    expect(evil.status).toBe(403);
+    const evilStart = await fetch(`${base}/api/experiments`, { method: 'POST', headers: { origin: 'https://evil.example', 'content-type': 'application/json' }, body: JSON.stringify({ scenarioId: 'payment-outage', mode: 'compare' }) });
+    expect(evilStart.status).toBe(403);
+    const same = await fetch(`${base}/api/experiments/nope/cancel`, { method: 'POST', headers: { origin: base, 'content-type': 'application/json' }, body: '{}' });
+    expect(same.status).toBe(409); // passed the origin check, then "not running"
+    expect((await fetch(`${base}/api/state`, { headers: { origin: 'https://evil.example' } })).status).toBe(200); // reads are fine
   });
 
   it('the registration endpoint requires the internal token and a well-formed body', async () => {

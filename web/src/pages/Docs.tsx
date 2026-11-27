@@ -59,8 +59,8 @@ export function Docs() {
         <div className="prose small">
           <ul>
             <li>Four independent HTTP services run as separate processes. Gateway calls catalog and order; order calls catalog and payment, so a payment failure surfaces as an order failure at the gateway.</li>
-            <li>The control plane is the only component that talks to the services' <b>admin APIs</b> (reset, inject fault, read counters), authenticated with a per-boot random token and bound to loopback. There is no input that can name a URL, a command or a process.</li>
-            <li>Services register themselves with the control plane on boot (explicit registration); the health monitor probes <code>/health</code> and the admin state every second (every 0.5 s during runs).</li>
+            <li>The control plane is the only component that talks to the services' <b>admin APIs</b> (reset, inject fault, read counters), authenticated with a shared token (random per boot in process mode, set by you in Docker Compose) and reachable only on loopback or the private container network. There is no input that can name a URL, a command or a process.</li>
+            <li>Services register themselves with the control plane on boot (explicit registration, used for the topology and health view; downstream URLs are fixed configuration, so a registration never changes routing); the health monitor probes <code>/health</code> and the admin state every second (every 0.5 s during runs).</li>
             <li>Every service models finite capacity: a bounded number of worker slots held for the whole request, a bounded queue, and a service time. Overload and slow dependencies therefore produce real queueing and real cascades.</li>
           </ul>
         </div>

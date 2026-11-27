@@ -94,14 +94,19 @@ export class Orchestrator {
     }
   }
 
+  /** RSS of the control plane plus the child processes it owns (MB). */
+  totalRssMb(): number {
+    return process.memoryUsage().rss / 1048576 + this.manager.childrenRssMb();
+  }
+
   get activeId(): string | null {
     return this.active?.id ?? null;
   }
 
   start(raw: ExperimentRequest | unknown): StartResult {
     if (this.active) return { ok: false, status: 409, errors: ['an experiment is already running; cancel it or wait for it to finish'] };
-    const rssMb = process.memoryUsage().rss / 1048576;
-    if (rssMb > this.profile.maxRssMb) return { ok: false, status: 503, errors: [`control plane memory ${rssMb.toFixed(0)} MB exceeds the ${this.profile.maxRssMb} MB limit`] };
+    const rssMb = this.totalRssMb();
+    if (rssMb > this.profile.maxRssMb) return { ok: false, status: 503, errors: [`memory in use (${rssMb.toFixed(0)} MB across the control plane and services) exceeds the ${this.profile.maxRssMb} MB limit`] };
     const v = resolveExperiment(raw, this.profile);
     if (!v.ok) return { ok: false, status: 400, errors: v.errors };
     const exp = v.value;
@@ -252,6 +257,7 @@ export class Orchestrator {
         ),
       );
 
+    const preCrash: Partial<Record<ServiceName, ServiceCounters>> = {};
     let breakerSeq: Record<string, number> = { gateway: 0, order: 0 };
     let polling = false;
     const pollBreakers = async () => {
@@ -281,6 +287,7 @@ export class Orchestrator {
       this.manager.setMonitorInterval(500);
       await this.manager.ensureAllUp();
       await this.manager.clearFaults();
+      await this.waitQuiescent(signal); // slow requests from the previous run must not occupy worker slots in this one
       await resetAll();
       if (signal.aborted) throw signal.reason;
       progress('warming up', null);
@@ -302,9 +309,9 @@ export class Orchestrator {
         this.emit({ type: 'tick', data: { experimentId: result.id, runId, label, repeatIndex: repeat, phase, t: tMs / 1000, inFlight: collector.active, point } });
         progress('running', phase);
         void pollBreakers();
-        if (process.memoryUsage().rss / 1048576 > this.profile.maxRssMb) {
+        if (this.totalRssMb() > this.profile.maxRssMb) {
           memoryAbort = true;
-          abort.abort(new Error('control plane memory limit exceeded'));
+          abort.abort(new Error('memory limit exceeded'));
         }
       }, TICK_MS);
 
@@ -337,6 +344,8 @@ export class Orchestrator {
             if (exp.scenario.crash) {
               const svc = exp.scenario.crash.service;
               ev('fault_applied', `killing ${svc} (SIGKILL); supervisor restarts it after ${downMs} ms`, { service: svc, phase: 'fault' });
+              const snap = await this.manager.admin<{ counters: ServiceCounters }>(svc, 'GET', '/state', undefined, 1000).catch(() => null);
+              if (snap) preCrash[svc] = snap.counters; // counters die with the process
               await this.manager.crash(svc, downMs);
             }
             return;
@@ -361,21 +370,21 @@ export class Orchestrator {
       await Promise.all(
         SERVICE_NAMES.map(async (n) => {
           const s = await this.manager.admin<{ counters: ServiceCounters }>(n, 'GET', '/state', undefined, 2000).catch(() => null);
-          if (s) counters[n] = s.counters;
+          if (s) counters[n] = preCrash[n] ? mergeCounters(preCrash[n]!, s.counters) : s.counters;
         }),
       );
-      measuring = false;
 
       const run = this.buildRunResult({ runId, label, repeat, settings, startedIso, runSec, plan, collector, events, transitions, counters });
       if (wasAborted) {
         run.status = timedOut || memoryAbort ? 'failed' : 'cancelled';
-        run.error = timedOut ? 'run exceeded its time budget' : memoryAbort ? 'control plane memory limit exceeded' : undefined;
+        run.error = timedOut ? 'run exceeded its time budget' : memoryAbort ? 'memory limit exceeded' : undefined;
         ev('cancelled', run.status === 'cancelled' ? 'run cancelled; partial results kept' : `run aborted: ${run.error}`);
         run.events = events;
       } else {
         ev('completed', 'run completed');
         run.events = events;
       }
+      measuring = false;
       return run;
     } catch (e) {
       if (tickTimer) clearInterval(tickTimer);
@@ -447,6 +456,16 @@ export class Orchestrator {
     };
   }
 
+  /** Wait (bounded) until no service has requests in flight or queued. */
+  private async waitQuiescent(signal: AbortSignal, maxMs = 10_000): Promise<void> {
+    const deadline = Date.now() + maxMs;
+    while (!signal.aborted && Date.now() < deadline) {
+      const states = await Promise.all(SERVICE_NAMES.map((n) => this.manager.admin<{ pool: { inFlight: number; queued: number } }>(n, 'GET', '/state', undefined, 1000).catch(() => null)));
+      if (states.every((st) => st && st.pool.inFlight === 0 && st.pool.queued === 0)) return;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+
   /** Restore a clean idle state: no faults, no hung requests, every service up. */
   private async cleanup(): Promise<void> {
     this.manager.setMonitorInterval(1000);
@@ -454,6 +473,28 @@ export class Orchestrator {
     await this.manager.ensureAllUp();
     await this.manager.clearFaults();
   }
+}
+
+/**
+ * A killed service restarts with empty in-memory counters, so the end-of-run read only sees post-restart traffic.
+ * The orchestrator snapshots counters right before the kill; this adds the two together.
+ */
+export function mergeCounters(before: ServiceCounters, after: ServiceCounters): ServiceCounters {
+  const out: Record<string, unknown> = { ...after };
+  for (const [k, v] of Object.entries(before)) {
+    const a = (after as unknown as Record<string, unknown>)[k];
+    if (typeof v === 'number') {
+      out[k] = k === 'maxInFlight' || k === 'maxQueueDepth' ? Math.max(v, Number(a ?? 0)) : v + Number(a ?? 0);
+    } else if (k === 'downstream' && v && typeof v === 'object') {
+      const merged: Record<string, Record<string, number>> = {};
+      const aDown = (a ?? {}) as Record<string, Record<string, number>>;
+      for (const [target, c] of Object.entries(v as Record<string, Record<string, number>>)) {
+        merged[target] = Object.fromEntries(Object.entries(c).map(([ck, cv]) => [ck, cv + (aDown[target]?.[ck] ?? 0)]));
+      }
+      out[k] = merged;
+    }
+  }
+  return out as unknown as ServiceCounters;
 }
 
 function describeFault(f: Record<string, unknown>): string {

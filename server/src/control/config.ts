@@ -11,6 +11,8 @@ export interface AppSettings {
   staticDir: string | null;
   remoteUrls: { gateway: string; catalog: string; order: string; payment: string } | null;
   childHeapMb: number;
+  /** Honour X-Forwarded-For (only behind a reverse proxy such as Render's). */
+  trustProxy: boolean;
 }
 
 /**
@@ -19,6 +21,7 @@ export interface AppSettings {
  *   HOST                 bind address of the control plane (default 0.0.0.0)
  *   LAB_PROFILE          "public" (tight limits) or "local" (default)
  *   SERVICE_MODE         "process" (child processes, default) or "remote" (Docker Compose)
+ *   TRUST_PROXY          "1" to trust X-Forwarded-For (set on Render; leave unset when clients connect directly)
  *   LAB_INTERNAL_TOKEN   shared secret for the services' admin API (generated randomly if unset in process mode)
  */
 export function loadSettings(env: NodeJS.ProcessEnv = process.env): AppSettings {
@@ -28,6 +31,8 @@ export function loadSettings(env: NodeJS.ProcessEnv = process.env): AppSettings 
   if (!token) {
     if (mode === 'remote') throw new Error('LAB_INTERNAL_TOKEN is required in remote (Docker Compose) mode');
     token = randomBytes(24).toString('hex');
+  } else if (mode === 'remote' && (token.length < 16 || token.startsWith('change-me'))) {
+    throw new Error('LAB_INTERNAL_TOKEN must be a random value of at least 16 characters (do not use the .env.example placeholder)');
   }
   const port = Number(env.PORT ?? 8080);
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error(`invalid PORT ${env.PORT}`);
@@ -38,7 +43,8 @@ export function loadSettings(env: NodeJS.ProcessEnv = process.env): AppSettings 
     mode,
     token,
     staticDir: env.STATIC_DIR ?? null,
-    childHeapMb: profile.name === 'public' ? 64 : 128,
+    childHeapMb: profile.name === 'public' ? 32 : 128,
+    trustProxy: env.TRUST_PROXY === '1',
     remoteUrls:
       mode === 'remote'
         ? {

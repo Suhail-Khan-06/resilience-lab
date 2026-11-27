@@ -113,7 +113,7 @@ Windows: `scripts\windows\test-all.cmd`. What each test proves: [`docs/TESTING.m
 
 ## Deployment (zero cost)
 
-- **Render free web service** (UI + API + child-process services in one bounded instance): `render.yaml`, steps in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). Free-tier constraints (512 MB RAM, 0.1 CPU, spin-down after idle with cold starts up to about a minute, ephemeral disk) are documented there; the public profile scales load and enforces tight server-side limits so it cannot be used as a load-testing service.
+- **Render free web service** (UI + API + child-process services in one bounded instance): `render.yaml`, steps in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). Free-tier constraints (512 MB RAM, 0.1 CPU, spin-down after idle with cold starts up to about a minute, ephemeral disk; measured footprint of the five processes is about 315 MB idle and 385 MB peak) are documented there; the public profile scales load and enforces tight server-side limits so it cannot be used as a load-testing service.
 - **Docker Compose** for the locally distributed architecture.
 - **GitHub Pages static fallback** (`npm run build:static`): replays the recorded real experiments above, permanently labelled *not live infrastructure*.
 

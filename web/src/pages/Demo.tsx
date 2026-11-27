@@ -58,7 +58,7 @@ export function Demo() {
       <div className="page-head">
         <div>
           <h1>Guided demo: payment outage</h1>
-          <p>One click runs the same seeded workload twice against live services, first unprotected and then protected, while payment is made to fail. It takes about a minute. The narration follows the real phase of the run.</p>
+          <p>One click runs the same seeded workload twice, first unprotected and then protected, while payment is made to fail. It takes about a minute. {IS_STATIC ? 'In this static build it replays a recorded run.' : 'The services are live and the narration follows the real phase of the run.'}</p>
         </div>
         <button className="primary" onClick={start} disabled={busy || running}>{IS_STATIC ? 'Replay recorded demo' : running ? 'Demo running...' : 'Start the demo'}</button>
       </div>

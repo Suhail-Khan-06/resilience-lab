@@ -1,8 +1,9 @@
 // Generates benchmarks/RESULTS.md from benchmarks/results/*.json. Every number in the README/RESUME tables comes from here.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const dir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../benchmarks/results');
+const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../benchmarks/results');
 const index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
 const env = index.environment;
 const rows = [
@@ -20,7 +21,7 @@ const rows = [
   ['run.amplification', 'Payment requests per order request (whole run)'],
 ];
 const fmt = (unit, v) => (v === null || v === undefined ? 'n/a' : unit === '%' ? `${(v * 100).toFixed(1)}%` : unit === 'ms' ? `${v.toFixed(0)} ms` : unit === 's' ? `${v.toFixed(1)} s` : unit === 'req/s' ? `${v.toFixed(1)}` : unit === 'x' ? `${v.toFixed(2)}x` : `${Math.round(v)}`);
-const cell = (unit, s) => (s.median === null ? 'n/a' : `${fmt(unit, s.median)} (${fmt(unit, s.min)} to ${fmt(unit, s.max)})`);
+const cell = (unit, s) => (s.neverRecovered ? 'never recovered' : s.median === null ? 'n/a' : `${fmt(unit, s.median)} (${fmt(unit, s.min)} to ${fmt(unit, s.max)})`);
 
 let md = `# Recorded benchmark results
 
@@ -43,7 +44,7 @@ for (const s of index.scenarios) {
   for (const [key, label] of rows) {
     const m = c.metrics.find((x) => x.key === key);
     if (!m) continue;
-    md += `| ${label} | ${cell(m.unit, m.unprotected)} | ${cell(m.unit, m.protected)} | ${m.higherIsBetter === null ? 'descriptive' : m.verdict} |\n`;
+    md += `| ${label} | ${cell(m.unit, m.unprotected)} | ${cell(m.unit, m.protected)} | ${m.higherIsBetter === null ? 'descriptive' : m.verdict === 'inconclusive' ? 'inconclusive (ranges overlap)' : m.verdict} |\n`;
   }
   md += `\n**Generated conclusions**\n\n${c.conclusions.map((x) => `- ${x}`).join('\n')}\n`;
   if (c.tradeoffs.length) md += `\n**Trade-offs reported**\n\n${c.tradeoffs.map((x) => `- ${x}`).join('\n')}\n`;

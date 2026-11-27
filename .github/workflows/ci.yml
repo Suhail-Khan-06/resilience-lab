@@ -51,15 +51,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate compose file
         run: |
-          cp .env.example .env
+          echo "LAB_INTERNAL_TOKEN=$(openssl rand -hex 24)" > .env
           docker compose config --quiet
       - name: Build image
         run: docker build -t resilience-lab:local .
       - name: Smoke test the Docker Compose deployment
         run: |
           docker compose up -d
-          for i in $(seq 1 40); do
-            if curl -fsS http://127.0.0.1:8080/api/topology | grep -q '"status":"up"'; then break; fi
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8080/api/topology 2>/dev/null | python3 -c "import sys,json; s=json.load(sys.stdin)['services']; sys.exit(0 if len(s)==4 and all(x['status']=='up' for x in s) else 1)"; then break; fi
             sleep 3
           done
           curl -fsS http://127.0.0.1:8080/api/topology | python3 -c "import sys,json; s=json.load(sys.stdin)['services']; assert all(x['status']=='up' for x in s), s; print('all services up in compose mode')"

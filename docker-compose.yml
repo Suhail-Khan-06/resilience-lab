@@ -45,13 +45,13 @@ services:
     build: .
     restart: unless-stopped
     networks: [internal, edge]
-    ports: ["8080:8080"]
+    ports: ["127.0.0.1:8080:8080"]   # local profile has no auth: never publish it on all interfaces
     depends_on: [gateway]
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    mem_limit: 512m
+    mem_limit: 768m
     environment:
       PORT: "8080"
       HOST: 0.0.0.0

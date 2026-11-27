@@ -81,7 +81,7 @@ function Shell() {
         <main id="main" className="page">
           {IS_STATIC && (
             <Banner kind="static">
-              <b>This is not live infrastructure.</b> You are viewing the static GitHub Pages build. Charts and tables show experiments that were really executed by the benchmark CLI on the machine recorded in each report and committed to the repository. Pressing Run replays the recorded timeline (4x speed); it does not send any traffic. Run the project locally or open the live deployment for real fault injection.
+              <b>This is not live infrastructure.</b> You are viewing the static GitHub Pages build. Charts and tables show experiments that were really executed by the benchmark CLI on the machine recorded in each report and committed to the repository. Pressing Run replays the recorded timeline (4x speed); it does not send any traffic. Run the project locally (or deploy it) for real fault injection.
             </Banner>
           )}
           {!IS_STATIC && connection === 'lost' && <Banner kind="bad">Connection to the backend was lost. Data on this page may be stale. Retrying automatically.</Banner>}

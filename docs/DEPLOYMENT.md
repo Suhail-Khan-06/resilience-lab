@@ -30,10 +30,10 @@ Windows: `scripts\windows\setup.cmd` then `scripts\windows\start.cmd`.
 
 1. Push the repo to GitHub (it is already there).
 2. In Render: **New > Blueprint**, select the repository. Render reads `render.yaml`.
-3. Deploy. Build: `npm ci --include=dev --no-audit --no-fund && npm run build`. Start: `node --max-old-space-size=256 server/dist/server.js`. Health check: `/healthz`. Render injects `PORT`; the server reads it.
+3. Deploy. Build: `npm ci --include=dev --no-audit --no-fund && npm run build`. Start: `node --max-old-space-size=192 --max-semi-space-size=4 server/dist/server.js`. Health check: `/healthz`. Render injects `PORT`; the server reads it.
 4. Open the service URL. The first request after idle takes up to about a minute (cold start).
 
-Configuration of the public shape: `LAB_PROFILE=public` (scaled rates and capacities, one experiment at a time, 15 s max phase, 36 s max run, 80 req/s cap, 1 trial, 6 experiment starts per client per minute, RSS guard at 360 MB, 20 SSE clients max). The four services run as child processes on loopback with a 64 MB heap cap each; the control plane serves the built UI and the API from the same port. SIGTERM triggers a graceful shutdown: cancel the running experiment, stop streams, `SIGTERM` then `SIGKILL` the children, close the server.
+Configuration of the public shape: `LAB_PROFILE=public` (scaled rates and capacities, one experiment at a time, 15 s max phase, 36 s max run, 80 req/s cap, 1 trial, 6 experiment starts per client per minute, memory guard at 450 MB total RSS across the control plane and its four child processes, 20 SSE clients max). The four services run as child processes on loopback with a 32 MB heap cap each; the control plane serves the built UI and the API from the same port. SIGTERM triggers a graceful shutdown: cancel the running experiment, stop streams, `SIGTERM` then `SIGKILL` the children, close the server.
 
 ### Free-tier facts (verified through web search on the day of writing)
 Render's own docs host was not reachable from the authoring sandbox, so these come from search results quoting Render's documentation ([render.com/docs/free](https://render.com/docs/free)). Re-check before relying on them:
@@ -42,6 +42,8 @@ Render's own docs host was not reachable from the authoring sandbox, so these co
 - **750 free instance hours per workspace per month**; spun-down services do not consume hours.
 - **Ephemeral filesystem**: local files are lost on redeploy, restart or spin-down. This project keeps history in memory only, so it is also lost.
 - Render may restart a free service at any time.
+
+**Measured memory footprint (public profile, this sandbox: Node 22, Linux x64):** about 315 MB total resident memory idle (5 Node processes of roughly 60-65 MB each: the control plane plus gateway, catalog, order and payment) and about 385 MB at the peak of a compare run, against the 512 MB limit. That is workable but leaves limited headroom, so the server counts the **whole process tree** (read from `/proc` on Linux) and refuses new experiments, or aborts a running one, above 450 MB. Each Node process has a floor of about 60 MB, which is why the four services are not split further. Render's own accounting may differ; if the instance is OOM-killed, lower `LAB_PROFILE=public` limits or move to a paid plan.
 
 Consequences: expect cold starts; results from the public instance are dominated by the tiny CPU share and must not be compared with local numbers; experiments are deliberately scaled down and bounded so the public deployment cannot be used as a load-testing service.
 
@@ -57,7 +59,8 @@ Consequences: expect cold starts; results from the public instance are dominated
 | `HOST` | control plane, services | Bind address (`0.0.0.0` public/container, `127.0.0.1` local) |
 | `LAB_PROFILE` | control plane | `local` (default) or `public` limit profile |
 | `SERVICE_MODE` | control plane | `process` (default) or `remote` (Compose) |
-| `LAB_INTERNAL_TOKEN` | all | Admin API secret; random per boot in process mode, required in remote mode |
+| `LAB_INTERNAL_TOKEN` | all | Admin API secret; random per boot in process mode; required in remote mode (at least 16 random characters, the `.env.example` placeholder is rejected) |
+| `TRUST_PROXY` | control plane | `1` to trust `X-Forwarded-For` (set in `render.yaml`); leave unset when clients connect directly, otherwise the per-client throttle can be spoofed |
 | `STATIC_DIR` | control plane | Override the built UI directory |
 | `SERVICE`, `CONTROL_URL`, `CATALOG_URL`, `ORDER_URL`, `PAYMENT_URL`, `GATEWAY_URL`, `SERVICE_PUBLIC_URL`, `CRASH_MARKER_FILE`, `POOL_SCALE` | services | Set by the process manager or `docker-compose.yml` |
 

@@ -91,7 +91,7 @@ export const SCENARIOS: ScenarioDef[] = [
     title: 'Catalog latency degradation',
     summary: 'Catalog requests take an extra 400 ms (+/-100 ms) while holding a worker slot, collapsing its capacity.',
     hypothesis:
-      'Latency, not errors, is the dangerous failure: slow calls hold worker slots and queues grow. Short timeouts, a breaker and a stale-cache fallback should keep reads fast, at the cost of serving possibly stale data.',
+      'Latency, not errors, is the dangerous failure: slow calls hold worker slots and queues grow. Short timeouts, a breaker and a stale-cache fallback should keep reads fast, at the cost of serving possibly stale data. Note: the protected timeout (250 ms) is below the minimum injected latency (300 ms), so every catalog call times out by design; strict success is therefore expected to fall to zero and the interesting question is what availability and latency the fallback buys.',
     phaseNotes: {
       baseline: 'Healthy system, 30 req/s, 20% orders (orders also read the catalog).',
       fault: 'Catalog adds 400 ms +/- 100 ms inside the request, so capacity drops to roughly 10 req/s.',
@@ -213,7 +213,7 @@ export const LOCAL_LIMITS: LimitProfile = {
   maxStoredExperiments: 30,
   maxSseClients: 50,
   startsPerMinute: 30,
-  maxRssMb: 1024,
+  maxRssMb: 2048,
   loadScale: 1,
 };
 
@@ -234,7 +234,7 @@ export const PUBLIC_LIMITS: LimitProfile = {
   maxStoredExperiments: 10,
   maxSseClients: 20,
   startsPerMinute: 6,
-  maxRssMb: 360,
+  maxRssMb: 450,
   loadScale: 0.25,
 };
 

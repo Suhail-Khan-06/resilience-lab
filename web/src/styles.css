@@ -168,7 +168,7 @@ legend { font-weight: 650; padding: 0 6px; font-size: 13px; }
 .tl .k-breaker_transition { color: var(--accent); font-weight: 600; }
 .tl .k-phase_start { font-weight: 700; }
 
-.verdict-better { color: var(--ok); font-weight: 650; } .verdict-worse { color: var(--bad); font-weight: 650; } .verdict-similar, .verdict-n\/a { color: var(--text-3); }
+.verdict-better { color: var(--ok); font-weight: 650; } .verdict-worse { color: var(--bad); font-weight: 650; } .verdict-inconclusive { color: var(--warn); font-weight: 650; } .verdict-similar, .verdict-n\/a { color: var(--text-3); }
 .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--text-2); }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
 .chart-title { font-size: 12px; font-weight: 650; color: var(--text-2); margin-bottom: 4px; }
