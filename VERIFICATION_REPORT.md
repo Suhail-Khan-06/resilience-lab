@@ -51,7 +51,7 @@ Built server started exactly as `render.yaml` does, with the public profile, `TR
 | GitHub Actions and Pages | No runner here; the commands they run were executed locally | Push, then open the Actions tab |
 | Windows scripts | No Windows host | `scripts\windows\setup.cmd`, `start.cmd`; Node code uses `fileURLToPath` |
 | Browsers other than Chromium, visual regression | Out of scope | n/a |
-| GitHub push / pull request | Claude has no write access to the repository (403); not retried | Deliver the ZIP; see the README/final message for publication steps |
+| Pull request | The GitHub repository had no branches, so there is no base branch to open a PR against. The branch itself was pushed successfully (`origin/claude/funny-hypatia-77csgt`) after an earlier push had been refused with 403 | Create a base branch on GitHub, then open the PR |
 
 ## 6. Diff check between the verified clone and the packaged commit
 `git diff --stat fb279f8 HEAD` (the verified clone vs the packaged commit) lists exactly: `.gitignore` (+1), `BUILD_STATUS.md`, `VERIFICATION_REPORT.md`, `docs/TESTING.md`, `scripts/package-zip.mjs` (+2/-2). The packaged ZIP was additionally unpacked into an empty directory and `npm ci`, `npm run lint`, `npm run typecheck`, `npm run test:unit` and `npm run build` were run on it (results in the final message of this pass).

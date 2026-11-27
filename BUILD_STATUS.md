@@ -12,7 +12,7 @@ Living log so any Claude Code session can resume this project. State after the f
 | 11 | Documentation and resume materials | done; resume wording corrected for AI assistance |
 | 12-13 | Independent review and fixes | done twice (feature review, then external audit hardening) |
 | 14 | Final verification | done on a clean clone (`VERIFICATION_REPORT.md`) |
-| 15 | Commit and publish | committed; **GitHub push blocked** (no write access); delivered as `resilience-lab-final.zip` |
+| 15 | Commit and publish | committed and **pushed** to `origin/claude/funny-hypatia-77csgt`; also delivered as `resilience-lab-final.zip`; no pull request opened (see below) |
 
 ## Hardening pass (this session)
 - Circuit breaker permits are generation-aware (stale probe / closed-state outcomes ignored); window reset is O(1); 10 new deterministic tests, 7 confirmed to fail on the old implementation.
@@ -28,9 +28,9 @@ Living log so any Claude Code session can resume this project. State after the f
 No known failing tests. See `docs/LIMITATIONS.md`. Not executed in the sandbox: Docker Compose runtime, real Render deploy, GitHub Actions/Pages, Windows scripts.
 
 ## Unresolved blockers (need the owner)
-- GitHub: Claude has no write access to `Suhail-Khan-06/resilience-lab` (403) and the repository has no branches. Push the ZIP contents, or connect GitHub and start a new session.
+- Pull request: the GitHub repository was empty, so the pushed branch is currently its only branch and there is no base to merge into. To get a reviewable PR, create a `main` (for example from an initial empty commit or a README) in GitHub, then open a PR from `claude/funny-hypatia-77csgt` into it. Nothing has been merged anywhere.
 - Deploying to Render and enabling GitHub Pages need the owner's accounts.
 
 ## Next actions
-1. Unzip, `git init`/push to GitHub (README "Publication" steps in the final message), enable Pages (Source: GitHub Actions), deploy with the Render blueprint.
+1. Create the base branch and open the PR (above), let CI run, enable Pages (Source: GitHub Actions), deploy with the Render blueprint (`docs/DEPLOYMENT.md`).
 2. Read `docs/INTERVIEW_GUIDE.md` and `docs/CODE_WALKTHROUGH.md`; do the exercises before using the resume bullets (see `docs/RESUME.md`).
