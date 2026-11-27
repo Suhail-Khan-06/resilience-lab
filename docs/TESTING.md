@@ -6,8 +6,8 @@ Run everything: `npm run verify` (lint, typecheck, unit, integration, build, end
 |---|---|---|---|
 | Lint | `npm run lint` | | ESLint flat config, typescript-eslint |
 | Types | `npm run typecheck` | | `tsc --noEmit` for server and web |
-| Unit | `npm run test:unit` | 79 | Pure logic with injected clocks and fake `fetch` |
-| Integration | `npm run test:integration` | 34 | Spawns the real services and control plane |
+| Unit | `npm run test:unit` | 86 | Pure logic with injected clocks and fake `fetch` |
+| Integration | `npm run test:integration` | 36 | Spawns the real services and control plane |
 | Web unit | `npm test -w web` | 3 | Formatting and chart helpers |
 | End-to-end | `npm run test:e2e` | 15 | Playwright on the production build: 12 against the live backend, 3 against the static fallback |
 

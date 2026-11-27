@@ -262,7 +262,7 @@ flowchart LR
 | Total work per run / per experiment | `resolveExperiment` | `requests = ceil(baseRps*baselineSec + faultRps*faultSec + baseRps*recoverySec) <= maxRequestsPerRun`; `runSec <= maxRunSec`; `runCount * (runSec + RUN_OVERHEAD_SEC) <= maxExperimentSec` |
 | Cross-field consistency | `resolveExperiment` | `minimumCalls <= windowSize`, `baseMs <= capMs`, `crashDownMs <= faultSec*1000` |
 | One experiment at a time | `Orchestrator.start` | `this.active` check -> 409 |
-| Memory guard | `Orchestrator.start` and tick timer | `process.memoryUsage().rss > maxRssMb` refuses to start (503) or aborts the run. It measures the control-plane process only; each child has a V8 heap cap (`childHeapMb`, `--max-old-space-size`, set in `spawnService`) |
+| Memory guard | `Orchestrator.start` and tick timer | `Orchestrator.totalRssMb()` (control plane RSS plus the children's RSS read from `/proc` by `ProcessServiceManager.childrenRssMb`, Linux only) above `maxRssMb` refuses to start (503) or aborts the run; in Compose mode only the control plane is counted. Each child has a V8 heap cap (`childHeapMb`, `--max-old-space-size`, set in `spawnService`) |
 | Run watchdog | `executeRun` | Abort after `runSec + 25 s` |
 | Per-client abuse limit | `api.ts` `ClientLimiter` | `TokenBucket` per `req.ip` held in `LruCache<string, TokenBucket>(500)`; capacity = `startsPerMinute`, refill = `startsPerMinute/60` per second; applied to start, reset, restart. `trust proxy` is 1 only for the public profile so `req.ip` is the real client behind Render |
 | SSE connections | `api.ts` `/stream` | `maxSseClients` -> 503 |

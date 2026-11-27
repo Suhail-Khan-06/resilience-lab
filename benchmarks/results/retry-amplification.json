@@ -1,10 +1,10 @@
 {
- "id": "exp-mwyym3ry-9318e5",
+ "id": "exp-mwz045c4-a46121",
  "scenarioId": "retry-amplification",
  "scenarioTitle": "Retry amplification vs bounded retries",
  "mode": "compare",
- "createdAt": "2026-11-27T12:30:33.119Z",
- "finishedAt": "2026-11-27T12:32:58.564Z",
+ "createdAt": "2026-11-27T13:12:34.564Z",
+ "finishedAt": "2026-11-27T13:15:00.052Z",
  "status": "completed",
  "params": {
   "baselineSec": 6,
@@ -30,11 +30,11 @@
   "totalMemMb": 16087,
   "deployment": "process",
   "profile": "local",
-  "startedAt": "2026-11-27T12:18:25.747Z"
+  "startedAt": "2026-11-27T13:00:26.751Z"
  },
  "runs": [
   {
-   "runId": "exp-mwyym3ry-9318e5-unprotected-0",
+   "runId": "exp-mwz045c4-a46121-unprotected-0",
    "label": "unprotected",
    "repeatIndex": 0,
    "mechanisms": {
@@ -72,35 +72,35 @@
      "enabled": false
     }
    },
-   "startedAt": "2026-11-27T12:30:33.119Z",
+   "startedAt": "2026-11-27T13:12:34.564Z",
    "durationSec": 24,
    "status": "completed",
    "overall": {
     "durationSec": 24,
     "total": 1917,
     "counts": {
-     "success": 1684,
+     "success": 1680,
      "degraded": 0,
      "failed": 0,
-     "timeout": 233,
+     "timeout": 237,
      "rate_limited": 0,
      "rejected": 0
     },
     "rps": 79.875,
-    "goodputRps": 70.16666666666667,
-    "successRate": 0.8784559207094418,
-    "availability": 0.8784559207094418,
-    "errorRate": 0.12154407929055816,
-    "timeoutRate": 0.12154407929055816,
+    "goodputRps": 70,
+    "successRate": 0.8763693270735524,
+    "availability": 0.8763693270735524,
+    "errorRate": 0.12363067292644757,
+    "timeoutRate": 0.12363067292644757,
     "rejectionRate": 0,
     "latency": {
      "success": {
-      "count": 1684,
-      "mean": 553.7579014204274,
-      "p50": 139.86138200003188,
-      "p95": 1777.876191999996,
-      "p99": 1931.704749000026,
-      "max": 2000.7038830000674
+      "count": 1680,
+      "mean": 558.4792701499996,
+      "p50": 139.9020030000247,
+      "p95": 1791.5893899999792,
+      "p99": 1948.6408229999943,
+      "max": 1994.5779030000558
      },
      "degraded": {
       "count": 0,
@@ -111,12 +111,12 @@
       "max": null
      },
      "failure": {
-      "count": 233,
-      "mean": 2000.47098561373,
-      "p50": 2000.4386280000908,
-      "p95": 2001.2838839999167,
-      "p99": 2002.5282349999761,
-      "max": 2003.531725000008
+      "count": 237,
+      "mean": 2000.544919573839,
+      "p50": 2000.5001769999508,
+      "p95": 2001.3503209999762,
+      "p99": 2002.4985150001012,
+      "max": 2004.2483810000122
      },
      "rejected": {
       "count": 0,
@@ -150,11 +150,11 @@
      "latency": {
       "success": {
        "count": 479,
-       "mean": 50.17051946764252,
-       "p50": 64.62086899997666,
-       "p95": 74.04949700005818,
-       "p99": 83.03310899995267,
-       "max": 94.48857100005262
+       "mean": 50.454203837161344,
+       "p50": 65.32764500007033,
+       "p95": 72.53099400002975,
+       "p99": 82.153833999997,
+       "max": 86.54781200003345
       },
       "degraded": {
        "count": 0,
@@ -186,28 +186,28 @@
      "durationSec": 10,
      "total": 799,
      "counts": {
-      "success": 566,
+      "success": 562,
       "degraded": 0,
       "failed": 0,
-      "timeout": 233,
+      "timeout": 237,
       "rate_limited": 0,
       "rejected": 0
      },
      "rps": 79.9,
-     "goodputRps": 56.6,
-     "successRate": 0.7083854818523154,
-     "availability": 0.7083854818523154,
-     "errorRate": 0.29161451814768463,
-     "timeoutRate": 0.29161451814768463,
+     "goodputRps": 56.2,
+     "successRate": 0.7033792240300375,
+     "availability": 0.7033792240300375,
+     "errorRate": 0.29662077596996245,
+     "timeoutRate": 0.29662077596996245,
      "rejectionRate": 0,
      "latency": {
       "success": {
-       "count": 566,
-       "mean": 868.0337545159003,
-       "p50": 843.3383110000286,
-       "p95": 1867.8240859999787,
-       "p99": 1971.0283610000042,
-       "max": 2000.7038830000674
+       "count": 562,
+       "mean": 873.1818103149475,
+       "p50": 837.8223879999714,
+       "p95": 1876.9824279999593,
+       "p99": 1984.3678579999832,
+       "max": 1994.5779030000558
       },
       "degraded": {
        "count": 0,
@@ -218,12 +218,12 @@
        "max": null
       },
       "failure": {
-       "count": 233,
-       "mean": 2000.47098561373,
-       "p50": 2000.4386280000908,
-       "p95": 2001.2838839999167,
-       "p99": 2002.5282349999761,
-       "max": 2003.531725000008
+       "count": 237,
+       "mean": 2000.544919573839,
+       "p50": 2000.5001769999508,
+       "p95": 2001.3503209999762,
+       "p99": 2002.4985150001012,
+       "max": 2004.2483810000122
       },
       "rejected": {
        "count": 0,
@@ -256,11 +256,11 @@
      "latency": {
       "success": {
        "count": 639,
-       "mean": 652.8787513474168,
-       "p50": 528.6234189999523,
-       "p95": 1778.0047260000138,
-       "p99": 1929.7270339999814,
-       "max": 1956.2918770000106
+       "mean": 662.5186742050056,
+       "p50": 548.2465209999355,
+       "p95": 1791.9302369999932,
+       "p99": 1947.2236419999972,
+       "max": 1966.7403590000467
       },
       "degraded": {
        "count": 0,
@@ -301,8 +301,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 78,
-     "p50Success": 65.7737340000458,
-     "p95Success": 74.31597999995574,
+     "p50Success": 66.26926099997945,
+     "p95Success": 74.67843999993056,
      "inFlightMax": 6
     },
     {
@@ -316,8 +316,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.11188199999742,
-     "p95Success": 68.6749889999628,
+     "p50Success": 65.05436599999666,
+     "p95Success": 68.60007500008214,
      "inFlightMax": 6
     },
     {
@@ -331,8 +331,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.027289999998175,
-     "p95Success": 66.69811200001277,
+     "p50Success": 19.42825300002005,
+     "p95Success": 69.046578999958,
      "inFlightMax": 6
     },
     {
@@ -346,8 +346,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.86463900003582,
-     "p95Success": 71.07579300005455,
+     "p50Success": 65.92975000001024,
+     "p95Success": 70.89009299990721,
      "inFlightMax": 6
     },
     {
@@ -361,9 +361,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.60121199989226,
-     "p95Success": 74.04949700005818,
-     "inFlightMax": 7
+     "p50Success": 65.75719399994705,
+     "p95Success": 70.77114500000607,
+     "inFlightMax": 6
     },
     {
      "t": 2.5,
@@ -376,8 +376,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.929188999929465,
-     "p95Success": 68.08192200004123,
+     "p50Success": 64.24155699997209,
+     "p95Success": 67.72662600001786,
      "inFlightMax": 5
     },
     {
@@ -391,8 +391,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 66.46129100001417,
-     "p95Success": 86.53569499996956,
+     "p50Success": 66.66767500003334,
+     "p95Success": 82.31034399999771,
      "inFlightMax": 7
     },
     {
@@ -406,9 +406,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 62.77813700004481,
-     "p95Success": 68.90923099999782,
-     "inFlightMax": 7
+     "p50Success": 63.6895309999818,
+     "p95Success": 71.31611999997403,
+     "inFlightMax": 8
     },
     {
      "t": 4,
@@ -421,8 +421,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 65.10935799998697,
-     "p95Success": 69.7605910000857,
+     "p50Success": 64.86426900001243,
+     "p95Success": 71.12656100001186,
      "inFlightMax": 6
     },
     {
@@ -436,8 +436,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.65543300006539,
-     "p95Success": 68.4544810000807,
+     "p50Success": 65.0973600000143,
+     "p95Success": 70.0867309999885,
      "inFlightMax": 6
     },
     {
@@ -451,8 +451,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.86111099994741,
-     "p95Success": 72.67637000000104,
+     "p50Success": 66.14631300000474,
+     "p95Success": 73.07557600003202,
      "inFlightMax": 6
     },
     {
@@ -466,8 +466,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.12885099998675,
-     "p95Success": 67.05619700008538,
+     "p50Success": 65.75603600009345,
+     "p95Success": 71.14070599991828,
      "inFlightMax": 6
     },
     {
@@ -481,9 +481,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 78,
-     "p50Success": 108.7611480000196,
-     "p95Success": 335.66647499997634,
-     "inFlightMax": 12
+     "p50Success": 128.38126499997452,
+     "p95Success": 341.51757800008636,
+     "inFlightMax": 13
     },
     {
      "t": 6.5,
@@ -496,8 +496,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 116.35554099990986,
-     "p95Success": 262.5959539999021,
+     "p50Success": 114.66351100010797,
+     "p95Success": 319.0965360000264,
      "inFlightMax": 12
     },
     {
@@ -511,27 +511,12 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 224.2807249999605,
-     "p95Success": 1202.6942590000108,
+     "p50Success": 216.51347899995744,
+     "p95Success": 1374.166475999984,
      "inFlightMax": 21
     },
     {
      "t": 7.5,
-     "phase": "fault",
-     "total": 40,
-     "success": 40,
-     "degraded": 0,
-     "failed": 0,
-     "timeout": 0,
-     "rate_limited": 0,
-     "rejected": 0,
-     "rps": 80,
-     "p50Success": 284.7770700000692,
-     "p95Success": 974.8535419999389,
-     "inFlightMax": 28
-    },
-    {
-     "t": 8,
      "phase": "fault",
      "total": 40,
      "success": 38,
@@ -541,9 +526,24 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 416.7764479999896,
-     "p95Success": 1443.4382100000512,
-     "inFlightMax": 35
+     "p50Success": 304.58948100009,
+     "p95Success": 974.1030610000016,
+     "inFlightMax": 28
+    },
+    {
+     "t": 8,
+     "phase": "fault",
+     "total": 40,
+     "success": 40,
+     "degraded": 0,
+     "failed": 0,
+     "timeout": 0,
+     "rate_limited": 0,
+     "rejected": 0,
+     "rps": 80,
+     "p50Success": 415.39581899996847,
+     "p95Success": 1132.1329149999656,
+     "inFlightMax": 34
     },
     {
      "t": 8.5,
@@ -556,39 +556,39 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 850.956790999975,
-     "p95Success": 1662.8405400000047,
-     "inFlightMax": 43
+     "p50Success": 860.2325189999538,
+     "p95Success": 1479.4237689999864,
+     "inFlightMax": 42
     },
     {
      "t": 9,
      "phase": "fault",
      "total": 40,
-     "success": 38,
+     "success": 39,
      "degraded": 0,
      "failed": 0,
-     "timeout": 2,
+     "timeout": 1,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 904.9542739999015,
-     "p95Success": 1877.0986630000407,
+     "p50Success": 896.6778209999902,
+     "p95Success": 1861.7330219999421,
      "inFlightMax": 58
     },
     {
      "t": 9.5,
      "phase": "fault",
      "total": 40,
-     "success": 38,
+     "success": 35,
      "degraded": 0,
      "failed": 0,
-     "timeout": 2,
+     "timeout": 5,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1084.7852180000627,
-     "p95Success": 1795.9255060000578,
-     "inFlightMax": 65
+     "p50Success": 1168.820454999921,
+     "p95Success": 1799.9523449999979,
+     "inFlightMax": 63
     },
     {
      "t": 10,
@@ -601,54 +601,54 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 526.9564340000506,
-     "p95Success": 1710.1236769999377,
-     "inFlightMax": 74
+     "p50Success": 528.7647390000056,
+     "p95Success": 1967.1023329999298,
+     "inFlightMax": 75
     },
     {
      "t": 10.5,
      "phase": "fault",
      "total": 40,
-     "success": 33,
+     "success": 32,
      "degraded": 0,
      "failed": 0,
-     "timeout": 7,
+     "timeout": 8,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1397.392487000092,
-     "p95Success": 1836.603151999996,
-     "inFlightMax": 86
+     "p50Success": 1387.291734999977,
+     "p95Success": 1846.0064860000275,
+     "inFlightMax": 88
     },
     {
      "t": 11,
      "phase": "fault",
      "total": 40,
-     "success": 34,
+     "success": 35,
      "degraded": 0,
      "failed": 0,
-     "timeout": 6,
+     "timeout": 5,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 672.9015729998937,
-     "p95Success": 1927.6799090000568,
-     "inFlightMax": 94
+     "p50Success": 679.0285620000213,
+     "p95Success": 1943.8370880000293,
+     "inFlightMax": 97
     },
     {
      "t": 11.5,
      "phase": "fault",
      "total": 40,
-     "success": 22,
+     "success": 20,
      "degraded": 0,
      "failed": 0,
-     "timeout": 18,
+     "timeout": 20,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 938.434963000007,
-     "p95Success": 1971.0283610000042,
-     "inFlightMax": 98
+     "p50Success": 918.2037859999109,
+     "p95Success": 1965.023149000015,
+     "inFlightMax": 99
     },
     {
      "t": 12,
@@ -661,9 +661,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1154.9405569999944,
-     "p95Success": 1355.298283000011,
-     "inFlightMax": 110
+     "p50Success": 1160.476306000026,
+     "p95Success": 1337.6627719999524,
+     "inFlightMax": 112
     },
     {
      "t": 12.5,
@@ -676,8 +676,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1555.485573999933,
-     "p95Success": 1601.4789880000753,
+     "p50Success": 1560.4224239999894,
+     "p95Success": 1630.11120699998,
      "inFlightMax": 122
     },
     {
@@ -691,9 +691,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1605.5095019999426,
-     "p95Success": 1663.3518669999903,
-     "inFlightMax": 135
+     "p50Success": 1622.9803300000494,
+     "p95Success": 1681.2808579999255,
+     "inFlightMax": 137
     },
     {
      "t": 13.5,
@@ -706,9 +706,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1757.9988679999951,
-     "p95Success": 1817.0610360000283,
-     "inFlightMax": 143
+     "p50Success": 1764.7164079999784,
+     "p95Success": 1802.2803009999916,
+     "inFlightMax": 142
     },
     {
      "t": 14,
@@ -721,9 +721,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1859.2408079999732,
-     "p95Success": 1883.3158890000777,
-     "inFlightMax": 153
+     "p50Success": 1851.9500830000034,
+     "p95Success": 1899.2884250000352,
+     "inFlightMax": 154
     },
     {
      "t": 14.5,
@@ -736,9 +736,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1707.8190300000133,
-     "p95Success": 1767.4671330000274,
-     "inFlightMax": 152
+     "p50Success": 1719.6617590000387,
+     "p95Success": 1780.317064999952,
+     "inFlightMax": 153
     },
     {
      "t": 15,
@@ -751,9 +751,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1544.8655170000857,
-     "p95Success": 1603.4918080000207,
-     "inFlightMax": 154
+     "p50Success": 1565.20452499995,
+     "p95Success": 1623.2168040000834,
+     "inFlightMax": 153
     },
     {
      "t": 15.5,
@@ -766,9 +766,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1459.1565799999516,
-     "p95Success": 1980.6213990000542,
-     "inFlightMax": 157
+     "p50Success": 1474.5804079999216,
+     "p95Success": 1994.4330370000098,
+     "inFlightMax": 156
     },
     {
      "t": 16,
@@ -781,8 +781,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 78,
-     "p50Success": 1808.385758999968,
-     "p95Success": 1951.7196380000096,
+     "p50Success": 1823.2664229999064,
+     "p95Success": 1963.0876120000612,
      "inFlightMax": 156
     },
     {
@@ -796,9 +796,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1751.1292789999861,
-     "p95Success": 1781.7326519999187,
-     "inFlightMax": 149
+     "p50Success": 1776.165577000007,
+     "p95Success": 1799.0692830000771,
+     "inFlightMax": 150
     },
     {
      "t": 17,
@@ -811,9 +811,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1631.3318799999543,
-     "p95Success": 1692.2739419999998,
-     "inFlightMax": 148
+     "p50Success": 1650.2450090000639,
+     "p95Success": 1708.2858179999748,
+     "inFlightMax": 149
     },
     {
      "t": 17.5,
@@ -826,9 +826,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1458.5184779999545,
-     "p95Success": 1567.1247250000015,
-     "inFlightMax": 139
+     "p50Success": 1475.353710000054,
+     "p95Success": 1579.5114399999147,
+     "inFlightMax": 140
     },
     {
      "t": 18,
@@ -841,9 +841,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1327.5770190000767,
-     "p95Success": 1432.4470499999588,
-     "inFlightMax": 138
+     "p50Success": 1344.7582650000695,
+     "p95Success": 1444.3830379999708,
+     "inFlightMax": 139
     },
     {
      "t": 18.5,
@@ -856,9 +856,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 652.8924879999831,
-     "p95Success": 1293.4423480000114,
-     "inFlightMax": 122
+     "p50Success": 666.824096999946,
+     "p95Success": 1310.7634790000739,
+     "inFlightMax": 124
     },
     {
      "t": 19,
@@ -871,9 +871,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 885.1104829999385,
-     "p95Success": 970.1861890000291,
-     "inFlightMax": 104
+     "p50Success": 898.1479690000415,
+     "p95Success": 990.7972569999984,
+     "inFlightMax": 105
     },
     {
      "t": 19.5,
@@ -886,9 +886,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 783.1497899999376,
-     "p95Success": 876.8681169999763,
-     "inFlightMax": 73
+     "p50Success": 798.7459899999667,
+     "p95Success": 887.0730099999346,
+     "inFlightMax": 74
     },
     {
      "t": 20,
@@ -901,9 +901,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 689.7121699999552,
-     "p95Success": 727.7665020000422,
-     "inFlightMax": 60
+     "p50Success": 701.2036010000156,
+     "p95Success": 738.7227710000006,
+     "inFlightMax": 61
     },
     {
      "t": 20.5,
@@ -916,9 +916,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 22.270917999907397,
-     "p95Success": 597.1609590000007,
-     "inFlightMax": 46
+     "p50Success": 23.836755000054836,
+     "p95Success": 613.6841209999984,
+     "inFlightMax": 47
     },
     {
      "t": 21,
@@ -931,8 +931,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 230.89589799998794,
-     "p95Success": 363.84692500007804,
+     "p50Success": 247.4465939999791,
+     "p95Success": 373.2153020000551,
      "inFlightMax": 30
     },
     {
@@ -946,9 +946,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 18.977619000012055,
-     "p95Success": 154.2144949999638,
-     "inFlightMax": 16
+     "p50Success": 19.56837499991525,
+     "p95Success": 168.5461620000424,
+     "inFlightMax": 18
     },
     {
      "t": 22,
@@ -961,8 +961,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.71414199995343,
-     "p95Success": 71.99848499998916,
+     "p50Success": 64.68626300001051,
+     "p95Success": 69.11041300010402,
      "inFlightMax": 6
     },
     {
@@ -976,8 +976,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.5947800000431,
-     "p95Success": 68.70055499998853,
+     "p50Success": 64.29787999996915,
+     "p95Success": 72.19958400004543,
      "inFlightMax": 6
     },
     {
@@ -991,8 +991,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.87726700003259,
-     "p95Success": 68.76966600003652,
+     "p50Success": 65.16363099997398,
+     "p95Success": 70.46262599993497,
      "inFlightMax": 6
     },
     {
@@ -1006,64 +1006,64 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 18.666134999948554,
-     "p95Success": 67.05746000004001,
+     "p50Success": 19.59535900002811,
+     "p95Success": 68.7407120000571,
      "inFlightMax": 6
     }
    ],
    "events": [
     {
-     "t": 0.000004353999975137412,
+     "t": 0.0000036639999598264695,
      "kind": "info",
      "message": "run started: unprotected, seed 1337"
     },
     {
-     "t": 0.000041693000006489454,
+     "t": 0.00004286000004503876,
      "kind": "phase_start",
      "message": "Baseline phase: healthy system",
      "phase": "baseline"
     },
     {
-     "t": 6.00232544299995,
+     "t": 6.003590469999938,
      "kind": "phase_start",
      "message": "Fault phase begins",
      "phase": "fault"
     },
     {
-     "t": 6.003943692000001,
+     "t": 6.005305072000017,
      "kind": "fault_applied",
      "message": "fault injected into payment: 50% HTTP 503",
      "service": "payment",
      "phase": "fault"
     },
     {
-     "t": 16.00303788099997,
+     "t": 16.00496050399996,
      "kind": "phase_start",
      "message": "Recovery phase: faults removed",
      "phase": "recovery"
     },
     {
-     "t": 16.00604705699999,
+     "t": 16.00625259000005,
      "kind": "fault_cleared",
      "message": "all injected faults cleared",
      "phase": "recovery"
     },
     {
-     "t": 0,
+     "t": 24.01686377900001,
      "kind": "completed",
      "message": "run completed"
     }
    ],
    "recoveryTimeSec": 0,
    "recoveryNote": "success rate >= 90% (90% of baseline 100%) held for 2 consecutive 1 s windows",
-   "peakConcurrency": 157,
+   "peakConcurrency": 156,
    "clientDropped": 0,
    "warmupRequests": 20,
    "breakerTransitions": [],
    "serviceCounters": {
     "catalog": {
-     "received": 1932,
-     "s2xx": 1932,
+     "received": 1931,
+     "s2xx": 1931,
      "s4xx": 0,
      "s5xx": 0,
      "faultErrors": 0,
@@ -1073,9 +1073,51 @@
      "maxInFlight": 4,
      "maxQueueDepth": 3
     },
+    "order": {
+     "received": 1213,
+     "s2xx": 1199,
+     "s4xx": 0,
+     "s5xx": 14,
+     "faultErrors": 0,
+     "faultHangs": 0,
+     "faultLatencyInjected": 0,
+     "overloadRejections": 0,
+     "maxInFlight": 24,
+     "maxQueueDepth": 24,
+     "ordersCreated": 1199,
+     "orderReplays": 0,
+     "paymentDeferred": 0,
+     "staleCacheServed": 0,
+     "downstream": {
+      "catalog": {
+       "calls": 1213,
+       "attempts": 1213,
+       "retries": 0,
+       "retriesDeniedByBudget": 0,
+       "timeouts": 0,
+       "connectErrors": 0,
+       "httpErrors": 0,
+       "breakerRejections": 0,
+       "bulkheadRejections": 0,
+       "successes": 1213
+      },
+      "payment": {
+       "calls": 1213,
+       "attempts": 1573,
+       "retries": 360,
+       "retriesDeniedByBudget": 0,
+       "timeouts": 0,
+       "connectErrors": 0,
+       "httpErrors": 374,
+       "breakerRejections": 0,
+       "bulkheadRejections": 0,
+       "successes": 1199
+      }
+     }
+    },
     "gateway": {
      "received": 1917,
-     "s2xx": 1685,
+     "s2xx": 1681,
      "s4xx": 0,
      "s5xx": 0,
      "faultErrors": 0,
@@ -1083,7 +1125,7 @@
      "faultLatencyInjected": 0,
      "overloadRejections": 0,
      "maxInFlight": 48,
-     "maxQueueDepth": 149,
+     "maxQueueDepth": 150,
      "rateLimited": 0,
      "staleCacheServed": 0,
      "downstream": {
@@ -1101,54 +1143,12 @@
       },
       "order": {
        "calls": 1199,
-       "attempts": 1214,
-       "retries": 15,
+       "attempts": 1213,
+       "retries": 14,
        "retriesDeniedByBudget": 0,
        "timeouts": 0,
        "connectErrors": 0,
-       "httpErrors": 15,
-       "breakerRejections": 0,
-       "bulkheadRejections": 0,
-       "successes": 1199
-      }
-     }
-    },
-    "order": {
-     "received": 1214,
-     "s2xx": 1199,
-     "s4xx": 0,
-     "s5xx": 15,
-     "faultErrors": 0,
-     "faultHangs": 0,
-     "faultLatencyInjected": 0,
-     "overloadRejections": 0,
-     "maxInFlight": 24,
-     "maxQueueDepth": 24,
-     "ordersCreated": 1199,
-     "orderReplays": 0,
-     "paymentDeferred": 0,
-     "staleCacheServed": 0,
-     "downstream": {
-      "catalog": {
-       "calls": 1214,
-       "attempts": 1214,
-       "retries": 0,
-       "retriesDeniedByBudget": 0,
-       "timeouts": 0,
-       "connectErrors": 0,
-       "httpErrors": 0,
-       "breakerRejections": 0,
-       "bulkheadRejections": 0,
-       "successes": 1214
-      },
-      "payment": {
-       "calls": 1214,
-       "attempts": 1572,
-       "retries": 358,
-       "retriesDeniedByBudget": 0,
-       "timeouts": 0,
-       "connectErrors": 0,
-       "httpErrors": 373,
+       "httpErrors": 14,
        "breakerRejections": 0,
        "bulkheadRejections": 0,
        "successes": 1199
@@ -1156,11 +1156,11 @@
      }
     },
     "payment": {
-     "received": 1572,
+     "received": 1573,
      "s2xx": 1199,
      "s4xx": 0,
-     "s5xx": 373,
-     "faultErrors": 373,
+     "s5xx": 374,
+     "faultErrors": 374,
      "faultHangs": 0,
      "faultLatencyInjected": 0,
      "overloadRejections": 0,
@@ -1175,24 +1175,24 @@
      "total": 296,
      "successRate": 1,
      "availability": 1,
-     "p95Success": 1796.2064289998962
+     "p95Success": 1802.2803009999916
     },
     "order": {
      "total": 503,
-     "successRate": 0.536779324055666,
-     "availability": 0.536779324055666,
-     "p95Success": 1925.66134900006
+     "successRate": 0.5288270377733598,
+     "availability": 0.5288270377733598,
+     "p95Success": 1938.8274039999815
     }
    },
-   "retryAttempts": 373,
+   "retryAttempts": 374,
    "rateLimitedByGateway": 0,
    "breakerRejections": 0,
    "bulkheadRejections": 0,
-   "paymentAmplification": 1.311092577147623,
+   "paymentAmplification": 1.311926605504587,
    "duplicateChargesPrevented": 0
   },
   {
-   "runId": "exp-mwyym3ry-9318e5-protected-0",
+   "runId": "exp-mwz045c4-a46121-protected-0",
    "label": "protected",
    "repeatIndex": 0,
    "mechanisms": {
@@ -1230,7 +1230,7 @@
      "enabled": false
     }
    },
-   "startedAt": "2026-11-27T12:30:57.320Z",
+   "startedAt": "2026-11-27T13:12:58.780Z",
    "durationSec": 24,
    "status": "completed",
    "overall": {
@@ -1254,11 +1254,11 @@
     "latency": {
      "success": {
       "count": 1739,
-      "mean": 68.36021791661769,
-      "p50": 64.3029160000151,
-      "p95": 227.52007699990645,
-      "p99": 494.03135199996177,
-      "max": 804.2417170000263
+      "mean": 69.25233670615113,
+      "p50": 64.7882990000071,
+      "p95": 225.9114459999837,
+      "p99": 547.8141939999769,
+      "max": 908.2892759999959
      },
      "degraded": {
       "count": 0,
@@ -1270,11 +1270,11 @@
      },
      "failure": {
       "count": 178,
-      "mean": 162.71896707302997,
-      "p50": 87.4395230000373,
-      "p95": 469.5372760000173,
-      "p99": 765.2830450000474,
-      "max": 780.6646760000149
+      "mean": 167.64075655055694,
+      "p50": 90.18764299992472,
+      "p95": 597.2273670000723,
+      "p99": 778.5907100000186,
+      "max": 846.770261000027
      },
      "rejected": {
       "count": 0,
@@ -1308,11 +1308,11 @@
      "latency": {
       "success": {
        "count": 479,
-       "mean": 54.70039537578208,
-       "p50": 64.54553900007159,
-       "p95": 90.3642290000571,
-       "p99": 201.44920299993828,
-       "max": 251.63221300009172
+       "mean": 50.77132294154391,
+       "p50": 65.44972799997777,
+       "p95": 73.2806270000292,
+       "p99": 81.16962499998044,
+       "max": 87.18941500002984
       },
       "degraded": {
        "count": 0,
@@ -1361,11 +1361,11 @@
      "latency": {
       "success": {
        "count": 621,
-       "mean": 100.75003359903283,
-       "p50": 64.52567799994722,
-       "p95": 385.20122499996796,
-       "p99": 596.9334580000723,
-       "max": 804.2417170000263
+       "mean": 105.7884740450848,
+       "p50": 65.30746999999974,
+       "p95": 373.1850080000004,
+       "p99": 620.1259640000062,
+       "max": 908.2892759999959
       },
       "degraded": {
        "count": 0,
@@ -1377,11 +1377,11 @@
       },
       "failure": {
        "count": 178,
-       "mean": 162.71896707302997,
-       "p50": 87.4395230000373,
-       "p95": 469.5372760000173,
-       "p99": 765.2830450000474,
-       "max": 780.6646760000149
+       "mean": 167.64075655055694,
+       "p50": 90.18764299992472,
+       "p95": 597.2273670000723,
+       "p99": 778.5907100000186,
+       "max": 846.770261000027
       },
       "rejected": {
        "count": 0,
@@ -1414,11 +1414,11 @@
      "latency": {
       "success": {
        "count": 639,
-       "mean": 47.12231409546033,
-       "p50": 64.11223400000017,
-       "p95": 70.05182300007436,
-       "p99": 72.63152699999046,
-       "max": 76.24158599996008
+       "mean": 47.59891621439688,
+       "p50": 64.26419699995313,
+       "p95": 71.30385300004855,
+       "p99": 79.14239499997348,
+       "max": 84.97505499992985
       },
       "degraded": {
        "count": 0,
@@ -1459,9 +1459,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 78,
-     "p50Success": 66.03112499997951,
-     "p95Success": 78.25961099995766,
-     "inFlightMax": 6
+     "p50Success": 66.28141000005417,
+     "p95Success": 76.84563600004185,
+     "inFlightMax": 7
     },
     {
      "t": 0.5,
@@ -1474,8 +1474,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.712638999917544,
-     "p95Success": 67.8150420000311,
+     "p50Success": 65.17804000002798,
+     "p95Success": 68.93802599993069,
      "inFlightMax": 6
     },
     {
@@ -1489,8 +1489,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.345314000034705,
-     "p95Success": 68.08538399997633,
+     "p50Success": 20.291463000001386,
+     "p95Success": 67.69880899996497,
      "inFlightMax": 6
     },
     {
@@ -1504,8 +1504,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.87265599996317,
-     "p95Success": 70.6870470000431,
+     "p50Success": 65.66374500002712,
+     "p95Success": 72.35297200002242,
      "inFlightMax": 6
     },
     {
@@ -1519,8 +1519,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.54553900007159,
-     "p95Success": 71.34543400001712,
+     "p50Success": 65.07017399999313,
+     "p95Success": 71.9071469999617,
      "inFlightMax": 6
     },
     {
@@ -1534,9 +1534,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.78714000002947,
-     "p95Success": 67.81680800009053,
-     "inFlightMax": 5
+     "p50Success": 65.29518699995242,
+     "p95Success": 70.37877500010654,
+     "inFlightMax": 6
     },
     {
      "t": 3,
@@ -1549,8 +1549,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 66.85378200002015,
-     "p95Success": 120.03611699992325,
+     "p50Success": 66.76017399993725,
+     "p95Success": 77.16752300004009,
      "inFlightMax": 7
     },
     {
@@ -1564,9 +1564,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 77.62240300001577,
-     "p95Success": 211.1140510000987,
-     "inFlightMax": 16
+     "p50Success": 63.97845600009896,
+     "p95Success": 67.5812679999508,
+     "inFlightMax": 7
     },
     {
      "t": 4,
@@ -1579,9 +1579,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.27701100008562,
-     "p95Success": 68.20178100001067,
-     "inFlightMax": 6
+     "p50Success": 65.96204600005876,
+     "p95Success": 81.87539100006688,
+     "inFlightMax": 7
     },
     {
      "t": 4.5,
@@ -1594,9 +1594,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.63220499991439,
-     "p95Success": 69.87280400004238,
-     "inFlightMax": 6
+     "p50Success": 65.38608900003601,
+     "p95Success": 70.85046099999454,
+     "inFlightMax": 7
     },
     {
      "t": 5,
@@ -1609,8 +1609,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 65.0451330000069,
-     "p95Success": 71.46236600005068,
+     "p50Success": 66.54742800001986,
+     "p95Success": 73.2806270000292,
      "inFlightMax": 6
     },
     {
@@ -1624,53 +1624,53 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.03784599993378,
-     "p95Success": 70.41218500002287,
+     "p50Success": 64.93204899993725,
+     "p95Success": 70.8442760000471,
      "inFlightMax": 6
     },
     {
      "t": 6,
      "phase": "fault",
      "total": 39,
-     "success": 38,
+     "success": 37,
      "degraded": 0,
-     "failed": 1,
+     "failed": 2,
      "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 78,
-     "p50Success": 112.55878199997824,
-     "p95Success": 351.6205090000294,
+     "p50Success": 117.48627600003965,
+     "p95Success": 354.9576530000195,
      "inFlightMax": 12
     },
     {
      "t": 6.5,
      "phase": "fault",
      "total": 40,
-     "success": 36,
+     "success": 37,
      "degraded": 0,
-     "failed": 4,
+     "failed": 3,
      "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 95.16513899993151,
-     "p95Success": 235.7083499999717,
+     "p50Success": 86.71759800007567,
+     "p95Success": 311.0066879999358,
      "inFlightMax": 11
     },
     {
      "t": 7,
      "phase": "fault",
      "total": 40,
-     "success": 36,
+     "success": 38,
      "degraded": 0,
-     "failed": 4,
+     "failed": 2,
      "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 121.40289300004952,
-     "p95Success": 484.20646499993745,
+     "p50Success": 128.26211699994747,
+     "p95Success": 687.7809979999438,
      "inFlightMax": 16
     },
     {
@@ -1684,38 +1684,38 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 198.17981599993072,
-     "p95Success": 776.9440920000197,
-     "inFlightMax": 21
+     "p50Success": 198.30424099997617,
+     "p95Success": 779.6521359999897,
+     "inFlightMax": 23
     },
     {
      "t": 8,
      "phase": "fault",
      "total": 40,
-     "success": 35,
+     "success": 34,
      "degraded": 0,
-     "failed": 5,
+     "failed": 6,
      "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 241.3016770000104,
-     "p95Success": 582.2887930000434,
-     "inFlightMax": 25
+     "p50Success": 279.5491789999651,
+     "p95Success": 601.7857640000293,
+     "inFlightMax": 26
     },
     {
      "t": 8.5,
      "phase": "fault",
      "total": 40,
-     "success": 25,
+     "success": 24,
      "degraded": 0,
-     "failed": 15,
+     "failed": 16,
      "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 303.31703899998683,
-     "p95Success": 603.5018820000114,
+     "p50Success": 305.99686800001655,
+     "p95Success": 624.136918000062,
      "inFlightMax": 26
     },
     {
@@ -1729,27 +1729,12 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 22.14374400000088,
-     "p95Success": 501.9415610000724,
-     "inFlightMax": 24
+     "p50Success": 20.454621999990195,
+     "p95Success": 417.89772999996785,
+     "inFlightMax": 25
     },
     {
      "t": 9.5,
-     "phase": "fault",
-     "total": 40,
-     "success": 29,
-     "degraded": 0,
-     "failed": 11,
-     "timeout": 0,
-     "rate_limited": 0,
-     "rejected": 0,
-     "rps": 80,
-     "p50Success": 186.0736189999152,
-     "p95Success": 385.20122499996796,
-     "inFlightMax": 17
-    },
-    {
-     "t": 10,
      "phase": "fault",
      "total": 40,
      "success": 30,
@@ -1759,9 +1744,24 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 18.792168999905698,
-     "p95Success": 123.6364899999462,
-     "inFlightMax": 13
+     "p50Success": 189.3816419999348,
+     "p95Success": 373.1850080000004,
+     "inFlightMax": 17
+    },
+    {
+     "t": 10,
+     "phase": "fault",
+     "total": 40,
+     "success": 29,
+     "degraded": 0,
+     "failed": 11,
+     "timeout": 0,
+     "rate_limited": 0,
+     "rejected": 0,
+     "rps": 80,
+     "p50Success": 19.608327999943867,
+     "p95Success": 147.19309100008104,
+     "inFlightMax": 15
     },
     {
      "t": 10.5,
@@ -1774,8 +1774,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.282783000031486,
-     "p95Success": 112.14367000001948,
+     "p50Success": 19.74102600000333,
+     "p95Success": 228.87821200001054,
      "inFlightMax": 9
     },
     {
@@ -1789,9 +1789,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 18.778243999928236,
-     "p95Success": 145.9327569999732,
-     "inFlightMax": 7
+     "p50Success": 19.787373000057414,
+     "p95Success": 144.9146620000247,
+     "inFlightMax": 8
     },
     {
      "t": 11.5,
@@ -1804,8 +1804,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 65.35934800002724,
-     "p95Success": 204.54884200007655,
+     "p50Success": 66.71140599995852,
+     "p95Success": 192.94033000001218,
      "inFlightMax": 7
     },
     {
@@ -1819,9 +1819,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.433380000060424,
-     "p95Success": 171.4612709999783,
-     "inFlightMax": 7
+     "p50Success": 20.596238999976777,
+     "p95Success": 135.9526139999507,
+     "inFlightMax": 8
     },
     {
      "t": 12.5,
@@ -1834,8 +1834,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 25.33731400000397,
-     "p95Success": 131.16816000000108,
+     "p50Success": 20.896435000002384,
+     "p95Success": 132.53461899992544,
      "inFlightMax": 8
     },
     {
@@ -1849,9 +1849,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 18.793950999970548,
-     "p95Success": 169.27869999990799,
-     "inFlightMax": 8
+     "p50Success": 20.504602000000887,
+     "p95Success": 196.20330999989528,
+     "inFlightMax": 9
     },
     {
      "t": 13.5,
@@ -1864,8 +1864,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.313452000031248,
-     "p95Success": 72.00636399991345,
+     "p50Success": 19.989502000040375,
+     "p95Success": 72.32375700003468,
      "inFlightMax": 7
     },
     {
@@ -1879,8 +1879,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 21.578375000040978,
-     "p95Success": 85.6056539999554,
+     "p50Success": 22.243142000050284,
+     "p95Success": 146.09864099998958,
      "inFlightMax": 7
     },
     {
@@ -1894,9 +1894,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 27.17488000006415,
-     "p95Success": 132.9538000000175,
-     "inFlightMax": 7
+     "p50Success": 42.23935399996117,
+     "p95Success": 102.0879460000433,
+     "inFlightMax": 10
     },
     {
      "t": 15,
@@ -1909,8 +1909,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.28135799989104,
-     "p95Success": 179.1204040000448,
+     "p50Success": 66.67370200005826,
+     "p95Success": 154.67749599996023,
      "inFlightMax": 8
     },
     {
@@ -1924,8 +1924,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.53426300000865,
-     "p95Success": 126.46804800000973,
+     "p50Success": 64.31994600000326,
+     "p95Success": 124.9841299999971,
      "inFlightMax": 8
     },
     {
@@ -1939,8 +1939,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 78,
-     "p50Success": 64.40030400000978,
-     "p95Success": 69.33868100005202,
+     "p50Success": 66.02325500000734,
+     "p95Success": 73.45286499999929,
      "inFlightMax": 6
     },
     {
@@ -1954,9 +1954,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.41777699999511,
-     "p95Success": 71.7614670000039,
-     "inFlightMax": 6
+     "p50Success": 65.3097500000149,
+     "p95Success": 81.77346899989061,
+     "inFlightMax": 7
     },
     {
      "t": 17,
@@ -1969,9 +1969,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.10669299995061,
-     "p95Success": 70.60891800001264,
-     "inFlightMax": 6
+     "p50Success": 64.86983300000429,
+     "p95Success": 75.5140010000905,
+     "inFlightMax": 7
     },
     {
      "t": 17.5,
@@ -1984,8 +1984,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.44297600002028,
-     "p95Success": 69.70918999996502,
+     "p50Success": 64.81909899995662,
+     "p95Success": 68.50422900007106,
      "inFlightMax": 6
     },
     {
@@ -1999,8 +1999,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.93261699995492,
-     "p95Success": 69.6848089999985,
+     "p50Success": 64.35644499992486,
+     "p95Success": 69.64190299995244,
      "inFlightMax": 6
     },
     {
@@ -2014,8 +2014,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.19746000005398,
-     "p95Success": 66.1235540000489,
+     "p50Success": 18.772967999917455,
+     "p95Success": 67.57854600006249,
      "inFlightMax": 5
     },
     {
@@ -2029,8 +2029,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.5054480000399,
-     "p95Success": 69.75807500001974,
+     "p50Success": 63.96283400000539,
+     "p95Success": 70.36042199993972,
      "inFlightMax": 6
     },
     {
@@ -2044,8 +2044,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.65921900002286,
-     "p95Success": 72.47586700005922,
+     "p50Success": 64.54269199992996,
+     "p95Success": 69.2436929999385,
      "inFlightMax": 6
     },
     {
@@ -2059,8 +2059,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.3372710000258,
-     "p95Success": 71.63112899998669,
+     "p50Success": 65.52027600002475,
+     "p95Success": 70.88924400007818,
      "inFlightMax": 6
     },
     {
@@ -2074,8 +2074,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 21.823306999984197,
-     "p95Success": 68.33441899996251,
+     "p50Success": 21.72648100007791,
+     "p95Success": 68.12258900003508,
      "inFlightMax": 6
     },
     {
@@ -2089,8 +2089,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.96565799997188,
-     "p95Success": 67.81026500009466,
+     "p50Success": 64.61257899994962,
+     "p95Success": 68.7585090000648,
      "inFlightMax": 6
     },
     {
@@ -2104,8 +2104,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 20.16253999993205,
-     "p95Success": 68.55328300001565,
+     "p50Success": 20.29225299996324,
+     "p95Success": 69.48732800001744,
      "inFlightMax": 6
     },
     {
@@ -2119,8 +2119,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.347234999993816,
-     "p95Success": 68.92573300004005,
+     "p50Success": 64.09708600002341,
+     "p95Success": 66.82353400008287,
      "inFlightMax": 6
     },
     {
@@ -2134,8 +2134,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.28786799998488,
-     "p95Success": 68.72728300001472,
+     "p50Success": 63.757294000010006,
+     "p95Success": 74.6736390000442,
      "inFlightMax": 6
     },
     {
@@ -2149,8 +2149,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.920570999966,
-     "p95Success": 68.36974899994675,
+     "p50Success": 63.62942299991846,
+     "p95Success": 69.1692809999222,
      "inFlightMax": 6
     },
     {
@@ -2164,50 +2164,50 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.309047000017017,
-     "p95Success": 66.1935560000129,
+     "p50Success": 19.457461999962106,
+     "p95Success": 67.65377299999818,
      "inFlightMax": 6
     }
    ],
    "events": [
     {
-     "t": 0.000004711000015959144,
+     "t": 0.000004935999982990325,
      "kind": "info",
      "message": "run started: protected, seed 1337"
     },
     {
-     "t": 0.000036200999980792404,
+     "t": 0.00004498600005172193,
      "kind": "phase_start",
      "message": "Baseline phase: healthy system",
      "phase": "baseline"
     },
     {
-     "t": 6.002019313000027,
+     "t": 6.002371878999984,
      "kind": "phase_start",
      "message": "Fault phase begins",
      "phase": "fault"
     },
     {
-     "t": 6.00354435500002,
+     "t": 6.003828314000042,
      "kind": "fault_applied",
      "message": "fault injected into payment: 50% HTTP 503",
      "service": "payment",
      "phase": "fault"
     },
     {
-     "t": 16.002647502999984,
+     "t": 16.00165407799999,
      "kind": "phase_start",
      "message": "Recovery phase: faults removed",
      "phase": "recovery"
     },
     {
-     "t": 16.00431449800008,
+     "t": 16.003317068999984,
      "kind": "fault_cleared",
      "message": "all injected faults cleared",
      "phase": "recovery"
     },
     {
-     "t": 0,
+     "t": 24.01597607500001,
      "kind": "completed",
      "message": "run completed"
     }
@@ -2219,60 +2219,6 @@
    "warmupRequests": 20,
    "breakerTransitions": [],
    "serviceCounters": {
-    "order": {
-     "received": 1199,
-     "s2xx": 1021,
-     "s4xx": 0,
-     "s5xx": 178,
-     "faultErrors": 0,
-     "faultHangs": 0,
-     "faultLatencyInjected": 0,
-     "overloadRejections": 0,
-     "maxInFlight": 24,
-     "maxQueueDepth": 1,
-     "ordersCreated": 1021,
-     "orderReplays": 0,
-     "paymentDeferred": 0,
-     "staleCacheServed": 0,
-     "downstream": {
-      "catalog": {
-       "calls": 1199,
-       "attempts": 1199,
-       "retries": 0,
-       "retriesDeniedByBudget": 0,
-       "timeouts": 0,
-       "connectErrors": 0,
-       "httpErrors": 0,
-       "breakerRejections": 0,
-       "bulkheadRejections": 0,
-       "successes": 1199
-      },
-      "payment": {
-       "calls": 1199,
-       "attempts": 1348,
-       "retries": 149,
-       "retriesDeniedByBudget": 165,
-       "timeouts": 0,
-       "connectErrors": 0,
-       "httpErrors": 327,
-       "breakerRejections": 0,
-       "bulkheadRejections": 0,
-       "successes": 1021
-      }
-     }
-    },
-    "catalog": {
-     "received": 1917,
-     "s2xx": 1917,
-     "s4xx": 0,
-     "s5xx": 0,
-     "faultErrors": 0,
-     "faultHangs": 0,
-     "faultLatencyInjected": 0,
-     "overloadRejections": 0,
-     "maxInFlight": 4,
-     "maxQueueDepth": 9
-    },
     "gateway": {
      "received": 1917,
      "s2xx": 1739,
@@ -2313,6 +2259,60 @@
       }
      }
     },
+    "catalog": {
+     "received": 1917,
+     "s2xx": 1917,
+     "s4xx": 0,
+     "s5xx": 0,
+     "faultErrors": 0,
+     "faultHangs": 0,
+     "faultLatencyInjected": 0,
+     "overloadRejections": 0,
+     "maxInFlight": 4,
+     "maxQueueDepth": 1
+    },
+    "order": {
+     "received": 1199,
+     "s2xx": 1021,
+     "s4xx": 0,
+     "s5xx": 178,
+     "faultErrors": 0,
+     "faultHangs": 0,
+     "faultLatencyInjected": 0,
+     "overloadRejections": 0,
+     "maxInFlight": 24,
+     "maxQueueDepth": 2,
+     "ordersCreated": 1021,
+     "orderReplays": 0,
+     "paymentDeferred": 0,
+     "staleCacheServed": 0,
+     "downstream": {
+      "catalog": {
+       "calls": 1199,
+       "attempts": 1199,
+       "retries": 0,
+       "retriesDeniedByBudget": 0,
+       "timeouts": 0,
+       "connectErrors": 0,
+       "httpErrors": 0,
+       "breakerRejections": 0,
+       "bulkheadRejections": 0,
+       "successes": 1199
+      },
+      "payment": {
+       "calls": 1199,
+       "attempts": 1348,
+       "retries": 149,
+       "retriesDeniedByBudget": 167,
+       "timeouts": 0,
+       "connectErrors": 0,
+       "httpErrors": 327,
+       "breakerRejections": 0,
+       "bulkheadRejections": 0,
+       "successes": 1021
+      }
+     }
+    },
     "payment": {
      "received": 1348,
      "s2xx": 1021,
@@ -2333,13 +2333,13 @@
      "total": 296,
      "successRate": 1,
      "availability": 1,
-     "p95Success": 21.301729999948293
+     "p95Success": 22.651611000066623
     },
     "order": {
      "total": 503,
      "successRate": 0.6461232604373758,
      "availability": 0.6461232604373758,
-     "p95Success": 499.08888300007675
+     "p95Success": 548.6907019999344
     }
    },
    "retryAttempts": 149,
@@ -2350,7 +2350,7 @@
    "duplicateChargesPrevented": 0
   },
   {
-   "runId": "exp-mwyym3ry-9318e5-protected-1",
+   "runId": "exp-mwz045c4-a46121-protected-1",
    "label": "protected",
    "repeatIndex": 1,
    "mechanisms": {
@@ -2388,7 +2388,7 @@
      "enabled": false
     }
    },
-   "startedAt": "2026-11-27T12:31:21.529Z",
+   "startedAt": "2026-11-27T13:13:23.007Z",
    "durationSec": 24,
    "status": "completed",
    "overall": {
@@ -2412,11 +2412,11 @@
     "latency": {
      "success": {
       "count": 1770,
-      "mean": 54.79408691582121,
-      "p50": 63.806455000070855,
-      "p95": 137.6897909999825,
-      "p99": 269.3365219999105,
-      "max": 424.62667000002693
+      "mean": 55.969324990392515,
+      "p50": 63.9767990000546,
+      "p95": 144.37432699999772,
+      "p99": 277.6691710000159,
+      "max": 613.867985000019
      },
      "degraded": {
       "count": 0,
@@ -2428,11 +2428,11 @@
      },
      "failure": {
       "count": 147,
-      "mean": 124.12228421769406,
-      "p50": 72.25761800003238,
-      "p95": 370.32425000006333,
-      "p99": 534.6422430000966,
-      "max": 541.9888259998988
+      "mean": 124.23158282993145,
+      "p50": 72.8669949999312,
+      "p95": 369.41732799995225,
+      "p99": 578.6246560000582,
+      "max": 586.6914419999812
      },
      "rejected": {
       "count": 0,
@@ -2466,11 +2466,11 @@
      "latency": {
       "success": {
        "count": 479,
-       "mean": 45.4644769415481,
-       "p50": 63.91038600006141,
-       "p95": 69.53482900001109,
-       "p99": 72.33261300006416,
-       "max": 74.73047700000461
+       "mean": 45.24524674112695,
+       "p50": 63.70755199994892,
+       "p95": 69.51060800009873,
+       "p99": 72.64661000005435,
+       "max": 74.9191980001051
       },
       "degraded": {
        "count": 0,
@@ -2519,11 +2519,11 @@
      "latency": {
       "success": {
        "count": 652,
-       "mean": 70.12243488036933,
-       "p50": 63.63603299995884,
-       "p95": 220.6109549999237,
-       "p99": 382.0921860000817,
-       "max": 424.62667000002693
+       "mean": 73.02930089723704,
+       "p50": 64.32699400000274,
+       "p95": 229.9411250000121,
+       "p99": 380.0294509999221,
+       "max": 613.867985000019
       },
       "degraded": {
        "count": 0,
@@ -2535,11 +2535,11 @@
       },
       "failure": {
        "count": 147,
-       "mean": 124.12228421769406,
-       "p50": 72.25761800003238,
-       "p95": 370.32425000006333,
-       "p99": 534.6422430000966,
-       "max": 541.9888259998988
+       "mean": 124.23158282993145,
+       "p50": 72.8669949999312,
+       "p95": 369.41732799995225,
+       "p99": 578.6246560000582,
+       "max": 586.6914419999812
       },
       "rejected": {
        "count": 0,
@@ -2572,11 +2572,11 @@
      "latency": {
       "success": {
        "count": 639,
-       "mean": 46.14745202504101,
-       "p50": 63.806455000070855,
-       "p95": 69.85112100001425,
-       "p99": 74.69503300008364,
-       "max": 78.8772600000957
+       "mean": 46.60113905946227,
+       "p50": 64.27004400000442,
+       "p95": 70.62077799998224,
+       "p99": 74.62716299993917,
+       "max": 78.35426200006623
       },
       "degraded": {
        "count": 0,
@@ -2617,8 +2617,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 78,
-     "p50Success": 64.36228000000119,
-     "p95Success": 72.33261300006416,
+     "p50Success": 64.95437900000252,
+     "p95Success": 70.74786799994763,
      "inFlightMax": 6
     },
     {
@@ -2632,8 +2632,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.38992600003257,
-     "p95Success": 70.94991600001231,
+     "p50Success": 64.64885300002061,
+     "p95Success": 72.08407099999022,
      "inFlightMax": 6
     },
     {
@@ -2647,8 +2647,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.344516000011936,
-     "p95Success": 68.27132699999493,
+     "p50Success": 63.91080199996941,
+     "p95Success": 68.71885800000746,
      "inFlightMax": 6
     },
     {
@@ -2662,8 +2662,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.5087910000002,
-     "p95Success": 68.47410500003025,
+     "p50Success": 63.831988999969326,
+     "p95Success": 68.13555699994322,
      "inFlightMax": 6
     },
     {
@@ -2677,8 +2677,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 20.94836999999825,
-     "p95Success": 67.71860099991318,
+     "p50Success": 19.57548399991356,
+     "p95Success": 67.1908720000647,
      "inFlightMax": 6
     },
     {
@@ -2692,8 +2692,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.03246300003957,
-     "p95Success": 67.69561799999792,
+     "p50Success": 63.651826999965124,
+     "p95Success": 69.50987499998882,
      "inFlightMax": 6
     },
     {
@@ -2707,8 +2707,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.02069000003394,
-     "p95Success": 69.59566300001461,
+     "p50Success": 63.649571000016294,
+     "p95Success": 68.14866900001653,
      "inFlightMax": 6
     },
     {
@@ -2722,8 +2722,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.45452100003604,
-     "p95Success": 68.2050820000004,
+     "p50Success": 63.42820799991023,
+     "p95Success": 65.3847689999966,
      "inFlightMax": 6
     },
     {
@@ -2737,8 +2737,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.90454400004819,
-     "p95Success": 67.28319500002544,
+     "p50Success": 63.32479400001466,
+     "p95Success": 71.66577800002415,
      "inFlightMax": 6
     },
     {
@@ -2752,8 +2752,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 18.623681999975815,
-     "p95Success": 66.22094099991955,
+     "p50Success": 18.565376000013202,
+     "p95Success": 65.648659999948,
      "inFlightMax": 6
     },
     {
@@ -2767,8 +2767,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.79714599996805,
-     "p95Success": 67.30315400008112,
+     "p50Success": 64.2799159999704,
+     "p95Success": 66.48214899993036,
      "inFlightMax": 6
     },
     {
@@ -2782,8 +2782,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.95947199990042,
-     "p95Success": 71.36387300002389,
+     "p50Success": 63.94172300002538,
+     "p95Success": 70.25707499997225,
      "inFlightMax": 6
     },
     {
@@ -2797,42 +2797,27 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 78,
-     "p50Success": 18.86185999994632,
-     "p95Success": 207.72716000000946,
-     "inFlightMax": 7
+     "p50Success": 18.971962000010535,
+     "p95Success": 276.15935900004115,
+     "inFlightMax": 6
     },
     {
      "t": 6.5,
      "phase": "fault",
      "total": 40,
-     "success": 39,
+     "success": 40,
      "degraded": 0,
-     "failed": 1,
+     "failed": 0,
      "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 67.26820299995597,
-     "p95Success": 422.35977199999616,
+     "p50Success": 65.74983300000895,
+     "p95Success": 380.0294509999221,
      "inFlightMax": 13
     },
     {
      "t": 7,
-     "phase": "fault",
-     "total": 40,
-     "success": 39,
-     "degraded": 0,
-     "failed": 1,
-     "timeout": 0,
-     "rate_limited": 0,
-     "rejected": 0,
-     "rps": 80,
-     "p50Success": 79.52571600000374,
-     "p95Success": 382.0921860000817,
-     "inFlightMax": 11
-    },
-    {
-     "t": 7.5,
      "phase": "fault",
      "total": 40,
      "success": 38,
@@ -2842,54 +2827,69 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 100.71669300005306,
-     "p95Success": 299.0526930000633,
-     "inFlightMax": 12
+     "p50Success": 96.98116799991112,
+     "p95Success": 312.2656989999814,
+     "inFlightMax": 13
+    },
+    {
+     "t": 7.5,
+     "phase": "fault",
+     "total": 40,
+     "success": 37,
+     "degraded": 0,
+     "failed": 3,
+     "timeout": 0,
+     "rate_limited": 0,
+     "rejected": 0,
+     "rps": 80,
+     "p50Success": 94.43229599995539,
+     "p95Success": 339.8050060000969,
+     "inFlightMax": 13
     },
     {
      "t": 8,
      "phase": "fault",
      "total": 40,
-     "success": 33,
+     "success": 34,
      "degraded": 0,
-     "failed": 7,
+     "failed": 6,
      "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 128.14905000000726,
-     "p95Success": 386.33196999994107,
-     "inFlightMax": 15
+     "p50Success": 121.77290600002743,
+     "p95Success": 523.28326200007,
+     "inFlightMax": 14
     },
     {
      "t": 8.5,
      "phase": "fault",
      "total": 40,
-     "success": 28,
+     "success": 29,
      "degraded": 0,
-     "failed": 12,
+     "failed": 11,
      "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.330998999997973,
-     "p95Success": 234.510214000009,
+     "p50Success": 167.73603899998125,
+     "p95Success": 341.447967999964,
      "inFlightMax": 19
     },
     {
      "t": 9,
      "phase": "fault",
      "total": 40,
-     "success": 32,
+     "success": 31,
      "degraded": 0,
-     "failed": 8,
+     "failed": 9,
      "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.13342500000726,
-     "p95Success": 220.6109549999237,
-     "inFlightMax": 13
+     "p50Success": 68.35615200002212,
+     "p95Success": 220.88662699994165,
+     "inFlightMax": 14
     },
     {
      "t": 9.5,
@@ -2902,8 +2902,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.99889399996027,
-     "p95Success": 138.1274759999942,
+     "p50Success": 64.32699400000274,
+     "p95Success": 132.65666300000157,
      "inFlightMax": 7
     },
     {
@@ -2917,9 +2917,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 20.57278100005351,
-     "p95Success": 130.52203800005373,
-     "inFlightMax": 7
+     "p50Success": 19.303353999974206,
+     "p95Success": 131.43842900008895,
+     "inFlightMax": 8
     },
     {
      "t": 10.5,
@@ -2932,8 +2932,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.80396000004839,
-     "p95Success": 146.05666999996174,
+     "p50Success": 64.38241700001527,
+     "p95Success": 133.88443700002972,
      "inFlightMax": 8
     },
     {
@@ -2947,9 +2947,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 85.7723039999837,
-     "p95Success": 186.58325599995442,
-     "inFlightMax": 8
+     "p50Success": 87.82519499992486,
+     "p95Success": 186.8593089999631,
+     "inFlightMax": 10
     },
     {
      "t": 11.5,
@@ -2962,8 +2962,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 18.770429000025615,
-     "p95Success": 156.0405670000473,
+     "p50Success": 19.347869000048377,
+     "p95Success": 134.06471200007945,
      "inFlightMax": 9
     },
     {
@@ -2977,8 +2977,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.39534399996046,
-     "p95Success": 130.97206699999515,
+     "p50Success": 63.81478999997489,
+     "p95Success": 129.4303839999484,
      "inFlightMax": 6
     },
     {
@@ -2992,8 +2992,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 22.433595000067726,
-     "p95Success": 148.3474939999869,
+     "p50Success": 19.76842800003942,
+     "p95Success": 147.29346800001804,
      "inFlightMax": 7
     },
     {
@@ -3007,8 +3007,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 18.884905000100844,
-     "p95Success": 70.10450699995272,
+     "p50Success": 19.436787999933586,
+     "p95Success": 69.3211499999743,
      "inFlightMax": 7
     },
     {
@@ -3022,8 +3022,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.6857650000602,
-     "p95Success": 125.39012799994089,
+     "p50Success": 62.88597300008405,
+     "p95Success": 140.06834200001322,
      "inFlightMax": 7
     },
     {
@@ -3037,8 +3037,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.269104999955744,
-     "p95Success": 77.34178900008556,
+     "p50Success": 22.4146180000389,
+     "p95Success": 84.95154899999034,
      "inFlightMax": 7
     },
     {
@@ -3052,27 +3052,12 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.28556399990339,
-     "p95Success": 143.8573870001128,
+     "p50Success": 64.5845580000896,
+     "p95Success": 144.30587499996182,
      "inFlightMax": 8
     },
     {
      "t": 15,
-     "phase": "fault",
-     "total": 40,
-     "success": 31,
-     "degraded": 0,
-     "failed": 9,
-     "timeout": 0,
-     "rate_limited": 0,
-     "rejected": 0,
-     "rps": 80,
-     "p50Success": 63.48136800003704,
-     "p95Success": 143.07057400001213,
-     "inFlightMax": 7
-    },
-    {
-     "t": 15.5,
      "phase": "fault",
      "total": 40,
      "success": 32,
@@ -3082,9 +3067,24 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.54042199999094,
-     "p95Success": 159.8080070000142,
-     "inFlightMax": 8
+     "p50Success": 64.42160999996122,
+     "p95Success": 172.16003200004343,
+     "inFlightMax": 7
+    },
+    {
+     "t": 15.5,
+     "phase": "fault",
+     "total": 40,
+     "success": 31,
+     "degraded": 0,
+     "failed": 9,
+     "timeout": 0,
+     "rate_limited": 0,
+     "rejected": 0,
+     "rps": 80,
+     "p50Success": 19.56195200001821,
+     "p95Success": 167.53427599999122,
+     "inFlightMax": 9
     },
     {
      "t": 16,
@@ -3097,8 +3097,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 78,
-     "p50Success": 18.74455400009174,
-     "p95Success": 65.64432200009469,
+     "p50Success": 19.275361999985762,
+     "p95Success": 68.50231899996288,
      "inFlightMax": 5
     },
     {
@@ -3112,8 +3112,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.18680600007065,
-     "p95Success": 66.76977399992757,
+     "p50Success": 64.9087489999365,
+     "p95Success": 74.62716299993917,
      "inFlightMax": 6
     },
     {
@@ -3127,8 +3127,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.764183000079356,
-     "p95Success": 74.69503300008364,
+     "p50Success": 63.20723800000269,
+     "p95Success": 72.77644599997438,
      "inFlightMax": 6
     },
     {
@@ -3142,8 +3142,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.52125200000592,
-     "p95Success": 68.25279099994805,
+     "p50Success": 64.90699499996845,
+     "p95Success": 69.81865000003017,
      "inFlightMax": 6
     },
     {
@@ -3157,9 +3157,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.61673999996856,
-     "p95Success": 66.11818500002846,
-     "inFlightMax": 5
+     "p50Success": 21.076104999985546,
+     "p95Success": 66.43351800006349,
+     "inFlightMax": 6
     },
     {
      "t": 18.5,
@@ -3172,8 +3172,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.420327000087127,
-     "p95Success": 68.91309499996714,
+     "p50Success": 25.505146000068635,
+     "p95Success": 72.73099800001364,
      "inFlightMax": 6
     },
     {
@@ -3187,8 +3187,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.93130299996119,
-     "p95Success": 69.83344600000419,
+     "p50Success": 65.04276199999731,
+     "p95Success": 70.86322399997152,
      "inFlightMax": 6
     },
     {
@@ -3202,8 +3202,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 18.766299000009894,
-     "p95Success": 67.32709500007331,
+     "p50Success": 19.54356999997981,
+     "p95Success": 68.95839200005867,
      "inFlightMax": 6
     },
     {
@@ -3217,8 +3217,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 62.73577399994247,
-     "p95Success": 68.21935600007419,
+     "p50Success": 63.503033000044525,
+     "p95Success": 68.66311500000302,
      "inFlightMax": 6
     },
     {
@@ -3232,8 +3232,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.12965500005521,
-     "p95Success": 71.6184479999356,
+     "p50Success": 64.80475899996236,
+     "p95Success": 72.25760600005742,
      "inFlightMax": 6
     },
     {
@@ -3247,9 +3247,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.496068999986164,
-     "p95Success": 67.89410699997097,
-     "inFlightMax": 7
+     "p50Success": 63.69185400009155,
+     "p95Success": 68.5042029999895,
+     "inFlightMax": 6
     },
     {
      "t": 21.5,
@@ -3262,8 +3262,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.2149770000251,
-     "p95Success": 67.106054999982,
+     "p50Success": 63.72962900006678,
+     "p95Success": 68.23913400003221,
      "inFlightMax": 6
     },
     {
@@ -3277,8 +3277,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.61946900002658,
-     "p95Success": 68.9048789999215,
+     "p50Success": 64.79276599991135,
+     "p95Success": 68.73306200001389,
      "inFlightMax": 6
     },
     {
@@ -3292,8 +3292,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 18.980053000035696,
-     "p95Success": 66.10157599998638,
+     "p50Success": 18.837165000033565,
+     "p95Success": 67.07241899997462,
      "inFlightMax": 5
     },
     {
@@ -3307,8 +3307,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.14587600005325,
-     "p95Success": 69.71801100007724,
+     "p50Success": 63.49639400001615,
+     "p95Success": 68.28166099998634,
      "inFlightMax": 6
     },
     {
@@ -3322,50 +3322,50 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 66.39992800005712,
-     "p95Success": 74.88635399995837,
-     "inFlightMax": 6
+     "p50Success": 65.72945999994408,
+     "p95Success": 73.76085899991449,
+     "inFlightMax": 7
     }
    ],
    "events": [
     {
-     "t": 0.000004050999996252358,
+     "t": 0.0000032980000833049416,
      "kind": "info",
      "message": "run started: protected, seed 1338"
     },
     {
-     "t": 0.0000357539999531582,
+     "t": 0.00003141900000628084,
      "kind": "phase_start",
      "message": "Baseline phase: healthy system",
      "phase": "baseline"
     },
     {
-     "t": 6.00166035999998,
+     "t": 6.0048419500000305,
      "kind": "phase_start",
      "message": "Fault phase begins",
      "phase": "fault"
     },
     {
-     "t": 6.0047750790000425,
+     "t": 6.006610889000004,
      "kind": "fault_applied",
      "message": "fault injected into payment: 50% HTTP 503",
      "service": "payment",
      "phase": "fault"
     },
     {
-     "t": 16.000789128000033,
+     "t": 16.002116298999987,
      "kind": "phase_start",
      "message": "Recovery phase: faults removed",
      "phase": "recovery"
     },
     {
-     "t": 16.002082530000013,
+     "t": 16.003623720000032,
      "kind": "fault_cleared",
      "message": "all injected faults cleared",
      "phase": "recovery"
     },
     {
-     "t": 0,
+     "t": 24.068751697,
      "kind": "completed",
      "message": "run completed"
     }
@@ -3386,7 +3386,7 @@
      "faultHangs": 0,
      "faultLatencyInjected": 0,
      "overloadRejections": 0,
-     "maxInFlight": 18,
+     "maxInFlight": 19,
      "maxQueueDepth": 0,
      "ordersCreated": 984,
      "orderReplays": 0,
@@ -3481,7 +3481,7 @@
      "faultLatencyInjected": 0,
      "overloadRejections": 0,
      "maxInFlight": 3,
-     "maxQueueDepth": 14,
+     "maxQueueDepth": 13,
      "chargesCommitted": 984,
      "idempotentReplays": 0
     }
@@ -3491,13 +3491,13 @@
      "total": 313,
      "successRate": 1,
      "availability": 1,
-     "p95Success": 20.700356999994256
+     "p95Success": 20.292304000002332
     },
     "order": {
      "total": 486,
      "successRate": 0.6975308641975309,
      "availability": 0.6975308641975309,
-     "p95Success": 269.34104700002354
+     "p95Success": 283.69710800005123
     }
    },
    "retryAttempts": 146,
@@ -3508,7 +3508,7 @@
    "duplicateChargesPrevented": 0
   },
   {
-   "runId": "exp-mwyym3ry-9318e5-unprotected-1",
+   "runId": "exp-mwz045c4-a46121-unprotected-1",
    "label": "unprotected",
    "repeatIndex": 1,
    "mechanisms": {
@@ -3546,35 +3546,35 @@
      "enabled": false
     }
    },
-   "startedAt": "2026-11-27T12:31:45.795Z",
+   "startedAt": "2026-11-27T13:13:47.272Z",
    "durationSec": 24,
    "status": "completed",
    "overall": {
     "durationSec": 24,
     "total": 1917,
     "counts": {
-     "success": 1860,
+     "success": 1863,
      "degraded": 0,
      "failed": 0,
-     "timeout": 57,
+     "timeout": 54,
      "rate_limited": 0,
      "rejected": 0
     },
     "rps": 79.875,
-    "goodputRps": 77.5,
-    "successRate": 0.9702660406885759,
-    "availability": 0.9702660406885759,
-    "errorRate": 0.0297339593114241,
-    "timeoutRate": 0.0297339593114241,
+    "goodputRps": 77.625,
+    "successRate": 0.971830985915493,
+    "availability": 0.971830985915493,
+    "errorRate": 0.028169014084507043,
+    "timeoutRate": 0.028169014084507043,
     "rejectionRate": 0,
     "latency": {
      "success": {
-      "count": 1860,
-      "mean": 399.3366279392457,
-      "p50": 66.5110660000937,
-      "p95": 1652.6033489999827,
-      "p99": 1940.9676409999374,
-      "max": 1994.9799939999357
+      "count": 1863,
+      "mean": 408.5342139355887,
+      "p50": 67.6345610000426,
+      "p95": 1659.656316000037,
+      "p99": 1933.4952819999307,
+      "max": 2000.850996999885
      },
      "degraded": {
       "count": 0,
@@ -3585,12 +3585,12 @@
       "max": null
      },
      "failure": {
-      "count": 57,
-      "mean": 2000.505036368427,
-      "p50": 2000.4639650000026,
-      "p95": 2001.3691869999748,
-      "p99": 2004.6665190000786,
-      "max": 2004.6665190000786
+      "count": 54,
+      "mean": 2000.5629172222343,
+      "p50": 2000.5440240000607,
+      "p95": 2001.463310000021,
+      "p99": 2001.5308880000375,
+      "max": 2001.5308880000375
      },
      "rejected": {
       "count": 0,
@@ -3624,11 +3624,11 @@
      "latency": {
       "success": {
        "count": 479,
-       "mean": 45.70881537578165,
-       "p50": 63.933284000027925,
-       "p95": 69.45128200005274,
-       "p99": 75.09961799997836,
-       "max": 106.27268799999729
+       "mean": 45.39441925678538,
+       "p50": 63.9639619999798,
+       "p95": 69.06016300001647,
+       "p99": 72.44289499998558,
+       "max": 77.1551970000146
       },
       "degraded": {
        "count": 0,
@@ -3660,28 +3660,28 @@
      "durationSec": 10,
      "total": 799,
      "counts": {
-      "success": 742,
+      "success": 745,
       "degraded": 0,
       "failed": 0,
-      "timeout": 57,
+      "timeout": 54,
       "rate_limited": 0,
       "rejected": 0
      },
      "rps": 79.9,
-     "goodputRps": 74.2,
-     "successRate": 0.9286608260325406,
-     "availability": 0.9286608260325406,
-     "errorRate": 0.07133917396745933,
-     "timeoutRate": 0.07133917396745933,
+     "goodputRps": 74.5,
+     "successRate": 0.932415519399249,
+     "availability": 0.932415519399249,
+     "errorRate": 0.06758448060075094,
+     "timeoutRate": 0.06758448060075094,
      "rejectionRate": 0,
      "latency": {
       "success": {
-       "count": 742,
-       "mean": 768.9757899366573,
-       "p50": 672.0252829999663,
-       "p95": 1838.793503999943,
-       "p99": 1969.6272469999967,
-       "max": 1994.9799939999357
+       "count": 745,
+       "mean": 789.097793077854,
+       "p50": 737.8100390000036,
+       "p95": 1854.2287579999538,
+       "p99": 1979.1882290000794,
+       "max": 2000.850996999885
       },
       "degraded": {
        "count": 0,
@@ -3692,12 +3692,12 @@
        "max": null
       },
       "failure": {
-       "count": 57,
-       "mean": 2000.505036368427,
-       "p50": 2000.4639650000026,
-       "p95": 2001.3691869999748,
-       "p99": 2004.6665190000786,
-       "max": 2004.6665190000786
+       "count": 54,
+       "mean": 2000.5629172222343,
+       "p50": 2000.5440240000607,
+       "p95": 2001.463310000021,
+       "p99": 2001.5308880000375,
+       "max": 2001.5308880000375
       },
       "rejected": {
        "count": 0,
@@ -3730,11 +3730,11 @@
      "latency": {
       "success": {
        "count": 639,
-       "mean": 235.1980739733926,
-       "p50": 64.83960499998648,
-       "p95": 1061.9286219999194,
-       "p99": 1320.8483499999857,
-       "max": 1428.1496080000652
+       "mean": 237.0539247183102,
+       "p50": 66.68669199990109,
+       "p95": 1059.6790980000515,
+       "p99": 1319.4343850000296,
+       "max": 1426.3827850000234
       },
       "degraded": {
        "count": 0,
@@ -3775,8 +3775,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 78,
-     "p50Success": 64.85500300000422,
-     "p95Success": 72.35933200002182,
+     "p50Success": 63.91769299993757,
+     "p95Success": 72.03518200002145,
      "inFlightMax": 6
     },
     {
@@ -3790,8 +3790,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.67265800002497,
-     "p95Success": 73.70082999998704,
+     "p50Success": 64.37765899999067,
+     "p95Success": 70.60587299999315,
      "inFlightMax": 6
     },
     {
@@ -3805,8 +3805,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.7683670000406,
-     "p95Success": 69.59843599994201,
+     "p50Success": 62.94403999997303,
+     "p95Success": 69.06016300001647,
      "inFlightMax": 6
     },
     {
@@ -3820,8 +3820,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.6224579999689,
-     "p95Success": 69.01061600004323,
+     "p50Success": 64.171074999962,
+     "p95Success": 69.07325000001583,
      "inFlightMax": 6
     },
     {
@@ -3835,9 +3835,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.486221999977715,
-     "p95Success": 67.05603900004644,
-     "inFlightMax": 6
+     "p50Success": 19.431615000008605,
+     "p95Success": 65.876200000057,
+     "inFlightMax": 5
     },
     {
      "t": 2.5,
@@ -3850,9 +3850,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.900090000010096,
-     "p95Success": 76.56181900005322,
-     "inFlightMax": 7
+     "p50Success": 64.04896899999585,
+     "p95Success": 68.89063799998257,
+     "inFlightMax": 6
     },
     {
      "t": 3,
@@ -3865,8 +3865,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.6948750000447,
-     "p95Success": 67.57672899996396,
+     "p50Success": 63.9194360000547,
+     "p95Success": 67.50983899994753,
      "inFlightMax": 6
     },
     {
@@ -3880,8 +3880,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.69668100005947,
-     "p95Success": 65.08482900005765,
+     "p50Success": 63.564141000038944,
+     "p95Success": 67.5562519999221,
      "inFlightMax": 6
     },
     {
@@ -3895,8 +3895,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.34964899998158,
-     "p95Success": 68.06636599998455,
+     "p50Success": 64.05434000003152,
+     "p95Success": 68.19745200010948,
      "inFlightMax": 6
     },
     {
@@ -3910,8 +3910,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.899885999970138,
-     "p95Success": 67.5811860000249,
+     "p50Success": 18.681194999953732,
+     "p95Success": 66.14303999999538,
      "inFlightMax": 6
     },
     {
@@ -3925,8 +3925,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.73889899998903,
-     "p95Success": 67.85917999991216,
+     "p50Success": 64.46957199997269,
+     "p95Success": 69.51463400002103,
      "inFlightMax": 6
     },
     {
@@ -3940,8 +3940,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.47670999995898,
-     "p95Success": 68.56666600005701,
+     "p50Success": 64.4754729999695,
+     "p95Success": 68.37216200004332,
      "inFlightMax": 6
     },
     {
@@ -3955,9 +3955,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 78,
-     "p50Success": 19.192467000102624,
-     "p95Success": 281.3109349999577,
-     "inFlightMax": 7
+     "p50Success": 20.51161500008311,
+     "p95Success": 195.61291900009383,
+     "inFlightMax": 6
     },
     {
      "t": 6.5,
@@ -3970,9 +3970,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 86.43988499999978,
-     "p95Success": 334.6418399999384,
-     "inFlightMax": 12
+     "p50Success": 106.38803400006145,
+     "p95Success": 285.9621830000542,
+     "inFlightMax": 13
     },
     {
      "t": 7,
@@ -3985,23 +3985,23 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 98.75702799996361,
-     "p95Success": 400.4246699999785,
-     "inFlightMax": 12
+     "p50Success": 99.03397999994922,
+     "p95Success": 419.5832899999805,
+     "inFlightMax": 13
     },
     {
      "t": 7.5,
      "phase": "fault",
      "total": 40,
-     "success": 39,
+     "success": 40,
      "degraded": 0,
      "failed": 0,
-     "timeout": 1,
+     "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 133.02052200003527,
-     "p95Success": 498.2417260000948,
+     "p50Success": 149.82034500001464,
+     "p95Success": 469.42152400000487,
      "inFlightMax": 15
     },
     {
@@ -4015,39 +4015,39 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 195.97511300002225,
-     "p95Success": 1008.933154999977,
+     "p50Success": 205.5774199999869,
+     "p95Success": 1434.834198000026,
      "inFlightMax": 20
     },
     {
      "t": 8.5,
      "phase": "fault",
      "total": 40,
-     "success": 39,
+     "success": 40,
      "degraded": 0,
      "failed": 0,
-     "timeout": 1,
+     "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 369.24236899998505,
-     "p95Success": 1571.3371330000227,
-     "inFlightMax": 31
+     "p50Success": 373.44285600003786,
+     "p95Success": 1097.4348899999168,
+     "inFlightMax": 32
     },
     {
      "t": 9,
      "phase": "fault",
      "total": 40,
-     "success": 38,
+     "success": 40,
      "degraded": 0,
      "failed": 0,
-     "timeout": 2,
+     "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 461.3311219998868,
-     "p95Success": 1234.4671330000274,
-     "inFlightMax": 36
+     "p50Success": 484.29467800003476,
+     "p95Success": 1230.2866530000465,
+     "inFlightMax": 37
     },
     {
      "t": 9.5,
@@ -4060,9 +4060,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 611.9537439999403,
-     "p95Success": 1304.1276910000015,
-     "inFlightMax": 40
+     "p50Success": 642.4517309999792,
+     "p95Success": 1599.004491000087,
+     "inFlightMax": 42
     },
     {
      "t": 10,
@@ -4075,39 +4075,39 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 781.2161760000745,
-     "p95Success": 1484.6271929999348,
+     "p50Success": 826.745331000071,
+     "p95Success": 1568.9890140000498,
      "inFlightMax": 48
     },
     {
      "t": 10.5,
      "phase": "fault",
      "total": 40,
-     "success": 40,
+     "success": 38,
      "degraded": 0,
      "failed": 0,
-     "timeout": 0,
+     "timeout": 2,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 875.4122490000445,
-     "p95Success": 1530.8443960000295,
-     "inFlightMax": 58
+     "p50Success": 912.5112880000379,
+     "p95Success": 1547.6222479999997,
+     "inFlightMax": 61
     },
     {
      "t": 11,
      "phase": "fault",
      "total": 40,
-     "success": 36,
+     "success": 34,
      "degraded": 0,
      "failed": 0,
-     "timeout": 4,
+     "timeout": 6,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1036.8442460000515,
-     "p95Success": 1954.2485090000555,
-     "inFlightMax": 62
+     "p50Success": 1057.103644000017,
+     "p95Success": 1766.1474250000902,
+     "inFlightMax": 65
     },
     {
      "t": 11.5,
@@ -4120,9 +4120,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1186.391498999903,
-     "p95Success": 1744.1150139999809,
-     "inFlightMax": 76
+     "p50Success": 1209.5830710000591,
+     "p95Success": 1741.062019999954,
+     "inFlightMax": 80
     },
     {
      "t": 12,
@@ -4135,9 +4135,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1404.3087039999664,
-     "p95Success": 1769.256755999988,
-     "inFlightMax": 79
+     "p50Success": 1401.578424999956,
+     "p95Success": 1818.7121210000478,
+     "inFlightMax": 81
     },
     {
      "t": 12.5,
@@ -4150,24 +4150,24 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 704.2467819999438,
-     "p95Success": 1828.3150669999886,
-     "inFlightMax": 91
+     "p50Success": 722.1973219999345,
+     "p95Success": 1803.7083410000196,
+     "inFlightMax": 90
     },
     {
      "t": 13,
      "phase": "fault",
      "total": 40,
-     "success": 31,
+     "success": 32,
      "degraded": 0,
      "failed": 0,
-     "timeout": 9,
+     "timeout": 8,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 700.7526450000005,
-     "p95Success": 1885.52214799996,
-     "inFlightMax": 100
+     "p50Success": 719.936103999964,
+     "p95Success": 1918.0520319999196,
+     "inFlightMax": 99
     },
     {
      "t": 13.5,
@@ -4180,24 +4180,24 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1614.7381149999565,
-     "p95Success": 1887.7255239998922,
-     "inFlightMax": 99
+     "p50Success": 1639.7823639999842,
+     "p95Success": 1979.1882290000794,
+     "inFlightMax": 101
     },
     {
      "t": 14,
      "phase": "fault",
      "total": 40,
-     "success": 24,
+     "success": 26,
      "degraded": 0,
      "failed": 0,
-     "timeout": 16,
+     "timeout": 14,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1256.02499299997,
-     "p95Success": 1994.4187939999392,
-     "inFlightMax": 104
+     "p50Success": 1248.3845040000742,
+     "p95Success": 1998.5402529999847,
+     "inFlightMax": 106
     },
     {
      "t": 14.5,
@@ -4210,8 +4210,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1826.3765320000239,
-     "p95Success": 1954.4461110000266,
+     "p50Success": 1823.3587520000292,
+     "p95Success": 1950.1456960000796,
      "inFlightMax": 116
     },
     {
@@ -4225,9 +4225,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1642.6007179999724,
-     "p95Success": 1794.4594560000114,
-     "inFlightMax": 133
+     "p50Success": 1640.9894619999686,
+     "p95Success": 1795.3996819999302,
+     "inFlightMax": 135
     },
     {
      "t": 15.5,
@@ -4240,9 +4240,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1409.997810000088,
-     "p95Success": 1645.1441640000558,
-     "inFlightMax": 138
+     "p50Success": 1416.7468909999589,
+     "p95Success": 1645.6241109999828,
+     "inFlightMax": 139
     },
     {
      "t": 16,
@@ -4255,8 +4255,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 78,
-     "p50Success": 763.0855379999848,
-     "p95Success": 1403.5649179999018,
+     "p50Success": 769.432575999992,
+     "p95Success": 1401.5140099999262,
      "inFlightMax": 136
     },
     {
@@ -4270,8 +4270,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1037.5650100000203,
-     "p95Success": 1122.43959799991,
+     "p50Success": 1038.4114259999478,
+     "p95Success": 1119.5072099999525,
      "inFlightMax": 127
     },
     {
@@ -4285,9 +4285,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 765.3598819999024,
-     "p95Success": 976.5894570000237,
-     "inFlightMax": 91
+     "p50Success": 764.3865689999657,
+     "p95Success": 976.4319289999548,
+     "inFlightMax": 93
     },
     {
      "t": 17.5,
@@ -4300,8 +4300,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 657.965521999984,
-     "p95Success": 732.6508329999633,
+     "p50Success": 665.469005000079,
+     "p95Success": 729.9915380000602,
      "inFlightMax": 75
     },
     {
@@ -4315,8 +4315,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 24.073349999962375,
-     "p95Success": 625.2578949999297,
+     "p50Success": 23.694763000006787,
+     "p95Success": 633.4871000000276,
      "inFlightMax": 49
     },
     {
@@ -4330,8 +4330,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 21.014933999977075,
-     "p95Success": 387.4673359999433,
+     "p50Success": 20.99821799993515,
+     "p95Success": 399.57308999996167,
      "inFlightMax": 31
     },
     {
@@ -4345,8 +4345,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 65.32315399998333,
-     "p95Success": 150.41020300006494,
+     "p50Success": 66.5053959999932,
+     "p95Success": 152.6711429998977,
      "inFlightMax": 13
     },
     {
@@ -4360,8 +4360,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.558921999996528,
-     "p95Success": 69.87017999996897,
+     "p50Success": 19.29228300007526,
+     "p95Success": 69.23258000006899,
      "inFlightMax": 6
     },
     {
@@ -4375,8 +4375,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 62.6848469999386,
-     "p95Success": 66.22671700001229,
+     "p50Success": 64.16654600005131,
+     "p95Success": 68.8898240000708,
      "inFlightMax": 6
     },
     {
@@ -4390,8 +4390,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.04942199995276,
-     "p95Success": 69.53374400001485,
+     "p50Success": 65.20464000001084,
+     "p95Success": 76.89439299993683,
      "inFlightMax": 6
     },
     {
@@ -4405,8 +4405,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.542476000031456,
-     "p95Success": 72.93770699994639,
+     "p50Success": 62.951268999953754,
+     "p95Success": 67.49705399991944,
      "inFlightMax": 6
     },
     {
@@ -4420,8 +4420,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.09128500008956,
-     "p95Success": 67.4457570000086,
+     "p50Success": 64.74042899999768,
+     "p95Success": 69.28704900003504,
      "inFlightMax": 6
     },
     {
@@ -4435,8 +4435,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.19039299990982,
-     "p95Success": 67.66438299999572,
+     "p50Success": 65.11288300005253,
+     "p95Success": 70.93663100001868,
      "inFlightMax": 6
     },
     {
@@ -4450,8 +4450,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 18.967464999994263,
-     "p95Success": 65.71997800003737,
+     "p50Success": 20.44209799997043,
+     "p95Success": 71.15483000001404,
      "inFlightMax": 5
     },
     {
@@ -4465,8 +4465,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 62.4943000000203,
-     "p95Success": 70.26494400005322,
+     "p50Success": 65.13162000000011,
+     "p95Success": 75.4140840000473,
      "inFlightMax": 6
     },
     {
@@ -4480,118 +4480,64 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.22830700001214,
-     "p95Success": 72.44796199991833,
-     "inFlightMax": 6
+     "p50Success": 67.80288500001188,
+     "p95Success": 76.40544599993154,
+     "inFlightMax": 7
     }
    ],
    "events": [
     {
-     "t": 0.000003825000021606684,
+     "t": 0.0000049920000601559875,
      "kind": "info",
      "message": "run started: unprotected, seed 1338"
     },
     {
-     "t": 0.000030445000040344895,
+     "t": 0.00004291499999817461,
      "kind": "phase_start",
      "message": "Baseline phase: healthy system",
      "phase": "baseline"
     },
     {
-     "t": 6.000155455,
+     "t": 6.002566944000078,
      "kind": "phase_start",
      "message": "Fault phase begins",
      "phase": "fault"
     },
     {
-     "t": 6.0012806200000925,
+     "t": 6.004238488000003,
      "kind": "fault_applied",
      "message": "fault injected into payment: 50% HTTP 503",
      "service": "payment",
      "phase": "fault"
     },
     {
-     "t": 16.00205182699999,
+     "t": 16.002888844000058,
      "kind": "phase_start",
      "message": "Recovery phase: faults removed",
      "phase": "recovery"
     },
     {
-     "t": 16.00343826600001,
+     "t": 16.00437823100004,
      "kind": "fault_cleared",
      "message": "all injected faults cleared",
      "phase": "recovery"
     },
     {
-     "t": 0,
+     "t": 24.06424891299999,
      "kind": "completed",
      "message": "run completed"
     }
    ],
    "recoveryTimeSec": 0,
    "recoveryNote": "success rate >= 90% (90% of baseline 100%) held for 2 consecutive 1 s windows",
-   "peakConcurrency": 138,
+   "peakConcurrency": 139,
    "clientDropped": 0,
    "warmupRequests": 20,
    "breakerTransitions": [],
    "serviceCounters": {
-    "order": {
-     "received": 1141,
-     "s2xx": 1131,
-     "s4xx": 0,
-     "s5xx": 10,
-     "faultErrors": 0,
-     "faultHangs": 0,
-     "faultLatencyInjected": 0,
-     "overloadRejections": 0,
-     "maxInFlight": 24,
-     "maxQueueDepth": 24,
-     "ordersCreated": 1131,
-     "orderReplays": 0,
-     "paymentDeferred": 0,
-     "staleCacheServed": 0,
-     "downstream": {
-      "catalog": {
-       "calls": 1141,
-       "attempts": 1141,
-       "retries": 0,
-       "retriesDeniedByBudget": 0,
-       "timeouts": 0,
-       "connectErrors": 0,
-       "httpErrors": 0,
-       "breakerRejections": 0,
-       "bulkheadRejections": 0,
-       "successes": 1141
-      },
-      "payment": {
-       "calls": 1141,
-       "attempts": 1476,
-       "retries": 335,
-       "retriesDeniedByBudget": 0,
-       "timeouts": 0,
-       "connectErrors": 0,
-       "httpErrors": 345,
-       "breakerRejections": 0,
-       "bulkheadRejections": 0,
-       "successes": 1131
-      }
-     }
-    },
-    "catalog": {
-     "received": 1927,
-     "s2xx": 1927,
-     "s4xx": 0,
-     "s5xx": 0,
-     "faultErrors": 0,
-     "faultHangs": 0,
-     "faultLatencyInjected": 0,
-     "overloadRejections": 0,
-     "maxInFlight": 4,
-     "maxQueueDepth": 3
-    },
     "gateway": {
      "received": 1917,
-     "s2xx": 1860,
+     "s2xx": 1864,
      "s4xx": 0,
      "s5xx": 0,
      "faultErrors": 0,
@@ -4629,12 +4575,66 @@
       }
      }
     },
-    "payment": {
-     "received": 1476,
+    "order": {
+     "received": 1141,
      "s2xx": 1131,
      "s4xx": 0,
-     "s5xx": 345,
-     "faultErrors": 345,
+     "s5xx": 10,
+     "faultErrors": 0,
+     "faultHangs": 0,
+     "faultLatencyInjected": 0,
+     "overloadRejections": 0,
+     "maxInFlight": 24,
+     "maxQueueDepth": 24,
+     "ordersCreated": 1131,
+     "orderReplays": 0,
+     "paymentDeferred": 0,
+     "staleCacheServed": 0,
+     "downstream": {
+      "catalog": {
+       "calls": 1141,
+       "attempts": 1141,
+       "retries": 0,
+       "retriesDeniedByBudget": 0,
+       "timeouts": 0,
+       "connectErrors": 0,
+       "httpErrors": 0,
+       "breakerRejections": 0,
+       "bulkheadRejections": 0,
+       "successes": 1141
+      },
+      "payment": {
+       "calls": 1141,
+       "attempts": 1474,
+       "retries": 333,
+       "retriesDeniedByBudget": 0,
+       "timeouts": 0,
+       "connectErrors": 0,
+       "httpErrors": 343,
+       "breakerRejections": 0,
+       "bulkheadRejections": 0,
+       "successes": 1131
+      }
+     }
+    },
+    "catalog": {
+     "received": 1927,
+     "s2xx": 1927,
+     "s4xx": 0,
+     "s5xx": 0,
+     "faultErrors": 0,
+     "faultHangs": 0,
+     "faultLatencyInjected": 0,
+     "overloadRejections": 0,
+     "maxInFlight": 4,
+     "maxQueueDepth": 4
+    },
+    "payment": {
+     "received": 1474,
+     "s2xx": 1131,
+     "s4xx": 0,
+     "s5xx": 343,
+     "faultErrors": 343,
      "faultHangs": 0,
      "faultLatencyInjected": 0,
      "overloadRejections": 0,
@@ -4649,24 +4649,24 @@
      "total": 313,
      "successRate": 1,
      "availability": 1,
-     "p95Success": 1213.4457260000054
+     "p95Success": 1229.8398430000525
     },
     "order": {
      "total": 486,
-     "successRate": 0.8827160493827161,
-     "availability": 0.8827160493827161,
-     "p95Success": 1920.2349410000024
+     "successRate": 0.8888888888888888,
+     "availability": 0.8888888888888888,
+     "p95Success": 1918.0520319999196
     }
    },
-   "retryAttempts": 345,
+   "retryAttempts": 343,
    "rateLimitedByGateway": 0,
    "breakerRejections": 0,
    "bulkheadRejections": 0,
-   "paymentAmplification": 1.3050397877984086,
+   "paymentAmplification": 1.3032714412024757,
    "duplicateChargesPrevented": 0
   },
   {
-   "runId": "exp-mwyym3ry-9318e5-unprotected-2",
+   "runId": "exp-mwz045c4-a46121-unprotected-2",
    "label": "unprotected",
    "repeatIndex": 2,
    "mechanisms": {
@@ -4704,7 +4704,7 @@
      "enabled": false
     }
    },
-   "startedAt": "2026-11-27T12:32:10.047Z",
+   "startedAt": "2026-11-27T13:14:11.540Z",
    "durationSec": 24,
    "status": "completed",
    "overall": {
@@ -4728,11 +4728,11 @@
     "latency": {
      "success": {
       "count": 1760,
-      "mean": 479.2052868278427,
-      "p50": 70.59815199999139,
-      "p95": 1641.173844999983,
-      "p99": 1931.9649689999642,
-      "max": 2000.7990400000708
+      "mean": 483.71284282329367,
+      "p50": 71.78593900008127,
+      "p95": 1648.378824000014,
+      "p99": 1961.7240109998966,
+      "max": 1996.1639039999573
      },
      "degraded": {
       "count": 0,
@@ -4744,11 +4744,11 @@
      },
      "failure": {
       "count": 157,
-      "mean": 2000.5914713248394,
-      "p50": 2000.4852320000064,
-      "p95": 2001.666006000014,
-      "p99": 2003.1894949999405,
-      "max": 2003.4123979998985
+      "mean": 2000.4985567452252,
+      "p50": 2000.4709270000458,
+      "p95": 2001.1805629999144,
+      "p99": 2002.0784219999332,
+      "max": 2004.076595999999
      },
      "rejected": {
       "count": 0,
@@ -4782,11 +4782,11 @@
      "latency": {
       "success": {
        "count": 479,
-       "mean": 45.69805805845622,
-       "p50": 63.487693000002764,
-       "p95": 69.08629000000656,
-       "p99": 73.75905900006182,
-       "max": 76.93903100001626
+       "mean": 46.37202971190091,
+       "p50": 64.19060299999546,
+       "p95": 69.70632400002796,
+       "p99": 72.71614500007126,
+       "max": 77.39151200000197
       },
       "degraded": {
        "count": 0,
@@ -4835,11 +4835,11 @@
      "latency": {
       "success": {
        "count": 642,
-       "mean": 794.0674043255472,
-       "p50": 724.6711929999292,
-       "p95": 1874.9758239999646,
-       "p99": 1980.5892949999543,
-       "max": 2000.7990400000708
+       "mean": 797.198369408098,
+       "p50": 720.1346449999837,
+       "p95": 1892.4586139998864,
+       "p99": 1985.227740000002,
+       "max": 1996.1639039999573
       },
       "degraded": {
        "count": 0,
@@ -4851,11 +4851,11 @@
       },
       "failure": {
        "count": 157,
-       "mean": 2000.5914713248394,
-       "p50": 2000.4852320000064,
-       "p95": 2001.666006000014,
-       "p99": 2003.1894949999405,
-       "max": 2003.4123979998985
+       "mean": 2000.4985567452252,
+       "p50": 2000.4709270000458,
+       "p95": 2001.1805629999144,
+       "p99": 2002.0784219999332,
+       "max": 2004.076595999999
       },
       "rejected": {
        "count": 0,
@@ -4888,11 +4888,11 @@
      "latency": {
       "success": {
        "count": 639,
-       "mean": 487.8257612363089,
-       "p50": 200.70412900007796,
-       "p95": 1465.7372969998978,
-       "p99": 1625.315466,
-       "max": 1711.7719079999952
+       "mean": 496.5900594319209,
+       "p50": 215.57993899995927,
+       "p95": 1478.67333400005,
+       "p99": 1637.9792350000935,
+       "max": 1721.3447109999834
       },
       "degraded": {
        "count": 0,
@@ -4933,8 +4933,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 78,
-     "p50Success": 63.04934799997136,
-     "p95Success": 69.23689999990165,
+     "p50Success": 64.55944899993483,
+     "p95Success": 68.29930300009437,
      "inFlightMax": 6
     },
     {
@@ -4948,8 +4948,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.43721700005699,
-     "p95Success": 68.73764499998651,
+     "p50Success": 64.77945400006138,
+     "p95Success": 69.23827900004108,
      "inFlightMax": 6
     },
     {
@@ -4963,8 +4963,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.72664300003089,
-     "p95Success": 69.72062400006689,
+     "p50Success": 64.98543799994513,
+     "p95Success": 72.71794899995439,
      "inFlightMax": 6
     },
     {
@@ -4978,9 +4978,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 20.165312999975868,
-     "p95Success": 66.37020699994173,
-     "inFlightMax": 6
+     "p50Success": 23.00027200009208,
+     "p95Success": 67.40855900000315,
+     "inFlightMax": 5
     },
     {
      "t": 2,
@@ -4993,8 +4993,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.69454399996903,
-     "p95Success": 67.88548499997705,
+     "p50Success": 64.45152200001758,
+     "p95Success": 69.70632400002796,
      "inFlightMax": 6
     },
     {
@@ -5008,8 +5008,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.441600999911316,
-     "p95Success": 67.17940399993677,
+     "p50Success": 63.98303800006397,
+     "p95Success": 69.94291400001384,
      "inFlightMax": 6
     },
     {
@@ -5023,8 +5023,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 21.007317999959923,
-     "p95Success": 68.76251300005242,
+     "p50Success": 20.865488999988884,
+     "p95Success": 67.23262699996121,
      "inFlightMax": 6
     },
     {
@@ -5038,8 +5038,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.176681000040844,
-     "p95Success": 67.7977279999759,
+     "p50Success": 63.71911199996248,
+     "p95Success": 68.60787399997935,
      "inFlightMax": 6
     },
     {
@@ -5053,8 +5053,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.156474000075832,
-     "p95Success": 65.97593099996448,
+     "p50Success": 20.84754700004123,
+     "p95Success": 69.27394400001504,
      "inFlightMax": 6
     },
     {
@@ -5068,8 +5068,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.8081190000521,
-     "p95Success": 70.37071600009222,
+     "p50Success": 64.66466200002469,
+     "p95Success": 69.61827300000004,
      "inFlightMax": 6
     },
     {
@@ -5083,8 +5083,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.032756999949925,
-     "p95Success": 66.78353799995966,
+     "p50Success": 64.15132199996151,
+     "p95Success": 67.75077399995644,
      "inFlightMax": 6
     },
     {
@@ -5098,8 +5098,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.22902500000782,
-     "p95Success": 74.34089900006074,
+     "p50Success": 63.40465299994685,
+     "p95Success": 68.97894699999597,
      "inFlightMax": 6
     },
     {
@@ -5113,8 +5113,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 78,
-     "p50Success": 66.25008799997158,
-     "p95Success": 375.0316510000266,
+     "p50Success": 74.3137969999807,
+     "p95Success": 264.20285500003956,
      "inFlightMax": 10
     },
     {
@@ -5128,9 +5128,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 22.1280539999716,
-     "p95Success": 248.4359430000186,
-     "inFlightMax": 11
+     "p50Success": 23.15317700000014,
+     "p95Success": 249.0837290000636,
+     "inFlightMax": 10
     },
     {
      "t": 7,
@@ -5143,24 +5143,24 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 128.9195550000295,
-     "p95Success": 670.7950059999712,
+     "p50Success": 122.00608999992255,
+     "p95Success": 427.24036799999885,
      "inFlightMax": 16
     },
     {
      "t": 7.5,
      "phase": "fault",
      "total": 40,
-     "success": 40,
+     "success": 39,
      "degraded": 0,
      "failed": 0,
-     "timeout": 0,
+     "timeout": 1,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 212.38796999992337,
-     "p95Success": 629.8795539999846,
-     "inFlightMax": 19
+     "p50Success": 207.11410899995826,
+     "p95Success": 620.1560980000068,
+     "inFlightMax": 18
     },
     {
      "t": 8,
@@ -5173,8 +5173,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 312.87317899998743,
-     "p95Success": 967.8355490000686,
+     "p50Success": 308.32805300003383,
+     "p95Success": 965.9513029999798,
      "inFlightMax": 26
     },
     {
@@ -5188,8 +5188,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 369.21516600006726,
-     "p95Success": 1295.9643719999585,
+     "p50Success": 374.3511999999173,
+     "p95Success": 1292.0200209999457,
      "inFlightMax": 33
     },
     {
@@ -5203,9 +5203,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 575.5849450000096,
-     "p95Success": 1291.2809429999907,
-     "inFlightMax": 38
+     "p50Success": 575.9746630000882,
+     "p95Success": 1293.90716599999,
+     "inFlightMax": 39
     },
     {
      "t": 9.5,
@@ -5218,8 +5218,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 702.370983999921,
-     "p95Success": 1659.571855999995,
+     "p50Success": 701.9957599999616,
+     "p95Success": 1652.5843810000224,
      "inFlightMax": 46
     },
     {
@@ -5233,8 +5233,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 820.4908780000405,
-     "p95Success": 1641.8992490000091,
+     "p50Success": 817.7562509999843,
+     "p95Success": 1633.8183379999828,
      "inFlightMax": 48
     },
     {
@@ -5248,24 +5248,24 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1096.4683149999473,
-     "p95Success": 1797.3311059999978,
-     "inFlightMax": 60
+     "p50Success": 1104.2911949999398,
+     "p95Success": 1789.0724319999572,
+     "inFlightMax": 61
     },
     {
      "t": 11,
      "phase": "fault",
      "total": 40,
-     "success": 33,
+     "success": 34,
      "degraded": 0,
      "failed": 0,
-     "timeout": 7,
+     "timeout": 6,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1255.8915230000857,
-     "p95Success": 1889.489601999987,
-     "inFlightMax": 79
+     "p50Success": 1264.8716759999515,
+     "p95Success": 1886.3771919999272,
+     "inFlightMax": 80
     },
     {
      "t": 11.5,
@@ -5278,23 +5278,23 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 724.6711929999292,
-     "p95Success": 1981.0767349998932,
-     "inFlightMax": 91
+     "p50Success": 728.7730780000566,
+     "p95Success": 1990.540786000085,
+     "inFlightMax": 92
     },
     {
      "t": 12,
      "phase": "fault",
      "total": 40,
-     "success": 23,
+     "success": 22,
      "degraded": 0,
      "failed": 0,
-     "timeout": 17,
+     "timeout": 18,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 905.6518719999585,
-     "p95Success": 1968.8463250000495,
+     "p50Success": 903.7300560000585,
+     "p95Success": 1944.384122999967,
      "inFlightMax": 99
     },
     {
@@ -5308,24 +5308,24 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1111.7761650000466,
-     "p95Success": 1288.644115999923,
+     "p50Success": 1111.0382029999746,
+     "p95Success": 1297.412297999952,
      "inFlightMax": 114
     },
     {
      "t": 13,
      "phase": "fault",
      "total": 40,
-     "success": 23,
+     "success": 24,
      "degraded": 0,
      "failed": 0,
-     "timeout": 17,
+     "timeout": 16,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1294.4569539999356,
-     "p95Success": 1987.2614089999115,
-     "inFlightMax": 123
+     "p50Success": 1302.665937999962,
+     "p95Success": 1982.6959319999442,
+     "inFlightMax": 124
     },
     {
      "t": 13.5,
@@ -5338,9 +5338,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1330.5324169999221,
-     "p95Success": 1359.1358199999668,
-     "inFlightMax": 130
+     "p50Success": 1330.7986050000181,
+     "p95Success": 1364.2600830000592,
+     "inFlightMax": 131
     },
     {
      "t": 14,
@@ -5353,8 +5353,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1379.7824030000484,
-     "p95Success": 1526.596850000089,
+     "p50Success": 1377.463958999957,
+     "p95Success": 1525.5539340000832,
      "inFlightMax": 138
     },
     {
@@ -5368,8 +5368,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1469.5426779999398,
-     "p95Success": 1536.3142810000572,
+     "p50Success": 1482.7214749999112,
+     "p95Success": 1554.6629019998945,
      "inFlightMax": 140
     },
     {
@@ -5383,8 +5383,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1876.2964139999822,
-     "p95Success": 1972.9688499999465,
+     "p50Success": 1889.6067819999298,
+     "p95Success": 1982.8228449999588,
      "inFlightMax": 144
     },
     {
@@ -5398,8 +5398,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1777.4875590000302,
-     "p95Success": 1806.9209799999371,
+     "p50Success": 1794.6591809999663,
+     "p95Success": 1814.6122099999338,
      "inFlightMax": 148
     },
     {
@@ -5413,9 +5413,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 78,
-     "p50Success": 1541.9248260000022,
-     "p95Success": 1697.8870609999867,
-     "inFlightMax": 147
+     "p50Success": 1553.3842370000202,
+     "p95Success": 1713.199534000014,
+     "inFlightMax": 148
     },
     {
      "t": 16.5,
@@ -5428,8 +5428,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1408.845849000034,
-     "p95Success": 1518.6769959999947,
+     "p50Success": 1419.407459000009,
+     "p95Success": 1529.7991260000272,
      "inFlightMax": 140
     },
     {
@@ -5443,8 +5443,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1303.6122619999805,
-     "p95Success": 1395.2890550000593,
+     "p50Success": 1320.5375159999821,
+     "p95Success": 1403.530708999955,
      "inFlightMax": 140
     },
     {
@@ -5458,9 +5458,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1150.3604189999169,
-     "p95Success": 1235.3629669999937,
-     "inFlightMax": 115
+     "p50Success": 1163.137143000029,
+     "p95Success": 1248.9623629999114,
+     "inFlightMax": 117
     },
     {
      "t": 18,
@@ -5473,9 +5473,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 1023.268631999963,
-     "p95Success": 1119.8469249999616,
-     "inFlightMax": 103
+     "p50Success": 1040.605605000048,
+     "p95Success": 1143.6084269999992,
+     "inFlightMax": 104
     },
     {
      "t": 18.5,
@@ -5488,9 +5488,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 875.0419080000138,
-     "p95Success": 957.608528999961,
-     "inFlightMax": 88
+     "p50Success": 889.1618679999374,
+     "p95Success": 969.6700969999656,
+     "inFlightMax": 90
     },
     {
      "t": 19,
@@ -5503,9 +5503,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 727.5184810000937,
-     "p95Success": 839.5562519999221,
-     "inFlightMax": 70
+     "p50Success": 742.7729009999894,
+     "p95Success": 850.1157860000385,
+     "inFlightMax": 71
     },
     {
      "t": 19.5,
@@ -5518,9 +5518,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 521.1699229999213,
-     "p95Success": 677.3453359999694,
-     "inFlightMax": 56
+     "p50Success": 535.4441000000807,
+     "p95Success": 699.0780950000044,
+     "inFlightMax": 57
     },
     {
      "t": 20,
@@ -5533,8 +5533,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 294.41588800004683,
-     "p95Success": 453.9088810000103,
+     "p50Success": 316.40949200000614,
+     "p95Success": 465.87153300002683,
      "inFlightMax": 38
     },
     {
@@ -5548,9 +5548,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 130.24959600006696,
-     "p95Success": 253.44402499997523,
-     "inFlightMax": 22
+     "p50Success": 147.66884800000116,
+     "p95Success": 267.2000649999827,
+     "inFlightMax": 24
     },
     {
      "t": 21,
@@ -5563,9 +5563,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 65.2665210000705,
-     "p95Success": 111.48976000002585,
-     "inFlightMax": 10
+     "p50Success": 70.97466700000223,
+     "p95Success": 131.6899839999387,
+     "inFlightMax": 11
     },
     {
      "t": 21.5,
@@ -5578,8 +5578,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.2898039999418,
-     "p95Success": 70.59815199999139,
+     "p50Success": 64.54821799998172,
+     "p95Success": 72.37241499999072,
      "inFlightMax": 6
     },
     {
@@ -5593,8 +5593,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.79504600004293,
-     "p95Success": 71.1577109999489,
+     "p50Success": 64.31724100001156,
+     "p95Success": 68.00072300003376,
      "inFlightMax": 6
     },
     {
@@ -5608,8 +5608,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.230777999968268,
-     "p95Success": 67.56998099992052,
+     "p50Success": 21.553498000022955,
+     "p95Success": 68.21893999993335,
      "inFlightMax": 6
     },
     {
@@ -5623,8 +5623,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.219925999990664,
-     "p95Success": 67.72962000011466,
+     "p50Success": 64.33588200004306,
+     "p95Success": 67.09071699995548,
      "inFlightMax": 6
     },
     {
@@ -5638,50 +5638,50 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.79231799999252,
-     "p95Success": 67.29185499995947,
+     "p50Success": 64.04457100003492,
+     "p95Success": 69.64574599999469,
      "inFlightMax": 6
     }
    ],
    "events": [
     {
-     "t": 0.0000030900000128895046,
+     "t": 0.000004886999959126115,
      "kind": "info",
      "message": "run started: unprotected, seed 1339"
     },
     {
-     "t": 0.000027700000093318523,
+     "t": 0.000034645000007003544,
      "kind": "phase_start",
      "message": "Baseline phase: healthy system",
      "phase": "baseline"
     },
     {
-     "t": 6.0023310100000815,
+     "t": 6.001573834000039,
      "kind": "phase_start",
      "message": "Fault phase begins",
      "phase": "fault"
     },
     {
-     "t": 6.003645830000052,
+     "t": 6.003024569000001,
      "kind": "fault_applied",
      "message": "fault injected into payment: 50% HTTP 503",
      "service": "payment",
      "phase": "fault"
     },
     {
-     "t": 16.004466354000034,
+     "t": 16.001214387999966,
      "kind": "phase_start",
      "message": "Recovery phase: faults removed",
      "phase": "recovery"
     },
     {
-     "t": 16.006079591999995,
+     "t": 16.00878161199996,
      "kind": "fault_cleared",
      "message": "all injected faults cleared",
      "phase": "recovery"
     },
     {
-     "t": 0,
+     "t": 24.063911459999975,
      "kind": "completed",
      "message": "run completed"
     }
@@ -5693,6 +5693,48 @@
    "warmupRequests": 20,
    "breakerTransitions": [],
    "serviceCounters": {
+    "order": {
+     "received": 1189,
+     "s2xx": 1181,
+     "s4xx": 0,
+     "s5xx": 8,
+     "faultErrors": 0,
+     "faultHangs": 0,
+     "faultLatencyInjected": 0,
+     "overloadRejections": 0,
+     "maxInFlight": 24,
+     "maxQueueDepth": 24,
+     "ordersCreated": 1181,
+     "orderReplays": 0,
+     "paymentDeferred": 0,
+     "staleCacheServed": 0,
+     "downstream": {
+      "catalog": {
+       "calls": 1189,
+       "attempts": 1189,
+       "retries": 0,
+       "retriesDeniedByBudget": 0,
+       "timeouts": 0,
+       "connectErrors": 0,
+       "httpErrors": 0,
+       "breakerRejections": 0,
+       "bulkheadRejections": 0,
+       "successes": 1189
+      },
+      "payment": {
+       "calls": 1189,
+       "attempts": 1540,
+       "retries": 351,
+       "retriesDeniedByBudget": 0,
+       "timeouts": 0,
+       "connectErrors": 0,
+       "httpErrors": 359,
+       "breakerRejections": 0,
+       "bulkheadRejections": 0,
+       "successes": 1181
+      }
+     }
+    },
     "gateway": {
      "received": 1917,
      "s2xx": 1760,
@@ -5721,54 +5763,12 @@
       },
       "order": {
        "calls": 1181,
-       "attempts": 1190,
-       "retries": 9,
+       "attempts": 1189,
+       "retries": 8,
        "retriesDeniedByBudget": 0,
        "timeouts": 0,
        "connectErrors": 0,
-       "httpErrors": 9,
-       "breakerRejections": 0,
-       "bulkheadRejections": 0,
-       "successes": 1181
-      }
-     }
-    },
-    "order": {
-     "received": 1190,
-     "s2xx": 1181,
-     "s4xx": 0,
-     "s5xx": 9,
-     "faultErrors": 0,
-     "faultHangs": 0,
-     "faultLatencyInjected": 0,
-     "overloadRejections": 0,
-     "maxInFlight": 24,
-     "maxQueueDepth": 24,
-     "ordersCreated": 1181,
-     "orderReplays": 0,
-     "paymentDeferred": 0,
-     "staleCacheServed": 0,
-     "downstream": {
-      "catalog": {
-       "calls": 1190,
-       "attempts": 1190,
-       "retries": 0,
-       "retriesDeniedByBudget": 0,
-       "timeouts": 0,
-       "connectErrors": 0,
-       "httpErrors": 0,
-       "breakerRejections": 0,
-       "bulkheadRejections": 0,
-       "successes": 1190
-      },
-      "payment": {
-       "calls": 1190,
-       "attempts": 1539,
-       "retries": 349,
-       "retriesDeniedByBudget": 0,
-       "timeouts": 0,
-       "connectErrors": 0,
-       "httpErrors": 358,
+       "httpErrors": 8,
        "breakerRejections": 0,
        "bulkheadRejections": 0,
        "successes": 1181
@@ -5776,8 +5776,8 @@
      }
     },
     "catalog": {
-     "received": 1926,
-     "s2xx": 1926,
+     "received": 1925,
+     "s2xx": 1925,
      "s4xx": 0,
      "s5xx": 0,
      "faultErrors": 0,
@@ -5785,14 +5785,14 @@
      "faultLatencyInjected": 0,
      "overloadRejections": 0,
      "maxInFlight": 4,
-     "maxQueueDepth": 2
+     "maxQueueDepth": 1
     },
     "payment": {
-     "received": 1539,
+     "received": 1540,
      "s2xx": 1181,
      "s4xx": 0,
-     "s5xx": 358,
-     "faultErrors": 358,
+     "s5xx": 359,
+     "faultErrors": 359,
      "faultHangs": 0,
      "faultLatencyInjected": 0,
      "overloadRejections": 0,
@@ -5807,24 +5807,24 @@
      "total": 294,
      "successRate": 1,
      "availability": 1,
-     "p95Success": 1459.1541240001097
+     "p95Success": 1473.8868329999968
     },
     "order": {
      "total": 505,
      "successRate": 0.689108910891089,
      "availability": 0.689108910891089,
-     "p95Success": 1931.9649689999642
+     "p95Success": 1961.7240109998966
     }
    },
-   "retryAttempts": 358,
+   "retryAttempts": 359,
    "rateLimitedByGateway": 0,
    "breakerRejections": 0,
    "bulkheadRejections": 0,
-   "paymentAmplification": 1.3031329381879764,
+   "paymentAmplification": 1.3039796782387807,
    "duplicateChargesPrevented": 0
   },
   {
-   "runId": "exp-mwyym3ry-9318e5-protected-2",
+   "runId": "exp-mwz045c4-a46121-protected-2",
    "label": "protected",
    "repeatIndex": 2,
    "mechanisms": {
@@ -5862,7 +5862,7 @@
      "enabled": false
     }
    },
-   "startedAt": "2026-11-27T12:32:34.295Z",
+   "startedAt": "2026-11-27T13:14:35.801Z",
    "durationSec": 24,
    "status": "completed",
    "overall": {
@@ -5886,11 +5886,11 @@
     "latency": {
      "success": {
       "count": 1749,
-      "mean": 59.1663351240679,
-      "p50": 64.19682800001465,
-      "p95": 172.86781599989627,
-      "p99": 285.48200600000564,
-      "max": 759.9336229999317
+      "mean": 60.619335523158675,
+      "p50": 64.15289400005713,
+      "p95": 173.42946100002155,
+      "p99": 359.7800790000474,
+      "max": 759.4715539999306
      },
      "degraded": {
       "count": 0,
@@ -5902,11 +5902,11 @@
      },
      "failure": {
       "count": 168,
-      "mean": 133.26609043452274,
-      "p50": 78.15671200002544,
-      "p95": 358.39136800006963,
-      "p99": 657.7669860000024,
-      "max": 727.1283340000082
+      "mean": 135.68234227976478,
+      "p50": 76.9662450000178,
+      "p95": 360.75413200003095,
+      "p99": 579.5939019999932,
+      "max": 649.668955000001
      },
      "rejected": {
       "count": 0,
@@ -5940,11 +5940,11 @@
      "latency": {
       "success": {
        "count": 479,
-       "mean": 46.369767903962995,
-       "p50": 64.20813799998723,
-       "p95": 69.92807300004642,
-       "p99": 73.30697899998631,
-       "max": 76.48325000004843
+       "mean": 46.302897108562235,
+       "p50": 64.08798700000625,
+       "p95": 70.19986000005156,
+       "p99": 74.31861199997365,
+       "max": 75.83408099994995
       },
       "degraded": {
        "count": 0,
@@ -5993,11 +5993,11 @@
      "latency": {
       "success": {
        "count": 631,
-       "mean": 79.98011587638476,
-       "p50": 63.837642999948,
-       "p95": 241.9470779999392,
-       "p99": 393.27882300002966,
-       "max": 759.9336229999317
+       "mean": 84.04624569255316,
+       "p50": 64.22803400002886,
+       "p95": 267.93219099997077,
+       "p99": 510.81082100002095,
+       "max": 759.4715539999306
       },
       "degraded": {
        "count": 0,
@@ -6009,11 +6009,11 @@
       },
       "failure": {
        "count": 168,
-       "mean": 133.26609043452274,
-       "p50": 78.15671200002544,
-       "p95": 358.39136800006963,
-       "p99": 657.7669860000024,
-       "max": 727.1283340000082
+       "mean": 135.68234227976478,
+       "p50": 76.9662450000178,
+       "p95": 360.75413200003095,
+       "p99": 579.5939019999932,
+       "max": 649.668955000001
       },
       "rejected": {
        "count": 0,
@@ -6046,11 +6046,11 @@
      "latency": {
       "success": {
        "count": 639,
-       "mean": 48.205552719871214,
-       "p50": 64.29507699992973,
-       "p95": 70.553665000014,
-       "p99": 74.5736189999152,
-       "max": 79.01598800008651
+       "mean": 48.217447704228746,
+       "p50": 64.15885400003754,
+       "p95": 71.58161200000905,
+       "p99": 75.12867300002836,
+       "max": 77.23111000005156
       },
       "degraded": {
        "count": 0,
@@ -6091,8 +6091,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 78,
-     "p50Success": 63.001912000006996,
-     "p95Success": 68.97555700002704,
+     "p50Success": 63.757407999946736,
+     "p95Success": 68.5041429999983,
      "inFlightMax": 6
     },
     {
@@ -6106,8 +6106,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.20813799998723,
-     "p95Success": 68.94340500002727,
+     "p50Success": 64.52507400000468,
+     "p95Success": 67.96140300005209,
      "inFlightMax": 6
     },
     {
@@ -6121,8 +6121,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.28796899993904,
-     "p95Success": 70.06509899999946,
+     "p50Success": 64.3346779999556,
+     "p95Success": 70.33828200004064,
      "inFlightMax": 6
     },
     {
@@ -6136,8 +6136,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 22.313443999970332,
-     "p95Success": 67.41117800003849,
+     "p50Success": 25.153486000024714,
+     "p95Success": 67.310216999962,
      "inFlightMax": 6
     },
     {
@@ -6151,8 +6151,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.79578400007449,
-     "p95Success": 68.39635200006887,
+     "p50Success": 64.09733299992513,
+     "p95Success": 69.4147299999604,
      "inFlightMax": 6
     },
     {
@@ -6166,8 +6166,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.854590000002645,
-     "p95Success": 67.50751400005538,
+     "p50Success": 63.83132499991916,
+     "p95Success": 72.60491200000979,
      "inFlightMax": 6
     },
     {
@@ -6181,8 +6181,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 21.119372999994084,
-     "p95Success": 67.3198379999958,
+     "p50Success": 19.931216000113636,
+     "p95Success": 67.04706599994097,
      "inFlightMax": 6
     },
     {
@@ -6196,8 +6196,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.44738399994094,
-     "p95Success": 71.3540670000948,
+     "p50Success": 63.826912000076845,
+     "p95Success": 70.19986000005156,
      "inFlightMax": 6
     },
     {
@@ -6211,8 +6211,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.177700000000186,
-     "p95Success": 65.95172600005753,
+     "p50Success": 20.33177600009367,
+     "p95Success": 66.02392100007273,
      "inFlightMax": 6
     },
     {
@@ -6226,8 +6226,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.81391600007191,
-     "p95Success": 73.30697899998631,
+     "p50Success": 64.61644000001252,
+     "p95Success": 73.91362100001425,
      "inFlightMax": 6
     },
     {
@@ -6241,8 +6241,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.16338500007987,
-     "p95Success": 68.9933510000119,
+     "p50Success": 63.95753699995112,
+     "p95Success": 71.92916399997193,
      "inFlightMax": 6
     },
     {
@@ -6256,23 +6256,23 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.34978400007822,
-     "p95Success": 69.98879800003488,
+     "p50Success": 63.94059700006619,
+     "p95Success": 69.1595779999625,
      "inFlightMax": 6
     },
     {
      "t": 6,
      "phase": "fault",
      "total": 39,
-     "success": 38,
+     "success": 37,
      "degraded": 0,
-     "failed": 1,
+     "failed": 2,
      "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 78,
-     "p50Success": 66.25244700000621,
-     "p95Success": 235.65800099994522,
+     "p50Success": 65.30571500002407,
+     "p95Success": 223.64091000007465,
      "inFlightMax": 11
     },
     {
@@ -6286,69 +6286,69 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 20.55113000003621,
-     "p95Success": 228.44525500002783,
-     "inFlightMax": 9
+     "p50Success": 18.858244000002742,
+     "p95Success": 155.49403499998152,
+     "inFlightMax": 8
     },
     {
      "t": 7,
      "phase": "fault",
      "total": 40,
-     "success": 37,
+     "success": 39,
      "degraded": 0,
-     "failed": 3,
+     "failed": 1,
      "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 97.18302900006529,
-     "p95Success": 277.30320299998857,
-     "inFlightMax": 13
+     "p50Success": 78.48884999996517,
+     "p95Success": 404.5994730000384,
+     "inFlightMax": 12
     },
     {
      "t": 7.5,
      "phase": "fault",
      "total": 40,
-     "success": 38,
+     "success": 39,
      "degraded": 0,
-     "failed": 2,
+     "failed": 1,
      "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 139.86222300003283,
-     "p95Success": 439.58220499998424,
+     "p50Success": 161.94346999994013,
+     "p95Success": 585.5250950000482,
      "inFlightMax": 15
     },
     {
      "t": 8,
      "phase": "fault",
      "total": 40,
-     "success": 35,
+     "success": 33,
      "degraded": 0,
-     "failed": 5,
+     "failed": 7,
      "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 200.50872699997853,
-     "p95Success": 658.8234909999883,
-     "inFlightMax": 20
+     "p50Success": 222.04180699994322,
+     "p95Success": 648.7474909999873,
+     "inFlightMax": 23
     },
     {
      "t": 8.5,
      "phase": "fault",
      "total": 40,
-     "success": 29,
+     "success": 30,
      "degraded": 0,
-     "failed": 11,
+     "failed": 10,
      "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 183.02811199997086,
-     "p95Success": 237.19591599993873,
-     "inFlightMax": 20
+     "p50Success": 208.48026600002777,
+     "p95Success": 426.8350839999039,
+     "inFlightMax": 23
     },
     {
      "t": 9,
@@ -6361,9 +6361,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 145.15968599996995,
-     "p95Success": 341.5330209999811,
-     "inFlightMax": 16
+     "p50Success": 145.43191699997988,
+     "p95Success": 264.76978099998087,
+     "inFlightMax": 17
     },
     {
      "t": 9.5,
@@ -6376,23 +6376,23 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.08271400001831,
-     "p95Success": 146.84270199993625,
-     "inFlightMax": 11
+     "p50Success": 63.55474599997979,
+     "p95Success": 152.48154599999543,
+     "inFlightMax": 12
     },
     {
      "t": 10,
      "phase": "fault",
      "total": 40,
-     "success": 36,
+     "success": 35,
      "degraded": 0,
-     "failed": 4,
+     "failed": 5,
      "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.917743999976665,
-     "p95Success": 168.75004700000864,
+     "p50Success": 64.31162399996538,
+     "p95Success": 143.2672559999628,
      "inFlightMax": 7
     },
     {
@@ -6406,39 +6406,39 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.31941600004211,
-     "p95Success": 92.92246900009923,
+     "p50Success": 63.41046499996446,
+     "p95Success": 94.28225299995393,
      "inFlightMax": 8
     },
     {
      "t": 11,
      "phase": "fault",
      "total": 40,
-     "success": 26,
+     "success": 27,
      "degraded": 0,
-     "failed": 14,
+     "failed": 13,
      "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.95336899999529,
-     "p95Success": 113.67111700004898,
+     "p50Success": 65.93015500006732,
+     "p95Success": 134.12156599992886,
      "inFlightMax": 8
     },
     {
      "t": 11.5,
      "phase": "fault",
      "total": 40,
-     "success": 30,
+     "success": 29,
      "degraded": 0,
-     "failed": 10,
+     "failed": 11,
      "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.496780999936163,
-     "p95Success": 76.24531099991873,
-     "inFlightMax": 9
+     "p50Success": 18.96360699995421,
+     "p95Success": 174.4791269999696,
+     "inFlightMax": 8
     },
     {
      "t": 12,
@@ -6451,8 +6451,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.66896000003908,
-     "p95Success": 140.93611200002488,
+     "p50Success": 63.593152999994345,
+     "p95Success": 154.2098250000272,
      "inFlightMax": 7
     },
     {
@@ -6466,8 +6466,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 18.87072500004433,
-     "p95Success": 131.65345900005195,
+     "p50Success": 19.001281999982893,
+     "p95Success": 125.84019499993883,
      "inFlightMax": 7
     },
     {
@@ -6481,8 +6481,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.03162199992221,
-     "p95Success": 138.70512499997858,
+     "p50Success": 19.059454999980517,
+     "p95Success": 121.474857000052,
      "inFlightMax": 7
     },
     {
@@ -6496,38 +6496,38 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.62138199992478,
-     "p95Success": 160.52749300003052,
+     "p50Success": 67.02937899995595,
+     "p95Success": 165.7479609999573,
      "inFlightMax": 8
     },
     {
      "t": 14,
      "phase": "fault",
      "total": 40,
-     "success": 23,
+     "success": 24,
      "degraded": 0,
-     "failed": 17,
+     "failed": 16,
      "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 18.675468000001274,
-     "p95Success": 88.40411600004882,
+     "p50Success": 19.12974700005725,
+     "p95Success": 120.90541699994355,
      "inFlightMax": 8
     },
     {
      "t": 14.5,
      "phase": "fault",
      "total": 40,
-     "success": 26,
+     "success": 25,
      "degraded": 0,
-     "failed": 14,
+     "failed": 15,
      "timeout": 0,
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.517729999963194,
-     "p95Success": 145.23504699999467,
+     "p50Success": 20.21579600009136,
+     "p95Success": 85.56054799992125,
      "inFlightMax": 8
     },
     {
@@ -6541,9 +6541,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.928421000018716,
-     "p95Success": 144.34079699998256,
-     "inFlightMax": 8
+     "p50Success": 20.163162000011653,
+     "p95Success": 145.28053400001954,
+     "inFlightMax": 7
     },
     {
      "t": 15.5,
@@ -6556,8 +6556,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 73.92194599995855,
-     "p95Success": 184.38755599991418,
+     "p50Success": 75.52939799998421,
+     "p95Success": 169.20060700003523,
      "inFlightMax": 8
     },
     {
@@ -6571,9 +6571,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 78,
-     "p50Success": 63.67648999998346,
-     "p95Success": 67.19137399992906,
-     "inFlightMax": 5
+     "p50Success": 63.158542999997735,
+     "p95Success": 67.58912800007965,
+     "inFlightMax": 6
     },
     {
      "t": 16.5,
@@ -6586,8 +6586,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.74531000002753,
-     "p95Success": 70.27412199997343,
+     "p50Success": 64.49385800003074,
+     "p95Success": 71.32288300001528,
      "inFlightMax": 6
     },
     {
@@ -6601,8 +6601,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.52613600005861,
-     "p95Success": 72.29890100006014,
+     "p50Success": 65.25609799998347,
+     "p95Success": 76.13285000005271,
      "inFlightMax": 6
     },
     {
@@ -6616,8 +6616,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 65.38837800000329,
-     "p95Success": 72.07050100003835,
+     "p50Success": 64.5064489999786,
+     "p95Success": 69.945298000006,
      "inFlightMax": 6
     },
     {
@@ -6631,9 +6631,9 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.92609800002538,
-     "p95Success": 72.82701999996789,
-     "inFlightMax": 7
+     "p50Success": 64.51546600006986,
+     "p95Success": 71.27065299998503,
+     "inFlightMax": 6
     },
     {
      "t": 18.5,
@@ -6646,8 +6646,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.67040999990422,
-     "p95Success": 69.75650999997742,
+     "p50Success": 64.46378900005948,
+     "p95Success": 70.91221199999563,
      "inFlightMax": 6
     },
     {
@@ -6661,8 +6661,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.587049999972805,
-     "p95Success": 67.54264499992132,
+     "p50Success": 63.92618599999696,
+     "p95Success": 67.32865599996876,
      "inFlightMax": 6
     },
     {
@@ -6676,8 +6676,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.798543000011705,
-     "p95Success": 68.10077799996361,
+     "p50Success": 63.096002999925986,
+     "p95Success": 66.89935199997853,
      "inFlightMax": 6
     },
     {
@@ -6691,8 +6691,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.644148000050336,
-     "p95Success": 67.388208999997,
+     "p50Success": 64.13365900004283,
+     "p95Success": 68.36985000001732,
      "inFlightMax": 6
     },
     {
@@ -6706,8 +6706,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.65847200003918,
-     "p95Success": 70.12429700000212,
+     "p50Success": 64.94201600004453,
+     "p95Success": 69.27717000001576,
      "inFlightMax": 6
     },
     {
@@ -6721,8 +6721,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.5126900000032,
-     "p95Success": 68.63896300003398,
+     "p50Success": 64.41022000007797,
+     "p95Success": 73.09664399991743,
      "inFlightMax": 6
     },
     {
@@ -6736,8 +6736,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 64.97988199989777,
-     "p95Success": 73.73801099997945,
+     "p50Success": 64.28149200009648,
+     "p95Success": 73.86144000000786,
      "inFlightMax": 6
     },
     {
@@ -6751,8 +6751,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.72548100003041,
-     "p95Success": 68.62320100003853,
+     "p50Success": 63.9602779999841,
+     "p95Success": 72.72436200000811,
      "inFlightMax": 6
     },
     {
@@ -6766,8 +6766,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 19.27142999996431,
-     "p95Success": 66.58792499999981,
+     "p50Success": 19.25280199991539,
+     "p95Success": 65.80629300000146,
      "inFlightMax": 6
     },
     {
@@ -6781,8 +6781,8 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.814279999933206,
-     "p95Success": 69.39219399995636,
+     "p50Success": 63.15708899998572,
+     "p95Success": 66.3614059999818,
      "inFlightMax": 6
     },
     {
@@ -6796,57 +6796,57 @@
      "rate_limited": 0,
      "rejected": 0,
      "rps": 80,
-     "p50Success": 63.98905700002797,
-     "p95Success": 66.87149100005627,
+     "p50Success": 64.0290410000598,
+     "p95Success": 69.13808600010816,
      "inFlightMax": 6
     }
    ],
    "events": [
     {
-     "t": 0.0000053210000041872264,
+     "t": 0.000004590000025928021,
      "kind": "info",
      "message": "run started: protected, seed 1339"
     },
     {
-     "t": 0.00007898500002920628,
+     "t": 0.00003363099996931851,
      "kind": "phase_start",
      "message": "Baseline phase: healthy system",
      "phase": "baseline"
     },
     {
-     "t": 6.000566764999996,
+     "t": 6.0007512890000365,
      "kind": "phase_start",
      "message": "Fault phase begins",
      "phase": "fault"
     },
     {
-     "t": 6.001971098000067,
+     "t": 6.002215001999983,
      "kind": "fault_applied",
      "message": "fault injected into payment: 50% HTTP 503",
      "service": "payment",
      "phase": "fault"
     },
     {
-     "t": 16.00451706600003,
+     "t": 16.00073030699999,
      "kind": "phase_start",
      "message": "Recovery phase: faults removed",
      "phase": "recovery"
     },
     {
-     "t": 16.005772517999983,
+     "t": 16.002481085999985,
      "kind": "fault_cleared",
      "message": "all injected faults cleared",
      "phase": "recovery"
     },
     {
-     "t": 0,
+     "t": 24.060514762999954,
      "kind": "completed",
      "message": "run completed"
     }
    ],
    "recoveryTimeSec": 0,
    "recoveryNote": "success rate >= 90% (90% of baseline 100%) held for 2 consecutive 1 s windows",
-   "peakConcurrency": 20,
+   "peakConcurrency": 23,
    "clientDropped": 0,
    "warmupRequests": 20,
    "breakerTransitions": [],
@@ -6860,7 +6860,7 @@
      "faultHangs": 0,
      "faultLatencyInjected": 0,
      "overloadRejections": 0,
-     "maxInFlight": 20,
+     "maxInFlight": 23,
      "maxQueueDepth": 0,
      "rateLimited": 0,
      "staleCacheServed": 0,
@@ -6891,18 +6891,6 @@
       }
      }
     },
-    "catalog": {
-     "received": 1917,
-     "s2xx": 1917,
-     "s4xx": 0,
-     "s5xx": 0,
-     "faultErrors": 0,
-     "faultHangs": 0,
-     "faultLatencyInjected": 0,
-     "overloadRejections": 0,
-     "maxInFlight": 3,
-     "maxQueueDepth": 0
-    },
     "order": {
      "received": 1181,
      "s2xx": 1013,
@@ -6912,7 +6900,7 @@
      "faultHangs": 0,
      "faultLatencyInjected": 0,
      "overloadRejections": 0,
-     "maxInFlight": 20,
+     "maxInFlight": 22,
      "maxQueueDepth": 0,
      "ordersCreated": 1013,
      "orderReplays": 0,
@@ -6935,7 +6923,7 @@
        "calls": 1181,
        "attempts": 1331,
        "retries": 150,
-       "retriesDeniedByBudget": 150,
+       "retriesDeniedByBudget": 154,
        "timeouts": 0,
        "connectErrors": 0,
        "httpErrors": 318,
@@ -6944,6 +6932,18 @@
        "successes": 1013
       }
      }
+    },
+    "catalog": {
+     "received": 1917,
+     "s2xx": 1917,
+     "s4xx": 0,
+     "s5xx": 0,
+     "faultErrors": 0,
+     "faultHangs": 0,
+     "faultLatencyInjected": 0,
+     "overloadRejections": 0,
+     "maxInFlight": 3,
+     "maxQueueDepth": 0
     },
     "payment": {
      "received": 1331,
@@ -6955,7 +6955,7 @@
      "faultLatencyInjected": 0,
      "overloadRejections": 0,
      "maxInFlight": 3,
-     "maxQueueDepth": 15,
+     "maxQueueDepth": 17,
      "chargesCommitted": 1013,
      "idempotentReplays": 0
     }
@@ -6965,13 +6965,13 @@
      "total": 294,
      "successRate": 1,
      "availability": 1,
-     "p95Success": 20.55113000003621
+     "p95Success": 20.61576099996455
     },
     "order": {
      "total": 505,
      "successRate": 0.6673267326732674,
      "availability": 0.6673267326732674,
-     "p95Success": 292.3771809999598
+     "p95Success": 362.30909300001804
     }
    },
    "retryAttempts": 150,
@@ -6997,16 +6997,18 @@
     "higherIsBetter": true,
     "unprotected": {
      "median": 0.8035043804755945,
-     "min": 0.7083854818523154,
-     "max": 0.9286608260325406,
+     "neverRecovered": false,
+     "min": 0.7033792240300375,
+     "max": 0.932415519399249,
      "values": [
-      0.7083854818523154,
-      0.9286608260325406,
+      0.7033792240300375,
+      0.932415519399249,
       0.8035043804755945
      ]
     },
     "protected": {
      "median": 0.7897371714643304,
+     "neverRecovered": false,
      "min": 0.7772215269086358,
      "max": 0.8160200250312891,
      "values": [
@@ -7027,16 +7029,18 @@
     "higherIsBetter": true,
     "unprotected": {
      "median": 0.8035043804755945,
-     "min": 0.7083854818523154,
-     "max": 0.9286608260325406,
+     "neverRecovered": false,
+     "min": 0.7033792240300375,
+     "max": 0.932415519399249,
      "values": [
-      0.7083854818523154,
-      0.9286608260325406,
+      0.7033792240300375,
+      0.932415519399249,
       0.8035043804755945
      ]
     },
     "protected": {
      "median": 0.7897371714643304,
+     "neverRecovered": false,
      "min": 0.7772215269086358,
      "max": 0.8160200250312891,
      "values": [
@@ -7057,16 +7061,18 @@
     "higherIsBetter": false,
     "unprotected": {
      "median": 0.1964956195244055,
-     "min": 0.07133917396745933,
-     "max": 0.29161451814768463,
+     "neverRecovered": false,
+     "min": 0.06758448060075094,
+     "max": 0.29662077596996245,
      "values": [
-      0.29161451814768463,
-      0.07133917396745933,
+      0.29662077596996245,
+      0.06758448060075094,
       0.1964956195244055
      ]
     },
     "protected": {
      "median": 0.21026282853566958,
+     "neverRecovered": false,
      "min": 0.18397997496871088,
      "max": 0.2227784730913642,
      "values": [
@@ -7087,16 +7093,18 @@
     "higherIsBetter": false,
     "unprotected": {
      "median": 0.1964956195244055,
-     "min": 0.07133917396745933,
-     "max": 0.29161451814768463,
+     "neverRecovered": false,
+     "min": 0.06758448060075094,
+     "max": 0.29662077596996245,
      "values": [
-      0.29161451814768463,
-      0.07133917396745933,
+      0.29662077596996245,
+      0.06758448060075094,
       0.1964956195244055
      ]
     },
     "protected": {
      "median": 0,
+     "neverRecovered": false,
      "min": 0,
      "max": 0,
      "values": [
@@ -7117,6 +7125,7 @@
     "higherIsBetter": null,
     "unprotected": {
      "median": 0,
+     "neverRecovered": false,
      "min": 0,
      "max": 0,
      "values": [
@@ -7127,6 +7136,7 @@
     },
     "protected": {
      "median": 0,
+     "neverRecovered": false,
      "min": 0,
      "max": 0,
      "values": [
@@ -7147,16 +7157,18 @@
     "higherIsBetter": true,
     "unprotected": {
      "median": 64.2,
-     "min": 56.6,
-     "max": 74.2,
+     "neverRecovered": false,
+     "min": 56.2,
+     "max": 74.5,
      "values": [
-      56.6,
-      74.2,
+      56.2,
+      74.5,
       64.2
      ]
     },
     "protected": {
      "median": 63.1,
+     "neverRecovered": false,
      "min": 62.1,
      "max": 65.2,
      "values": [
@@ -7176,27 +7188,29 @@
     "phase": "fault",
     "higherIsBetter": false,
     "unprotected": {
-     "median": 724.6711929999292,
-     "min": 672.0252829999663,
-     "max": 843.3383110000286,
+     "median": 737.8100390000036,
+     "neverRecovered": false,
+     "min": 720.1346449999837,
+     "max": 837.8223879999714,
      "values": [
-      843.3383110000286,
-      672.0252829999663,
-      724.6711929999292
+      837.8223879999714,
+      737.8100390000036,
+      720.1346449999837
      ]
     },
     "protected": {
-     "median": 63.837642999948,
-     "min": 63.63603299995884,
-     "max": 64.52567799994722,
+     "median": 64.32699400000274,
+     "neverRecovered": false,
+     "min": 64.22803400002886,
+     "max": 65.30746999999974,
      "values": [
-      64.52567799994722,
-      63.63603299995884,
-      63.837642999948
+      65.30746999999974,
+      64.32699400000274,
+      64.22803400002886
      ]
     },
-    "deltaAbs": -660.8335499999812,
-    "deltaPct": -0.9119081265867922,
+    "deltaAbs": -673.4830450000009,
+    "deltaPct": -0.9128136097372858,
     "verdict": "better"
    },
    {
@@ -7206,27 +7220,29 @@
     "phase": "fault",
     "higherIsBetter": false,
     "unprotected": {
-     "median": 1867.8240859999787,
-     "min": 1838.793503999943,
-     "max": 1874.9758239999646,
+     "median": 1876.9824279999593,
+     "neverRecovered": false,
+     "min": 1854.2287579999538,
+     "max": 1892.4586139998864,
      "values": [
-      1867.8240859999787,
-      1838.793503999943,
-      1874.9758239999646
+      1876.9824279999593,
+      1854.2287579999538,
+      1892.4586139998864
      ]
     },
     "protected": {
-     "median": 241.9470779999392,
-     "min": 220.6109549999237,
-     "max": 385.20122499996796,
+     "median": 267.93219099997077,
+     "neverRecovered": false,
+     "min": 229.9411250000121,
+     "max": 373.1850080000004,
      "values": [
-      385.20122499996796,
-      220.6109549999237,
-      241.9470779999392
+      373.1850080000004,
+      229.9411250000121,
+      267.93219099997077
      ]
     },
-    "deltaAbs": -1625.8770080000395,
-    "deltaPct": -0.8704658110935497,
+    "deltaAbs": -1609.0502369999886,
+    "deltaPct": -0.857253756346846,
     "verdict": "better"
    },
    {
@@ -7236,27 +7252,29 @@
     "phase": "fault",
     "higherIsBetter": false,
     "unprotected": {
-     "median": 1971.0283610000042,
-     "min": 1969.6272469999967,
-     "max": 1980.5892949999543,
+     "median": 1984.3678579999832,
+     "neverRecovered": false,
+     "min": 1979.1882290000794,
+     "max": 1985.227740000002,
      "values": [
-      1971.0283610000042,
-      1969.6272469999967,
-      1980.5892949999543
+      1984.3678579999832,
+      1979.1882290000794,
+      1985.227740000002
      ]
     },
     "protected": {
-     "median": 393.27882300002966,
-     "min": 382.0921860000817,
-     "max": 596.9334580000723,
+     "median": 510.81082100002095,
+     "neverRecovered": false,
+     "min": 380.0294509999221,
+     "max": 620.1259640000062,
      "values": [
-      596.9334580000723,
-      382.0921860000817,
-      393.27882300002966
+      620.1259640000062,
+      380.0294509999221,
+      510.81082100002095
      ]
     },
-    "deltaAbs": -1577.7495379999746,
-    "deltaPct": -0.8004702363590045,
+    "deltaAbs": -1473.5570369999623,
+    "deltaPct": -0.7425825967999401,
     "verdict": "better"
    },
    {
@@ -7266,27 +7284,29 @@
     "phase": "fault",
     "higherIsBetter": null,
     "unprotected": {
-     "median": 2001.3691869999748,
-     "min": 2001.2838839999167,
-     "max": 2001.666006000014,
+     "median": 2001.3503209999762,
+     "neverRecovered": false,
+     "min": 2001.1805629999144,
+     "max": 2001.463310000021,
      "values": [
-      2001.2838839999167,
-      2001.3691869999748,
-      2001.666006000014
+      2001.3503209999762,
+      2001.463310000021,
+      2001.1805629999144
      ]
     },
     "protected": {
-     "median": 370.32425000006333,
-     "min": 358.39136800006963,
-     "max": 469.5372760000173,
+     "median": 369.41732799995225,
+     "neverRecovered": false,
+     "min": 360.75413200003095,
+     "max": 597.2273670000723,
      "values": [
-      469.5372760000173,
-      370.32425000006333,
-      358.39136800006963
+      597.2273670000723,
+      369.41732799995225,
+      360.75413200003095
      ]
     },
-    "deltaAbs": -1631.0449369999114,
-    "deltaPct": -0.8149645490669444,
+    "deltaAbs": -1631.932993000024,
+    "deltaPct": -0.8154159598528594,
     "verdict": "n/a"
    },
    {
@@ -7297,6 +7317,7 @@
     "higherIsBetter": true,
     "unprotected": {
      "median": 1,
+     "neverRecovered": false,
      "min": 1,
      "max": 1,
      "values": [
@@ -7307,6 +7328,7 @@
     },
     "protected": {
      "median": 1,
+     "neverRecovered": false,
      "min": 1,
      "max": 1,
      "values": [
@@ -7327,16 +7349,18 @@
     "higherIsBetter": true,
     "unprotected": {
      "median": 0.689108910891089,
-     "min": 0.536779324055666,
-     "max": 0.8827160493827161,
+     "neverRecovered": false,
+     "min": 0.5288270377733598,
+     "max": 0.8888888888888888,
      "values": [
-      0.536779324055666,
-      0.8827160493827161,
+      0.5288270377733598,
+      0.8888888888888888,
       0.689108910891089
      ]
     },
     "protected": {
      "median": 0.6673267326732674,
+     "neverRecovered": false,
      "min": 0.6461232604373758,
      "max": 0.6975308641975309,
      "values": [
@@ -7347,7 +7371,7 @@
     },
     "deltaAbs": -0.02178217821782169,
     "deltaPct": -0.03160919540229872,
-    "verdict": "similar"
+    "verdict": "inconclusive"
    },
    {
     "key": "fault.orderAvailability",
@@ -7357,16 +7381,18 @@
     "higherIsBetter": true,
     "unprotected": {
      "median": 0.689108910891089,
-     "min": 0.536779324055666,
-     "max": 0.8827160493827161,
+     "neverRecovered": false,
+     "min": 0.5288270377733598,
+     "max": 0.8888888888888888,
      "values": [
-      0.536779324055666,
-      0.8827160493827161,
+      0.5288270377733598,
+      0.8888888888888888,
       0.689108910891089
      ]
     },
     "protected": {
      "median": 0.6673267326732674,
+     "neverRecovered": false,
      "min": 0.6461232604373758,
      "max": 0.6975308641975309,
      "values": [
@@ -7377,7 +7403,7 @@
     },
     "deltaAbs": -0.02178217821782169,
     "deltaPct": -0.03160919540229872,
-    "verdict": "similar"
+    "verdict": "inconclusive"
    },
    {
     "key": "recovery",
@@ -7387,6 +7413,7 @@
     "higherIsBetter": false,
     "unprotected": {
      "median": 0,
+     "neverRecovered": false,
      "min": 0,
      "max": 0,
      "values": [
@@ -7397,6 +7424,7 @@
     },
     "protected": {
      "median": 0,
+     "neverRecovered": false,
      "min": 0,
      "max": 0,
      "values": [
@@ -7417,16 +7445,18 @@
     "higherIsBetter": true,
     "unprotected": {
      "median": 0.9181011997913406,
-     "min": 0.8784559207094418,
-     "max": 0.9702660406885759,
+     "neverRecovered": false,
+     "min": 0.8763693270735524,
+     "max": 0.971830985915493,
      "values": [
-      0.8784559207094418,
-      0.9702660406885759,
+      0.8763693270735524,
+      0.971830985915493,
       0.9181011997913406
      ]
     },
     "protected": {
      "median": 0.9123630672926447,
+     "neverRecovered": false,
      "min": 0.9071465832029212,
      "max": 0.9233176838810642,
      "values": [
@@ -7446,17 +7476,19 @@
     "phase": "run",
     "higherIsBetter": null,
     "unprotected": {
-     "median": 358,
-     "min": 345,
-     "max": 373,
+     "median": 359,
+     "neverRecovered": false,
+     "min": 343,
+     "max": 374,
      "values": [
-      373,
-      345,
-      358
+      374,
+      343,
+      359
      ]
     },
     "protected": {
      "median": 149,
+     "neverRecovered": false,
      "min": 146,
      "max": 150,
      "values": [
@@ -7465,8 +7497,8 @@
       150
      ]
     },
-    "deltaAbs": -209,
-    "deltaPct": -0.5837988826815642,
+    "deltaAbs": -210,
+    "deltaPct": -0.584958217270195,
     "verdict": "n/a"
    },
    {
@@ -7476,17 +7508,19 @@
     "phase": "run",
     "higherIsBetter": false,
     "unprotected": {
-     "median": 1.3050397877984086,
-     "min": 1.3031329381879764,
-     "max": 1.311092577147623,
+     "median": 1.3039796782387807,
+     "neverRecovered": false,
+     "min": 1.3032714412024757,
+     "max": 1.311926605504587,
      "values": [
-      1.311092577147623,
-      1.3050397877984086,
-      1.3031329381879764
+      1.311926605504587,
+      1.3032714412024757,
+      1.3039796782387807
      ]
     },
     "protected": {
      "median": 1.1270110076206605,
+     "neverRecovered": false,
      "min": 1.1242702251876564,
      "max": 1.1290893015030945,
      "values": [
@@ -7495,8 +7529,8 @@
       1.1270110076206605
      ]
     },
-    "deltaAbs": -0.17802878017774804,
-    "deltaPct": -0.13641636204677032,
+    "deltaAbs": -0.17696867061812016,
+    "deltaPct": -0.13571428571428565,
     "verdict": "better"
    },
    {
@@ -7507,6 +7541,7 @@
     "higherIsBetter": null,
     "unprotected": {
      "median": 0,
+     "neverRecovered": false,
      "min": 0,
      "max": 0,
      "values": [
@@ -7517,6 +7552,7 @@
     },
     "protected": {
      "median": 0,
+     "neverRecovered": false,
      "min": 0,
      "max": 0,
      "values": [
@@ -7537,42 +7573,44 @@
     "higherIsBetter": false,
     "unprotected": {
      "median": 148,
-     "min": 138,
-     "max": 157,
+     "neverRecovered": false,
+     "min": 139,
+     "max": 156,
      "values": [
-      157,
-      138,
+      156,
+      139,
       148
      ]
     },
     "protected": {
-     "median": 20,
+     "median": 23,
+     "neverRecovered": false,
      "min": 19,
      "max": 26,
      "values": [
       26,
       19,
-      20
+      23
      ]
     },
-    "deltaAbs": -128,
-    "deltaPct": -0.8648648648648649,
+    "deltaAbs": -125,
+    "deltaPct": -0.8445945945945946,
     "verdict": "better"
    }
   ],
   "conclusions": [
    "Strict success rate during the fault phase: 80% (Naive retries (4x, stacked, no backoff)) vs 79% (Bounded retries (2x, backoff+jitter, 20% budget)) - verdict: similar.",
    "By request type (fault phase, strict success): catalog reads 100% -> 100%, orders 69% -> 67% (Naive retries (4x, stacked, no backoff) -> Bounded retries (2x, backoff+jitter, 20% budget)).",
-   "P95 latency of successful requests in the fault phase: 1868 ms vs 242 ms (better). Fast failures and rejections are excluded from this number.",
+   "P95 latency of successful requests in the fault phase: 1877 ms vs 268 ms (better). Fast failures and rejections are excluded from this number.",
    "Goodput in the fault phase was similar (64.2 vs 63.1 successful req/s): protection did not increase useful throughput in this scenario.",
-   "Recovery time after the fault ended: 0.0 s (Naive retries (4x, stacked, no backoff)) vs 0.0 s (Bounded retries (2x, backoff+jitter, 20% budget)).",
-   "Downstream amplification (payment requests per client order request): 1.31x vs 1.13x."
+   "Recovery time after the fault ended (0 = already recovered when the fault ended): 0.0 s (Naive retries (4x, stacked, no backoff)) vs 0.0 s (Bounded retries (2x, backoff+jitter, 20% budget)).",
+   "Downstream amplification (payment requests per client order request): 1.30x vs 1.13x."
   ],
   "tradeoffs": [
-   "Retries issued: 358 (Naive retries (4x, stacked, no backoff)) vs 149 (Bounded retries (2x, backoff+jitter, 20% budget)). Retries trade extra downstream load for a higher chance of success; backoff, jitter and budgets bound that cost."
+   "Retries issued: 359 (Naive retries (4x, stacked, no backoff)) vs 149 (Bounded retries (2x, backoff+jitter, 20% budget)). Retries trade extra downstream load for a higher chance of success; backoff, jitter and budgets bound that cost."
   ],
   "caveats": [
-   "3 trials per configuration; table shows medians, with min-max ranges. Overlapping ranges are reported as \"similar\".",
+   "3 trials per configuration; table shows medians, with min-max ranges. Where the medians differ but the min-max ranges overlap, the verdict is \"inconclusive\".",
    "Everything runs on one host over loopback with a shared CPU: absolute latencies are not representative of a real network. Compare configurations to each other, not to production numbers."
   ]
  },

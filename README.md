@@ -91,11 +91,11 @@ Recorded with `npm run bench` on 4 x Intel Xeon @ 2.10 GHz, 16 GB, Node 22, Linu
 | Scenario | What the data shows |
 |---|---|
 | Payment outage | Strict success is **the same** (63.7% vs 63.7%): protection did not make orders succeed. Availability rose from 63.7% to 100% only because orders were *deferred* (degraded), and payment saw 0.64 instead of 1.00 requests per order. |
-| Catalog latency (+400 ms) | A 250 ms timeout turned slow successes into failures: strict success fell from 20.1% to 0%, while stale-cache fallbacks lifted availability from 20.1% to 83.6%. Unprotected P50 success latency was 1373 ms. Protection traded data freshness for availability. |
-| Traffic surge (8x) | The token bucket cut P95 success latency from 1372 ms to 69 ms, but shed 36% of requests: strict success fell from 91.8% to 63.7% and goodput from 294 to 204 req/s. Latency improved; throughput of full successes did not. |
+| Catalog latency (+400 ms) | A 250 ms timeout turned slow successes into failures: strict success fell from 19.7% to 0%, while stale-cache fallbacks lifted availability from 19.7% to 83.6%. Unprotected P50 success latency was 1376 ms. (By construction: the 250 ms timeout is below the 300 ms minimum injected latency, so every call times out; the scenario measures what fast failure plus fallback buy.) Protection traded data freshness for availability. |
+| Traffic surge (8x) | The token bucket cut P95 success latency from 1377 ms to 71 ms, but shed 36% of requests: strict success fell from 91.4% to 63.7% and goodput from 292 to 204 req/s. Latency improved; throughput of full successes did not. |
 | Cascading timeouts | Slow payment starved catalog reads without isolation: catalog success **22% vs 100%** with timeouts, bulkheads and breaker; goodput 8.0 vs 35.8 req/s. |
 | Service crash (payment `SIGKILL`) | Strict success equal (~71%); availability 71% vs 100% with deferral. Both recovered before the fault window closed, so recovery time is 0 s in both: the breaker did not delay recovery here. |
-| Retry amplification | Naive stacked retries vs bounded retries with backoff, jitter and a 20% budget: strict success similar (80% vs 79%), but P50 success latency 725 ms vs 64 ms and 1.31 vs 1.13 payment requests per order. The naive configuration's success varied widely across trials (71% to 93%). |
+| Retry amplification | Naive stacked retries vs bounded retries with backoff, jitter and a 20% budget: strict success similar (80% vs 79%), but P50 success latency 738 ms vs 64 ms and 1.30 vs 1.13 payment requests per order. The naive configuration's success varied widely across trials (70% to 93%). |
 
 Read these as *behaviour under these tuned scenario parameters on one shared host*, not as general claims. Known measurement limits: [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md), methodology: [`docs/BENCHMARK_METHODOLOGY.md`](docs/BENCHMARK_METHODOLOGY.md).
 

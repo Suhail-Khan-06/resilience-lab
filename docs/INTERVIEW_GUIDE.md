@@ -287,7 +287,7 @@ n = samples or entries as stated; W = windowSize; B = number of 0.5 s buckets; R
 - **Event loop.** One thread runs JavaScript; I/O is handed to the OS (epoll on Linux) and callbacks run when ready. A synchronous busy loop or long GC pause delays every timer and response in that process. CPU-bound work in the control plane (sorting samples, JSON serialisation of results) competes with the load generator.
 - **Scheduling and CPU contention.** The kernel time-slices runnable processes across cores. Five Node processes plus the load generator on a few cores means a process may wait for a time slice, lengthening latencies without any "fault". The public free instance has a fraction of a CPU, hence `loadScale = 0.25`.
 - **File descriptors and sockets.** Every connection, listening socket and pipe is a file descriptor; each child's stdout/stderr are pipes read by `spawnService`. Leaking sockets (for example hung requests never released) eventually exhausts descriptors, which is why `FaultEngine.hung` is tracked and `clear()` releases everything.
-- **Memory limits and RSS.** RSS is the physical memory a process holds. `--max-old-space-size` caps only the V8 old-generation heap, not total RSS (buffers, native memory). The control plane checks its own RSS against `maxRssMb`; containers add a hard cgroup `mem_limit` that kills the process (OOM) if exceeded.
+- **Memory limits and RSS.** RSS is the physical memory a process holds. `--max-old-space-size` caps only the V8 old-generation heap, not total RSS (buffers, native memory). The control plane checks its own RSS plus its child processes' RSS (from `/proc`, Linux) against `maxRssMb`; containers add a hard cgroup `mem_limit` that kills the process (OOM) if exceeded.
 - **Process supervision.** `ProcessServiceManager` is a tiny supervisor: restart with growing delay, give up after repeated fast failures, distinguish planned from unplanned exit. Docker's `restart: always` plays that role in compose mode.
 
 ### 3.4 Computer-networking concepts
@@ -393,7 +393,7 @@ Result: `(35*500 - 16000)/1000 = 1.5` seconds. A single good window would not be
 10. **Error injection happens before the handler,** so "commit then fail" is not modelled; only latency longer than the caller's timeout reproduces a lost acknowledgement.
 11. **Statistics are pragmatic:** medians and range overlap, hand-chosen tolerances, small samples; recovery resolution 0.5-1 s and success-rate based only.
 12. **Scenario parameters are tuned** so each mechanism's effect is observable.
-13. **One experiment at a time; history is in memory** and lost on restart; the memory guard watches only the control-plane RSS.
+13. **One experiment at a time; history is in memory** and lost on restart; the memory guard counts the control plane and its child processes on Linux, but only the control plane in Compose mode.
 14. **Control-plane API has no user authentication;** protection relies on limits and the public profile.
 15. **Public deployment is heavily CPU-limited** (a fraction of a CPU, scaled-down rates); its numbers are not comparable with local runs. Compose mode was not run in the authoring sandbox but is covered by a CI smoke test.
 16. **Connection errors are not subdivided** (refused vs reset vs DNS); tracing and structured logs are absent; no CPU or event-loop-lag metrics are captured during runs.
