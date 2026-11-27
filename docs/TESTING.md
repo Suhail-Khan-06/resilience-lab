@@ -6,16 +6,17 @@ Run everything: `npm run verify` (lint, typecheck, unit, integration, build, end
 |---|---|---|---|
 | Lint | `npm run lint` | | ESLint flat config, typescript-eslint |
 | Types | `npm run typecheck` | | `tsc --noEmit` for server and web |
-| Unit | `npm run test:unit` | 86 | Pure logic with injected clocks and fake `fetch` |
-| Integration | `npm run test:integration` | 36 | Spawns the real services and control plane |
+| Unit | `npm run test:unit` | 96 | Pure logic with injected clocks and fake `fetch` |
+| Integration | `npm run test:integration` | 44 | Spawns the real services and control plane |
 | Web unit | `npm test -w web` | 3 | Formatting and chart helpers |
-| End-to-end | `npm run test:e2e` | 15 | Playwright on the production build: 12 against the live backend, 3 against the static fallback |
+| End-to-end | `npm run test:e2e` | 16 | Playwright on the production build: 12 against the live backend, 1 against a public-profile server (visitor isolation), 3 against the static fallback |
+| **Total** | | **159** | 96 + 44 + 3 + 16, as executed in the clean-checkout run in `VERIFICATION_REPORT.md` |
 
 ## What proves what
 
 | Requirement | Test |
 |---|---|
-| Circuit breaker transitions (closed, open, half-open, re-open, sliding window, stale outcomes) | `server/test/unit/circuitBreaker.test.ts`; live: `integration/resilience-live.test.ts` ("circuit breaker opens ...") asserts the exact transition sequence from a real service |
+| Circuit breaker transitions (closed, open, half-open, re-open, sliding window) | `server/test/unit/circuitBreaker.test.ts`; live: `integration/resilience-live.test.ts` ("circuit breaker opens ...") asserts the exact transition sequence from a real service |
 | Retry exhaustion, eligibility, 4xx not retried, idempotency key forwarded, retry budget | `unit/resilientClient.test.ts`, `unit/backoff.test.ts`; live: payment receives exactly `1 + maxRetries` requests |
 | Backoff and jitter | `unit/backoff.test.ts` (doubling, cap, bounds, reproducible seed), `unit/resilientClient.test.ts` (measured delay) |
 | Timeout enforcement | `unit/resilientClient.test.ts`; live: slow catalog cut off at the configured deadline (504 in ~150 ms) |
@@ -28,6 +29,10 @@ Run everything: `npm run verify` (lint, typecheck, unit, integration, build, end
 | Experiment cancellation and cleanup | `integration/experiments.test.ts` (cancel mid-crash: partial results kept, all services up, faults cleared, new run can start); e2e cancel test |
 | Invalid input rejection | `unit/validation.test.ts`, `integration/experiments.test.ts` (400s), e2e (server error shown in the UI) |
 | Public resource limits | `unit/validation.test.ts`, `integration/public-limits.test.ts` (rate, concurrency, duration, repeats, retries, timeout, per-client start throttle) |
+| Breaker generations: stale successful/failed probes, stale closed-state outcomes (success and failure), probe-slot accounting across cycles, `reset()`, five consecutive recovery cycles, O(1) window reset | `unit/circuitBreaker.test.ts` ("generations"). Seven of these tests were confirmed to fail against the previous non-generation-aware implementation |
+| Public visitor isolation: an unrelated visitor cannot cancel (no token, wrong token, another experiment's token, cross-origin with the right token), reset or restart; the owner can cancel; the token is useless afterwards; the operator token works; the token never appears in read endpoints | `integration/isolation-and-streams.test.ts`, `e2e/public.isolation.spec.ts` (two separate browser contexts) |
+| SSE tracking: disconnect removes the client, both timers, the orchestrator listener and the per-IP entry; per-address cap; server-initiated disconnects | `integration/isolation-and-streams.test.ts` (confirmed to fail if the per-IP entry is left at zero) |
+| Comparison semantics: never-recovered trials, `similar` vs `inconclusive` vs `better/worse`, counter merge after a crash | `unit/comparison.test.ts` |
 | Admin API protection | `integration/services.test.ts` (401 without token, invalid fault configs rejected), registration endpoint tests |
 | SSE streaming | `integration/experiments.test.ts` (hello, health, progress, tick, event, experiment_done) |
 | Frontend functionality | `e2e/live.*.spec.ts`: overview, navigation, docs, topology + restart, connection loss, phone layout, full experiment from the UI with downloads, guided demo, cancel, reset |

@@ -1,46 +1,36 @@
 # BUILD_STATUS
 
-Living log so any Claude Code session can resume this project. Final state after Phase 15 (branch `claude/funny-hypatia-77csgt`).
+Living log so any Claude Code session can resume this project. State after the final hardening pass (branch `claude/funny-hypatia-77csgt`).
 
 ## Phases
 | # | Phase | Status |
 |---|-------|--------|
-| 1 | Requirements and architecture | done |
-| 2 | Repository and environment (npm workspaces `server`, `web`) | done |
-| 3 | Backend and microservices | done |
-| 4 | Fault injection and resilience algorithms | done |
-| 5 | Metrics collection and benchmark orchestration | done |
-| 6 | Frontend | done |
-| 7 | Integration and bug fixing | done |
-| 8 | Unit, integration, e2e tests | done (140 tests pass) |
-| 9 | Real experiments and benchmark record | done (`benchmarks/`) |
+| 1-7 | Requirements, repo, backend, algorithms, metrics, frontend, integration | done |
+| 8 | Unit, integration, e2e tests | done: **159 tests pass** (96 unit, 44 integration, 3 web, 16 e2e) |
+| 9 | Real experiments and benchmark record | done, **re-recorded after the hardening pass** (`benchmarks/`) |
 | 10 | Free deployment configuration | done (Render blueprint, Compose, Pages workflow); not deployed |
-| 11 | Documentation and resume materials | done |
-| 12 | Independent code review | done (separate agent; see VERIFICATION_REPORT.md section 5) |
-| 13 | Fix critical and high issues | done |
-| 14 | Final verification | done (clean clone; see VERIFICATION_REPORT.md) |
-| 15 | Commit, push | committed and pushed; PR blocked (see below) |
+| 11 | Documentation and resume materials | done; resume wording corrected for AI assistance |
+| 12-13 | Independent review and fixes | done twice (feature review, then external audit hardening) |
+| 14 | Final verification | done on a clean clone (`VERIFICATION_REPORT.md`) |
+| 15 | Commit and publish | committed; **GitHub push blocked** (no write access); delivered as `resilience-lab-final.zip` |
 
-## Implemented features
-All 24 core features requested: real HTTP between four process-isolated services, registration, health monitoring, configurable fault injection (errors, latency, hangs, process kill/restart), concurrent seeded workload, token bucket, circuit breaker, backoff with jitter, retry limits/eligibility/budget, timeouts, bulkhead, graceful degradation, health-based recovery detection, cancellation and cleanup, SSE metrics streaming, topology graph, timeline, protected vs unprotected paired runs with trials, JSON/CSV reports. Six scenarios, guided demo, static replay fallback, public/local limit profiles.
+## Hardening pass (this session)
+- Circuit breaker permits are generation-aware (stale probe / closed-state outcomes ignored); window reset is O(1); 10 new deterministic tests, 7 confirmed to fail on the old implementation.
+- Public profile isolation: per-experiment capability token for cancel; global reset and manual restart operator-only (`LAB_ADMIN_TOKEN`); UI adapts; integration and e2e tests.
+- SSE: idempotent cleanup, per-IP entries removed at zero, regression tests (confirmed to fail on the old behaviour).
+- Docs: test counts from executed results, complexity audit, similar vs inconclusive, isolation, AI-assistance wording.
+- Benchmarks re-run: qualitatively unchanged, breaker transition counts identical, no dropped requests.
 
-## Commands executed (final)
-`npm ci`, `npm run lint`, `npm run typecheck`, `npm run test:unit` (86), `npm run test:integration` (36), `npm test -w web` (3), `npm run build`, `npm run build:static`, `npx playwright test` (15), `npm run bench -- --scenarios all --repeats 3 --seed 1337 --out ../benchmarks/results`, `docker compose config`, simulated Render start with measured memory, `npm run package`.
-
-## Test results
-See `VERIFICATION_REPORT.md`. All executed tests pass.
-
-## Benchmark results
-`benchmarks/RESULTS.md` (generated) and README table.
+## Commands executed (final, clean clone)
+`npm ci`, `npm run lint`, `npm run typecheck`, `npm run test:unit` (96), `npm run test:integration` (44), `npm test -w web` (3), `npm run build`, `npm run build:static`, `npx playwright test` (16); benchmark `npm run bench -- --scenarios all --repeats 3 --seed 1337 --out ../benchmarks/results`; Render-style public start with curl isolation checks, memory measurement and `SIGTERM`; `render.yaml` parsed; `docker compose config`; `npm run package`.
 
 ## Known bugs and limitations
-No known failing tests. See `docs/LIMITATIONS.md`. Not executed in the sandbox: Docker Compose runtime, Render, GitHub Actions/Pages, Windows scripts.
+No known failing tests. See `docs/LIMITATIONS.md`. Not executed in the sandbox: Docker Compose runtime, real Render deploy, GitHub Actions/Pages, Windows scripts.
 
 ## Unresolved blockers (need the owner)
-- The GitHub repository has no branches, so a pull request cannot be opened until a base branch exists (see final message).
-- Deploying to Render / enabling GitHub Pages needs the owner's accounts.
+- GitHub: Claude has no write access to `Suhail-Khan-06/resilience-lab` (403) and the repository has no branches. Push the ZIP contents, or connect GitHub and start a new session.
+- Deploying to Render and enabling GitHub Pages need the owner's accounts.
 
 ## Next actions
-1. Create a base branch in GitHub (or merge the dev branch), enable Pages (Source: GitHub Actions), deploy with the Render blueprint.
-2. Read `docs/INTERVIEW_GUIDE.md` (7-day roadmap) and run the exercises.
-3. Optional: run the CI `containers` job to exercise Docker Compose.
+1. Unzip, `git init`/push to GitHub (README "Publication" steps in the final message), enable Pages (Source: GitHub Actions), deploy with the Render blueprint.
+2. Read `docs/INTERVIEW_GUIDE.md` and `docs/CODE_WALKTHROUGH.md`; do the exercises before using the resume bullets (see `docs/RESUME.md`).
