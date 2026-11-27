@@ -19,7 +19,7 @@ A fresh `git clone` of the repository at commit `fb279f8` into an empty director
 
 **Total automated tests executed: 159** (96 + 44 + 3 + 16). The previous pass reported 140 (86 + 36 + 3 + 15). The difference is exactly this pass's additions: +10 unit tests (all in `circuitBreaker.test.ts`: generation-aware permits and O(1) reset), +8 integration tests (`isolation-and-streams.test.ts`: 5 public-isolation, 3 SSE-cleanup) and +1 e2e test (`public.isolation.spec.ts`). No existing test was removed or weakened; one assertion in `circuitBreaker.test.ts` was adapted to the new permit shape (`toEqual` became `toMatchObject` because permits now also carry a `generation`).
 
-Commits after `fb279f8` change documentation files only (this report, `BUILD_STATUS.md`, `docs/TESTING.md`); see section 6 for the diff check.
+Commits after `fb279f8` change only: this report, `BUILD_STATUS.md`, `docs/TESTING.md`, `.gitignore` (one line) and `scripts/package-zip.mjs` (optional output file name). No source, test, benchmark or UI file changed; section 6 has the diff check.
 
 ## 2. Hardening changes and how each was verified
 1. **Circuit breaker generations** (`server/src/resilience/circuitBreaker.ts`). Permits carry a generation that advances on every transition and on `reset()`; outcomes from any other generation are ignored. Window reset is now O(1) (counters only). Ten new deterministic unit tests (injected clock): stale successful and failed probes, stale closed-state failures and successes, probe-slot accounting across cycles, `reset()`, five consecutive recovery cycles, and the O(1) reset. **Mutation check:** the previous implementation was restored temporarily and 7 of the new tests failed against it; they pass on the new code.
@@ -53,8 +53,8 @@ Built server started exactly as `render.yaml` does, with the public profile, `TR
 | Browsers other than Chromium, visual regression | Out of scope | n/a |
 | GitHub push / pull request | Claude has no write access to the repository (403); not retried | Deliver the ZIP; see the README/final message for publication steps |
 
-## 6. Documentation-only diff check
-`git diff --stat fb279f8 HEAD` at packaging time lists only the files named in section 1 (output recorded in `BUILD_STATUS.md` when the ZIP was built).
+## 6. Diff check between the verified clone and the packaged commit
+`git diff --stat fb279f8 HEAD` (the verified clone vs the packaged commit) lists exactly: `.gitignore` (+1), `BUILD_STATUS.md`, `VERIFICATION_REPORT.md`, `docs/TESTING.md`, `scripts/package-zip.mjs` (+2/-2). The packaged ZIP was additionally unpacked into an empty directory and `npm ci`, `npm run lint`, `npm run typecheck`, `npm run test:unit` and `npm run build` were run on it (results in the final message of this pass).
 
 ## 7. Earlier review fixes (still in place)
 Crash-counter merging, crash/restart race, CSRF same-origin check, SSE backpressure and caps, never-recovered handling, memory guard counting the process tree, run quiescence, `fileURLToPath`, constant-time token compares, orphan-proof children, status finalised after cleanup. See git history.
