@@ -12,7 +12,8 @@ function setup(over: Partial<BreakerConfig> = {}) {
   const call = (ok: boolean) => {
     const p = cb.tryAcquire();
     if (!p.allowed) return false;
-    ok ? cb.recordSuccess(p) : cb.recordFailure(p);
+    if (ok) cb.recordSuccess(p);
+    else cb.recordFailure(p);
     return true;
   };
   return { cb, log, call, advance: (ms: number) => (now += ms) };

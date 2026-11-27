@@ -52,6 +52,8 @@ export class OrderService extends ServiceBase {
   private deferred = 0;
   private staleServed = 0;
   private pending: string[] = []; // bounded ring of orders awaiting payment
+  /** Requests currently being processed, by idempotency key: concurrent duplicates wait instead of racing. */
+  private inFlightKeys = new Map<string, Promise<void>>();
 
   constructor(pool: PoolConfig, token: string, deps: OrderDeps, onCrash?: (downMs: number) => void) {
     super('order', pool, token, onCrash);
@@ -70,6 +72,8 @@ export class OrderService extends ServiceBase {
     if (!Number.isInteger(itemId) || itemId < 1 || itemId > 100000) return void res.status(400).json({ error: 'itemId must be a positive integer' });
     if (!Number.isInteger(qty) || qty < 1 || qty > 10) return void res.status(400).json({ error: 'qty must be an integer in [1,10]' });
 
+    const running = this.inFlightKeys.get(key);
+    if (running) await running; // a concurrent duplicate waits for the first attempt, then replays its stored result
     const prior = this.orders.get(key);
     if (prior) {
       this.replays++;
@@ -78,6 +82,17 @@ export class OrderService extends ServiceBase {
       return void res.status(prior.status).json(prior.body);
     }
 
+    let release!: () => void;
+    this.inFlightKeys.set(key, new Promise<void>((r) => (release = r)));
+    try {
+      await this.processOrder(key, itemId, qty, res);
+    } finally {
+      this.inFlightKeys.delete(key);
+      release();
+    }
+  }
+
+  private async processOrder(key: string, itemId: number, qty: number, res: Response): Promise<void> {
     const fb = this.cfg?.order;
     let degraded: string | null = null;
 
@@ -125,6 +140,7 @@ export class OrderService extends ServiceBase {
 
   protected override resetState(seed: number): void {
     this.orders = new LruCache(5000);
+    this.inFlightKeys.clear();
     this.priceCache = new LruCache(500);
     this.ordersCreated = this.replays = this.deferred = this.staleServed = 0;
     this.pending = [];

@@ -94,11 +94,6 @@ export class CircuitBreaker {
     }
   }
 
-  /** Release a probe permit without recording an outcome (e.g. the call was cancelled by the caller). */
-  releaseProbe(permit: Permit): void {
-    if (permit.allowed && permit.probe && this.state === 'half_open') this.probesInFlight = Math.max(0, this.probesInFlight - 1);
-  }
-
   reset(): void {
     this.state = 'closed';
     this.clearWindow();

@@ -25,7 +25,6 @@ export async function startControlPlane(overrides: NodeJS.ProcessEnv = {}): Prom
 
   // The HTTP server must be listening before services start so they can register.
   let manager: ServiceManager;
-  let orchestrator!: Orchestrator;
   const placeholder = { current: null as null | ReturnType<typeof createApp> };
   const { default: http } = await import('node:http');
   const server = http.createServer((req, res) => {
@@ -49,7 +48,7 @@ export async function startControlPlane(overrides: NodeJS.ProcessEnv = {}): Prom
       poolScale: settings.profile.loadScale,
     });
   }
-  orchestrator = new Orchestrator(manager, settings.profile, collectEnvironment(settings.profile, settings.mode));
+  const orchestrator = new Orchestrator(manager, settings.profile, collectEnvironment(settings.profile, settings.mode));
   const built = createApp(settings, orchestrator);
   placeholder.current = built;
 

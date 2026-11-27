@@ -213,7 +213,6 @@ export interface LimitProfile {
   maxRps: number;
   maxInFlight: number;
   maxRepeats: number;
-  maxConcurrentExperiments: number;
   maxRetries: number;
   minTimeoutMs: number;
   maxTimeoutMs: number;

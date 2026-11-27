@@ -1,0 +1,20 @@
+# Render Blueprint: one FREE web service serving the UI and the API, with the four bundled services
+# running as child processes on loopback inside that single instance. See docs/DEPLOYMENT.md.
+services:
+  - type: web
+    name: resilience-lab
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev --no-audit --no-fund && npm run build
+    # 256 MB V8 heap cap for the control plane; each child service is capped at 64 MB by the server itself.
+    startCommand: node --max-old-space-size=256 server/dist/server.js
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: LAB_PROFILE
+        value: public          # tight server-side limits: scaled rates, 1 experiment at a time, capped duration/memory
+      - key: HOST
+        value: 0.0.0.0
+      # PORT is injected by Render; the server reads it. LAB_INTERNAL_TOKEN is generated randomly at boot.

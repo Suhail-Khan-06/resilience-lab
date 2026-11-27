@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "build:static": "vite build --mode static",
+    "build:static": "node ../scripts/sync-recorded.mjs && vite build --mode static",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "preview:static": "vite preview --mode static --host 127.0.0.1 --port 4174 --strictPort"
   },
   "dependencies": {
     "@xyflow/react": "^12.3.6",

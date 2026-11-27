@@ -71,7 +71,17 @@ async function main(): Promise<void> {
       id: e.id, scenarioId: e.scenarioId, scenarioTitle: e.scenarioTitle, file: `${e.scenarioId}.json`, createdAt: e.createdAt,
       repeats: e.repeats, seed: e.params.seed, headline: e.comparison?.conclusions[0] ?? null,
     }));
-    fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify({ generatedAt: new Date().toISOString(), environment: results[0]?.environment, scenarios: index }, null, 1));
+    // merge with an existing index so re-running a single scenario keeps the others
+    const indexPath = path.join(out, 'index.json');
+    let previous: Array<{ scenarioId: string }> = [];
+    try {
+      previous = (JSON.parse(fs.readFileSync(indexPath, 'utf8')) as { scenarios: Array<{ scenarioId: string }> }).scenarios;
+    } catch {
+      /* first run */
+    }
+    const merged = [...previous.filter((p) => !index.some((n) => n.scenarioId === p.scenarioId)), ...index];
+    merged.sort((a, b) => SCENARIOS.findIndex((s) => s.id === a.scenarioId) - SCENARIOS.findIndex((s) => s.id === b.scenarioId));
+    fs.writeFileSync(indexPath, JSON.stringify({ generatedAt: new Date().toISOString(), environment: results[0]?.environment, scenarios: merged }, null, 1));
     console.log(`\nwrote ${index.length} result files to ${path.resolve(out)}`);
   }
 }

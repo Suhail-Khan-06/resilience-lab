@@ -52,6 +52,19 @@ describe('independent HTTP services', () => {
     expect(pay.received).toBe(1); // the replay was answered by the order service's store
   });
 
+  it('concurrent duplicate orders with one idempotency key create exactly one order and one charge', async () => {
+    await reset(m);
+    await m.admin('payment', 'POST', '/fault', { latencyMs: 150 }); // widen the race window
+    const rs = await Promise.all(Array.from({ length: 6 }, () => order(gw, 'race-key')));
+    expect(rs.every((r) => r.status === 201)).toBe(true);
+    expect(new Set(rs.map((r) => r.body.orderId)).size).toBe(1);
+    expect(rs.filter((r) => r.headers.get('x-idempotent-replay') === 'true')).toHaveLength(5);
+    const o = (await state(m, 'order')).counters;
+    expect(o.ordersCreated).toBe(1);
+    expect((await state(m, 'payment')).counters.received).toBe(1);
+    await m.admin('payment', 'DELETE', '/fault');
+  });
+
   it('payment never double-charges when the same idempotency key arrives twice', async () => {
     await reset(m);
     const send = () => http(`${m.url('payment')}/charge`, { method: 'POST', headers: { 'content-type': 'application/json', 'idempotency-key': 'pay-1' }, body: JSON.stringify({ orderId: 'o', amountCents: 500 }) });

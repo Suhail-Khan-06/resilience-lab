@@ -157,6 +157,8 @@ export class Orchestrator {
       const pair: Array<'unprotected' | 'protected'> = exp.mode === 'compare' ? (r % 2 === 0 ? ['unprotected', 'protected'] : ['protected', 'unprotected']) : [exp.mode];
       for (const label of pair) order.push({ label, repeat: r });
     }
+    // The status becomes final only AFTER cleanup, so "completed/cancelled" always means services are restored.
+    let finalStatus: ExperimentResult['status'] = 'completed';
     try {
       for (let i = 0; i < order.length && !abort.signal.aborted; i++) {
         const o = order[i]!;
@@ -164,22 +166,24 @@ export class Orchestrator {
         const run = await this.executeRun(exp, result, abort, i, order.length, o.label, o.repeat, settings, startedAt);
         result.runs.push(run);
         if (run.status === 'failed') {
-          result.status = 'failed';
+          finalStatus = 'failed';
           result.error = run.error;
           break;
         }
         if (run.status === 'cancelled') break;
       }
-      if (result.status !== 'failed') result.status = abort.signal.aborted ? 'cancelled' : 'completed';
+      if (finalStatus !== 'failed') finalStatus = abort.signal.aborted ? 'cancelled' : 'completed';
     } catch (e) {
-      result.status = 'failed';
+      finalStatus = 'failed';
       result.error = (e as Error).message;
     } finally {
       try {
         await this.cleanup();
       } catch (e) {
+        finalStatus = 'failed';
         result.error = `${result.error ?? ''} cleanup error: ${(e as Error).message}`.trim();
       }
+      result.status = finalStatus;
       result.finishedAt = new Date().toISOString();
       result.comparison = buildComparison({ runs: result.runs, labels: exp.scenario.labels });
       this.active = null;

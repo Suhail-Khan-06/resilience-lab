@@ -1,0 +1,74 @@
+# Locally distributed deployment: every bundled service is its own container on a private network.
+# Only the control plane (UI + API) publishes a port. Start with:   docker compose up --build
+# The shared admin token must be set (scripts/windows/run-docker.ps1 or `cp .env.example .env` creates it).
+name: resilience-lab
+
+x-service: &service
+  image: resilience-lab:local
+  build: .
+  restart: always            # a crashed service (experiment "crash-recovery") is restarted by Docker
+  networks: [internal]
+  read_only: true
+  tmpfs: [/tmp]
+  volumes: ["/crash"]        # anonymous volume survives container restarts (tmpfs does not)
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 192m
+  environment: &service-env
+    HOST: 0.0.0.0
+    LAB_INTERNAL_TOKEN: ${LAB_INTERNAL_TOKEN:?copy .env.example to .env and set LAB_INTERNAL_TOKEN}
+    CONTROL_URL: http://lab:8080
+    CRASH_MARKER_FILE: /crash/marker
+    CATALOG_URL: http://catalog:4101
+    PAYMENT_URL: http://payment:4103
+    ORDER_URL: http://order:4102
+  command: ["node", "--max-old-space-size=128", "server/dist/services/runService.js"]
+
+services:
+  catalog:
+    <<: *service
+    environment: { <<: *service-env, SERVICE: catalog, PORT: "4101", SERVICE_PUBLIC_URL: "http://catalog:4101" }
+  payment:
+    <<: *service
+    environment: { <<: *service-env, SERVICE: payment, PORT: "4103", SERVICE_PUBLIC_URL: "http://payment:4103" }
+  order:
+    <<: *service
+    depends_on: [catalog, payment]
+    environment: { <<: *service-env, SERVICE: order, PORT: "4102", SERVICE_PUBLIC_URL: "http://order:4102" }
+  gateway:
+    <<: *service
+    depends_on: [catalog, order]
+    environment: { <<: *service-env, SERVICE: gateway, PORT: "4100", SERVICE_PUBLIC_URL: "http://gateway:4100" }
+
+  lab:
+    image: resilience-lab:local
+    build: .
+    restart: unless-stopped
+    networks: [internal, edge]
+    ports: ["8080:8080"]
+    depends_on: [gateway]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    environment:
+      PORT: "8080"
+      HOST: 0.0.0.0
+      LAB_PROFILE: local
+      SERVICE_MODE: remote
+      LAB_INTERNAL_TOKEN: ${LAB_INTERNAL_TOKEN:?copy .env.example to .env and set LAB_INTERNAL_TOKEN}
+      GATEWAY_URL: http://gateway:4100
+      CATALOG_URL: http://catalog:4101
+      ORDER_URL: http://order:4102
+      PAYMENT_URL: http://payment:4103
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+networks:
+  internal:
+    internal: true           # no route to the outside world: services cannot reach, or be reached from, the internet
+  edge: {}

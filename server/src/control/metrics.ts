@@ -230,7 +230,8 @@ export class MetricsCollector {
  * Recovery time: seconds from the end of the fault until the success rate is back at >= 90% of the
  * baseline success rate. "Back" means: two consecutive sliding 1-second windows (2 buckets each) both
  * contain at least one request and both reach the threshold.
- * Returns 0 if the system never dropped below the threshold, null if it never recovered.
+ * Returns 0 if the first qualifying window starts at the end of the fault (e.g. the system never dropped below
+ * the threshold), null if it never recovered.
  */
 export function computeRecoveryTime(
   timeline: TimelinePoint[],
